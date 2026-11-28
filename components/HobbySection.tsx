@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, AnimeItem, MusicData, TraktData } from "../lib/portfolio-data";
 import { audioEngine } from "../lib/audio";
-import { LastFmIcon, TraktIcon, MyAnimeListIcon, HyprlandIcon } from "./BrandIcons";
+import { ListenBrainzIcon, TraktIcon, MyAnimeListIcon, HyprlandIcon } from "./BrandIcons";
 import {
   Heart,
   Tv,
@@ -61,13 +61,13 @@ export const HobbySection: React.FC = () => {
       });
   }, []);
 
-  // Real-time polling for Last.fm (every 4 seconds, just like Discord presence)
+  // Real-time polling for ListenBrainz (every 4 seconds, just like Discord presence)
   useEffect(() => {
     let isMounted = true;
 
     const fetchMusic = async () => {
       try {
-        const cached = sessionStorage.getItem("bimbok_lastfm_cache");
+        const cached = sessionStorage.getItem("bimbok_listenbrainz_cache");
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed?.stats && isMounted) {
@@ -80,14 +80,14 @@ export const HobbySection: React.FC = () => {
 
       try {
         const res = await fetch(
-          `/api/lastfm?username=${PORTFOLIO_DATA.hobbies.music?.lastfmUsername || "bimbokmkj"}&t=${Date.now()}`
+          `/api/listenbrainz?username=${PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"}&t=${Date.now()}`
         );
         if (!res.ok) return;
         const data = await res.json();
         if (isMounted && data?.success && data?.music) {
           setMusicData(data.music);
           try {
-            sessionStorage.setItem("bimbok_lastfm_cache", JSON.stringify(data.music));
+            sessionStorage.setItem("bimbok_listenbrainz_cache", JSON.stringify(data.music));
           } catch {
             // ignore
           }
@@ -105,7 +105,7 @@ export const HobbySection: React.FC = () => {
     };
   }, []);
 
-  // Real-time polling for Trakt.tv Cinema & Series (every 4 seconds, just like Discord & Last.fm)
+  // Real-time polling for Trakt.tv Cinema & Series (every 4 seconds, just like Discord & ListenBrainz)
   useEffect(() => {
     let isMounted = true;
 
@@ -576,18 +576,18 @@ export const HobbySection: React.FC = () => {
         )}
 
         {/* ========================================================= */}
-        {/* HOBBY 3: MUSIC & AUDIO STREAMING (LAST.FM)               */}
+        {/* HOBBY 3: MUSIC & AUDIO STREAMING (LISTENBRAINZ)           */}
         {/* ========================================================= */}
         {musicData && (
           <Card variant="interactive" className="p-5 sm:p-6 bg-neutral-900/40 border-neutral-800 relative">
             {/* Subtle Top Gradient Accent */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D51007] to-transparent opacity-40 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#eb743b] to-transparent opacity-40 group-hover:opacity-100 transition-opacity" />
 
             {/* Module Header */}
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center text-white shadow-inner">
-                  <LastFmIcon className="w-5 h-5 text-[#D51007]" />
+                  <ListenBrainzIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -599,7 +599,7 @@ export const HobbySection: React.FC = () => {
                     </Badge>
                   </div>
                   <p className="text-xs text-neutral-400 font-sans mt-0.5">
-                    Bollywood, Sufi & Indie flow-state soundtrack scrobbled live via Last.fm.
+                    Bollywood, Sufi & Indie flow-state soundtrack scrobbled live via ListenBrainz.
                   </p>
                 </div>
               </div>
@@ -609,7 +609,7 @@ export const HobbySection: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 font-mono text-center">
               <div className="p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80">
                 <div suppressHydrationWarning className="text-base font-extrabold text-white">{musicData.stats.scrobbles.toLocaleString()}</div>
-                <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Scrobbles</div>
+                <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Listens</div>
               </div>
               <div className="p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80">
                 <div suppressHydrationWarning className="text-base font-extrabold text-white">{musicData.stats.artists}</div>
@@ -620,7 +620,7 @@ export const HobbySection: React.FC = () => {
                 <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Loved Tracks</div>
               </div>
               <div className="p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80">
-                <div suppressHydrationWarning className="text-base font-extrabold text-white">125</div>
+                <div suppressHydrationWarning className="text-base font-extrabold text-white">{musicData.stats.scrobblesThisWeek || 311}</div>
                 <div className="text-[10px] text-neutral-500 uppercase tracking-wider">This Week</div>
               </div>
             </div>
@@ -647,7 +647,7 @@ export const HobbySection: React.FC = () => {
                           <span>Now Playing</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] text-[#D51007] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="text-[10px] text-[#eb743b] font-bold uppercase tracking-wider flex items-center gap-1.5">
                           <Heart className="w-3 h-3 fill-current" />
                           <span>Top All-Time Track</span>
                         </span>
@@ -678,7 +678,7 @@ export const HobbySection: React.FC = () => {
                           />
                         ) : null}
                         <div className="absolute w-4 h-4 rounded-full bg-neutral-950 border border-neutral-600 flex items-center justify-center">
-                          <div className={`w-1.5 h-1.5 rounded-full ${isNowPlaying ? "bg-emerald-400" : "bg-[#D51007]"}`} />
+                          <div className={`w-1.5 h-1.5 rounded-full ${isNowPlaying ? "bg-emerald-400" : "bg-[#eb743b]"}`} />
                         </div>
                       </div>
 
@@ -700,7 +700,7 @@ export const HobbySection: React.FC = () => {
                         className="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-white font-medium hover:underline pt-1"
                       >
                         <Play className="w-3 h-3 fill-current text-white" />
-                        <span>{isNowPlaying ? "Listen on Last.fm" : "Explore Track"}</span>
+                        <span>{isNowPlaying ? "Listen on ListenBrainz" : "Explore Track"}</span>
                       </a>
                     )}
                   </div>
@@ -762,7 +762,9 @@ export const HobbySection: React.FC = () => {
                 <span>•</span>
                 <span>{musicData.stats.lovedTracks} Loved Tracks</span>
                 <span>•</span>
-                <span className="text-neutral-500">Top: Kumar Sanu, Pritam, A.R. Rahman</span>
+                <span className="text-neutral-500">
+                  Top: {musicData.topArtists?.slice(0, 3).map(a => a.name).join(", ") || "Kishore Kumar, Mohammed Rafi, Arijit Singh"}
+                </span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -778,14 +780,14 @@ export const HobbySection: React.FC = () => {
                 </button>
 
                 <a
-                  href={musicData.lastfmProfileUrl}
+                  href={musicData.listenbrainzProfileUrl || musicData.lastfmProfileUrl || "https://listenbrainz.org/user/bimbok/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => audioEngine.playKeyClick("enter")}
                   className="text-xs text-neutral-400 hover:text-white font-medium flex items-center gap-1.5 hover:underline"
                 >
-                  <LastFmIcon className="w-3.5 h-3.5 text-[#D51007]" />
-                  <span>Last.fm Profile</span>
+                  <ListenBrainzIcon className="w-3.5 h-3.5" />
+                  <span>ListenBrainz Profile</span>
                   <ExternalLink className="w-3 h-3 text-neutral-500" />
                 </a>
               </div>

@@ -8,7 +8,7 @@ import { Modal } from "./ui/modal";
 import { Button, LinkButton } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { TabNavigation } from "./ui";
-import { LastFmIcon } from "./BrandIcons";
+import { ListenBrainzIcon } from "./BrandIcons";
 import { Music, Disc, Heart, ExternalLink, Play, Users } from "lucide-react";
 
 export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicData: propData }) => {
@@ -19,7 +19,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
   const scrollWrapperRef = useRef<HTMLDivElement>(null);
   const scrollContentRef = useRef<HTMLDivElement>(null);
 
-  // Fetch live scrobbles directly from our Last.fm API endpoint with 4-second real-time polling
+  // Fetch live scrobbles directly from our ListenBrainz API endpoint with 4-second real-time polling
   useEffect(() => {
     if (!musicModalOpen) return;
     let isMounted = true;
@@ -27,7 +27,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
     const fetchLive = async () => {
       try {
         const res = await fetch(
-          `/api/lastfm?username=${PORTFOLIO_DATA.hobbies.music?.lastfmUsername || "bimbokmkj"}&t=${Date.now()}`
+          `/api/listenbrainz?username=${PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"}&t=${Date.now()}`
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -99,20 +99,21 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
     <Modal
       isOpen={musicModalOpen}
       onClose={() => setMusicModalOpen(false)}
-      title="Music & Last.fm Streaming Vault"
-      icon={<LastFmIcon className="w-4.5 h-4.5 text-[#D51007]" />}
+      title="Music & ListenBrainz Streaming Vault"
+      icon={<ListenBrainzIcon className="w-4.5 h-4.5" />}
       maxWidth="4xl"
       className="bg-[#0c0d10] border-neutral-800 text-neutral-200"
       headerActions={
         <LinkButton
           variant="secondary"
           size="sm"
-          href={music.lastfmProfileUrl}
+          href={music.listenbrainzProfileUrl || music.lastfmProfileUrl || "https://listenbrainz.org/user/bimbok/"}
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs gap-1.5"
         >
-          <span>Last.fm Profile</span>
+          <ListenBrainzIcon className="w-3.5 h-3.5" />
+          <span>ListenBrainz Profile</span>
           <ExternalLink className="w-3 h-3 text-neutral-400" />
         </LinkButton>
       }
@@ -128,15 +129,15 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                 alt="Bimbok"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-neutral-950 border border-neutral-700 flex items-center justify-center">
-                <LastFmIcon className="w-3 h-3 text-[#D51007]" />
+              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-neutral-950 border border-neutral-700 flex items-center justify-center p-0.5">
+                <ListenBrainzIcon className="w-3.5 h-3.5" />
               </div>
             </div>
 
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-extrabold text-base sm:text-lg text-white font-sans tracking-tight">
-                  {music.lastfmUsername}
+                  {music.listenbrainzUsername || music.lastfmUsername || "bimbok"}
                 </h3>
                 <Badge variant="subtle" className="text-[10px]">
                   Scrobbler
@@ -152,7 +153,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
           <div className="flex items-center gap-2 sm:gap-3 font-mono text-center">
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.scrobbles.toLocaleString()}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Scrobbles</div>
+              <div className="text-[10px] text-neutral-500 uppercase">Listens</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.artists}</div>
@@ -173,7 +174,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
             tabs={[
               {
                 id: "recent",
-                label: `Recent Scrobbles (${recentTracks.length})`,
+                label: `Recent Listens (${recentTracks.length})`,
                 icon: (isActive) => <Disc className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-neutral-400"}`} />,
               },
               {
@@ -184,7 +185,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               {
                 id: "topTracks",
                 label: "Obsessions & Favorites",
-                icon: <Heart className="w-3.5 h-3.5 text-[#D51007] fill-current shrink-0" />,
+                icon: <Heart className="w-3.5 h-3.5 text-[#eb743b] fill-current shrink-0" />,
               },
             ]}
             activeTab={activeTab}
@@ -270,7 +271,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                           target="_blank"
                           rel="noopener noreferrer"
                           className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-white transition-opacity"
-                          title="Open on Last.fm"
+                          title="Open on ListenBrainz / MusicBrainz"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -305,7 +306,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                         </h4>
                         {artist.playcount && (
                           <span className="text-[10px] text-neutral-500 font-mono">
-                            {artist.playcount} scrobbles
+                            {artist.playcount} listens
                           </span>
                         )}
                       </div>
@@ -322,7 +323,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                 {topTrack && (
                   <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#D51007] shrink-0 shadow-lg">
+                      <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#eb743b] shrink-0 shadow-lg">
                         <Heart className="w-6 h-6 fill-current" />
                       </div>
                       <div>
@@ -356,7 +357,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                       className="p-2.5 rounded-lg bg-neutral-950/50 border border-neutral-800 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <Heart className="w-3.5 h-3.5 text-[#D51007] fill-current shrink-0" />
+                        <Heart className="w-3.5 h-3.5 text-[#eb743b] fill-current shrink-0" />
                         <span className="font-semibold text-white font-sans truncate">{track.name}</span>
                         <span className="text-neutral-500 font-mono text-[11px] truncate">— {track.artist}</span>
                       </div>
@@ -371,7 +372,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
 
         {/* Footer */}
         <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-500 font-mono shrink-0">
-          <span>Connected via Last.fm Scrobbler API</span>
+          <span>Connected via ListenBrainz API</span>
           <Button variant="default" size="sm" onClick={() => setMusicModalOpen(false)}>
             Close
           </Button>

@@ -284,8 +284,8 @@ END:VCARD`;
                 className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
               >
                 <div className="flex items-center gap-2">
-                  <Music className="w-4 h-4 text-[#D51007]" />
-                  <span>cat music (View Music Vault & Last.fm Scrobbles)</span>
+                  <Music className="w-4 h-4 text-[#eb743b]" />
+                  <span>cat music (View Music Vault & ListenBrainz Scrobbles)</span>
                 </div>
               </Command.Item>
 

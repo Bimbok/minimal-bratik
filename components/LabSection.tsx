@@ -83,9 +83,9 @@ export const LabSection: React.FC = () => {
         if (arg === "resume" || arg === "resume.txt") {
           setResumeOpen(true);
           output = <p className="text-xs text-[var(--accent-color)]">Opening resume viewer modal...</p>;
-        } else if (arg === "music" || arg === "music.json" || arg === "lastfm") {
+        } else if (arg === "music" || arg === "music.json" || arg === "listenbrainz" || arg === "lastfm") {
           setMusicModalOpen(true);
-          output = <p className="text-xs text-red-400 font-bold">Opening Last.fm Music Vault modal...</p>;
+          output = <p className="text-xs text-[#eb743b] font-bold">Opening ListenBrainz Music Vault modal...</p>;
         } else if (arg === "cinema" || arg === "movies" || arg === "trakt") {
           setMovieModalOpen(true);
           output = <p className="text-xs text-[#7349CC] font-bold">Opening Trakt.tv Cinema & Series Vault modal...</p>;
@@ -101,8 +101,9 @@ export const LabSection: React.FC = () => {
         break;
 
       case "music":
+      case "listenbrainz":
         setMusicModalOpen(true);
-        output = <p className="text-xs text-red-400 font-bold">Opening Last.fm Music Vault modal...</p>;
+        output = <p className="text-xs text-[#eb743b] font-bold">Opening ListenBrainz Music Vault modal...</p>;
         break;
 
       case "cinema":
