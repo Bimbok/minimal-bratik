@@ -287,7 +287,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {topArtists.map((artist, idx) => (
                   <a
-                    key={artist.name}
+                    key={`${artist.name}-${idx}`}
                     href={artist.url}
                     target="_blank"
                     rel="noopener noreferrer"

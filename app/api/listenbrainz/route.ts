@@ -146,13 +146,33 @@ export async function fetchListenBrainzData(username: string, token: string): Pr
         totalArtists = data.payload.total_artist_count;
       }
       if (Array.isArray(data?.payload?.artists)) {
-        topArtists = data.payload.artists.map((a: any) => ({
-          name: a.artist_name || "",
-          playcount: a.listen_count,
-          url: a.artist_mbid
+        const artistMap = new Map<string, MusicArtist>();
+        for (const a of data.payload.artists as Array<{
+          artist_name?: string;
+          listen_count?: number;
+          artist_mbid?: string;
+        }>) {
+          const name = (a.artist_name || "").trim();
+          if (!name) continue;
+          const key = name.toLowerCase();
+          const url = a.artist_mbid
             ? `https://musicbrainz.org/artist/${a.artist_mbid}`
-            : `https://listenbrainz.org/user/${encodeURIComponent(username)}/`,
-        }));
+            : `https://listenbrainz.org/user/${encodeURIComponent(username)}/`;
+          const count = typeof a.listen_count === "number" ? a.listen_count : 0;
+
+          const existing = artistMap.get(key);
+          if (existing) {
+            existing.playcount = (existing.playcount || 0) + count;
+            if (!existing.url?.includes("musicbrainz.org") && a.artist_mbid) {
+              existing.url = url;
+            }
+          } else {
+            artistMap.set(key, { name, playcount: count, url });
+          }
+        }
+        topArtists = Array.from(artistMap.values()).sort(
+          (a, b) => (b.playcount || 0) - (a.playcount || 0)
+        );
       }
     } catch {}
   }
@@ -175,7 +195,10 @@ export async function fetchListenBrainzData(username: string, token: string): Pr
       const data = await weekRes.value.json();
       const activity = data?.payload?.listening_activity;
       if (Array.isArray(activity) && activity.length > 0) {
-        listensThisWeek = activity.reduce((sum: number, item: any) => sum + (item.listen_count || 0), 0);
+        listensThisWeek = (activity as Array<{ listen_count?: number }>).reduce(
+          (sum: number, item) => sum + (item.listen_count || 0),
+          0
+        );
       }
     } catch {}
   }
