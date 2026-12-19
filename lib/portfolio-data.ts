@@ -2006,10 +2006,10 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
       traktProfileUrl: "https://trakt.tv/users/bimbok",
       avatarUrl: "https://media.trakt.tv/users/18230155/avatar.webp?v=1795001515",
       stats: {
-        moviesWatched: 126,
-        episodesWatched: 572,
-        showsWatched: 12,
-        totalHours: 491,
+        moviesWatched: 193,
+        episodesWatched: 795,
+        showsWatched: 44,
+        totalHours: 950,
       },
       featured: {
         title: "Stranger Things",

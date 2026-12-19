@@ -105,26 +105,35 @@ export const HobbySection: React.FC = () => {
     };
   }, []);
 
-  // Real-time polling for Trakt.tv Cinema & Series (every 4 seconds, just like Discord & ListenBrainz)
+  // Smart polling for Trakt.tv Cinema & Series (every 30s while tab is visible)
   useEffect(() => {
     let isMounted = true;
+    let hydratedFromCache = false;
 
-    const fetchCinema = async () => {
-      try {
-        const cached = sessionStorage.getItem("bimbok_trakt_cache");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed?.stats && isMounted) {
-            setCinemaData(parsed);
+    const fetchCinema = async (isInitial = false) => {
+      if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+
+      if (!hydratedFromCache) {
+        hydratedFromCache = true;
+        try {
+          const cached = sessionStorage.getItem("bimbok_trakt_cache");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed?.stats && isMounted) {
+              setCinemaData(parsed);
+            }
           }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
       }
 
       try {
         const res = await fetch(
-          `/api/trakt?username=${PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok"}&t=${Date.now()}`
+          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`,
+          { cache: "no-store" }
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -141,8 +150,8 @@ export const HobbySection: React.FC = () => {
       }
     };
 
-    fetchCinema();
-    const interval = setInterval(fetchCinema, 4000);
+    fetchCinema(true);
+    const interval = setInterval(() => fetchCinema(false), 30_000);
     return () => {
       isMounted = false;
       clearInterval(interval);

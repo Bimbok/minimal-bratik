@@ -20,27 +20,36 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
   const scrollWrapperRef = useRef<HTMLDivElement>(null);
   const scrollContentRef = useRef<HTMLDivElement>(null);
 
-  // Poll live Trakt history & watching status while modal is open
+  // Poll live Trakt history & watching status while modal is open (every 30s while visible)
   useEffect(() => {
     if (!movieModalOpen) return;
     let isMounted = true;
+    let hydratedFromCache = false;
 
-    const fetchLive = async () => {
-      try {
-        const cached = sessionStorage.getItem("bimbok_trakt_cache");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed?.stats && isMounted) {
-            setLiveCinema(parsed);
+    const fetchLive = async (isInitial = false) => {
+      if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+
+      if (!hydratedFromCache) {
+        hydratedFromCache = true;
+        try {
+          const cached = sessionStorage.getItem("bimbok_trakt_cache");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed?.stats && isMounted) {
+              setLiveCinema(parsed);
+            }
           }
+        } catch {
+          // Ignore
         }
-      } catch {
-        // Ignore
       }
 
       try {
         const res = await fetch(
-          `/api/trakt?username=${PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok"}&t=${Date.now()}`
+          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`,
+          { cache: "no-store" }
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -57,8 +66,8 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
       }
     };
 
-    fetchLive();
-    const interval = setInterval(fetchLive, 4000);
+    fetchLive(true);
+    const interval = setInterval(() => fetchLive(false), 30_000);
     return () => {
       isMounted = false;
       clearInterval(interval);
