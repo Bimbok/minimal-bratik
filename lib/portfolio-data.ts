@@ -719,6 +719,40 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "tide-island-extended",
+      title: "Tide Island Extended",
+      repoPath: "Bimbok/Tide-island-extended",
+      tagline:
+        "60 FPS Wayland Dynamic Island, notch & desktop control suite for Hyprland and niri",
+      description:
+        "An independently developed Wayland desktop shell built with Quickshell, QML, and C++/Qt 6 (~0.1–0.5% idle CPU, ~50–65 MB RAM). Morphs fluidly between a floating Dynamic Island pill and flush MacBook-style top notch into a full control suite with Spotlight search, 10-band DSP equalizer, multi-device audio routing, GPU screen recording, telemetry dashboard, and native lockscreen.",
+      imagePath: "/projects/tide-island.jpg",
+      logoUrl: "/projects/tide-island-logo.png",
+      architecture: [
+        "Dual-style morphing Dynamic Island / flush top notch powered by Quickshell, QML & C++/Qt 6 with ~0.1–0.5% idle CPU, zero timer polling, and lazy layer loading (0 MB when closed)",
+        "Native C++ 10-band DSP equalizer daemon (tide-equalizer) using peaking biquad filters & PipeWire combined-sink Multi-Audio routing (0 MB RAM when disabled)",
+        "Unified Spotlight search (apps, clipboard history, safe math/unit parser without eval()), GPU screen recorder with pidfd & instant replay, and battery conservation controls",
+        "Native Wayland lockscreen (tide-island-lock) with PAM auth, live audio visualizer & zoom-blur morphing, plus live hot-reloading Matugen/Pywal palette theming and NixOS/Arch packaging",
+      ],
+      tech: [
+        "C++",
+        "Qt 6",
+        "QML",
+        "Quickshell",
+        "Wayland",
+        "Hyprland",
+        "niri",
+        "PipeWire",
+        "CMake",
+        "Nix",
+      ],
+      techIcons: ["cpp", "qt", "linux", "arch", "cmake", "nix"],
+      status: "Active",
+      githubUrl: "https://github.com/Bimbok/Tide-island-extended",
+      docsUrl: "https://github.com/Bimbok/Tide-island-extended/wiki",
+      featured: true,
+    },
+    {
       id: "fyzenor",
       title: "Fyzenor",
       repoPath: "Bimbok/fyzenor",
