@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { getActiveResumeState } from "@/lib/resume-store";
+
+export const dynamic = "force-dynamic";
 
 export interface ResumeDriveFile {
   id: string;
@@ -89,9 +92,18 @@ export async function GET(request: Request) {
   const forceRefresh = searchParams.get("refresh") === "true";
   const now = Date.now();
 
-  // Return cached result if available and fresh (less than 60s)
+  // Return cached Drive list if available and fresh (less than 60s), always with live activeResumeId from MongoDB
   if (!forceRefresh && cachedResumes && now - lastFetchTime < 60000) {
-    return NextResponse.json({ success: true, resumes: cachedResumes, cached: true });
+    const { state } = await getActiveResumeState();
+    return NextResponse.json(
+      {
+        success: true,
+        resumes: cachedResumes,
+        activeResumeId: state.activeResumeId,
+        cached: true,
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   try {
@@ -159,18 +171,26 @@ export async function GET(request: Request) {
       lastFetchTime = now;
     }
 
-    return NextResponse.json({
-      success: true,
-      resumes: items.length > 0 ? items : cachedResumes || [],
-      count: items.length,
-    });
+    const { state } = await getActiveResumeState();
+
+    return NextResponse.json(
+      {
+        success: true,
+        resumes: items.length > 0 ? items : cachedResumes || [],
+        activeResumeId: state.activeResumeId,
+        count: items.length,
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Failed to scan Google Drive";
+    const { state } = await getActiveResumeState();
     return NextResponse.json(
       {
         success: false,
         error: errorMsg,
         resumes: cachedResumes || [],
+        activeResumeId: state.activeResumeId,
       },
       { status: 500 }
     );

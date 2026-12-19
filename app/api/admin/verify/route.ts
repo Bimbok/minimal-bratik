@@ -1,33 +1,56 @@
 import { NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE_NAME,
+  ADMIN_COOKIE_OPTIONS,
+  createAdminSessionToken,
+  isRequestAdmin,
+  verifyAdminPassword,
+} from "@/lib/admin-auth";
+
+export async function GET() {
+  const authenticated = await isRequestAdmin();
+  return NextResponse.json(
+    { success: true, authenticated },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+}
 
 export async function POST(request: Request) {
   try {
-    const { password } = await request.json();
+    const body = await request.json();
+    const { ok, configured } = verifyAdminPassword(body?.password);
 
-    // Dynamically retrieve ADMIN_PASSWORD from process.env (.env or .env.local)
-    const expectedPassword =
-      process.env.ADMIN_PASSWORD ||
-      process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
-
-    if (!expectedPassword) {
+    if (!configured) {
       return NextResponse.json(
         { success: false, error: "Admin password not configured in environment" },
         { status: 500 }
       );
     }
 
-    if (typeof password === "string" && password.trim() === expectedPassword.trim()) {
-      return NextResponse.json({ success: true });
+    if (!ok) {
+      return NextResponse.json(
+        { success: false, error: "Invalid admin password" },
+        { status: 401 }
+      );
     }
 
-    return NextResponse.json(
-      { success: false, error: "Invalid admin password" },
-      { status: 401 }
-    );
+    const token = createAdminSessionToken();
+    const response = NextResponse.json({ success: true, authenticated: true });
+    response.cookies.set(ADMIN_COOKIE_NAME, token, ADMIN_COOKIE_OPTIONS);
+    return response;
   } catch {
     return NextResponse.json(
       { success: false, error: "Invalid request payload" },
       { status: 400 }
     );
   }
+}
+
+export async function DELETE() {
+  const response = NextResponse.json({ success: true, authenticated: false });
+  response.cookies.set(ADMIN_COOKIE_NAME, "", {
+    ...ADMIN_COOKIE_OPTIONS,
+    maxAge: 0,
+  });
+  return response;
 }
