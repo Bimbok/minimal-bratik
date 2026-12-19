@@ -1776,13 +1776,13 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
       dotfiles: [
         {
           name: "Tide-island",
-          repo: "Bimbok/Tide-island",
-          url: "https://github.com/Bimbok/Tide-island.git",
+          repo: "Bimbok/Tide-island-extended",
+          url: "https://github.com/Bimbok/Tide-island-extended.git",
           description:
             "Dynamic Island for Linux desktop built with Quickshell (Forked from enhaoswen/Tide-island with custom feature implementations, media controls & telemetry).",
           category: "Dynamic Island",
           cloneCmd:
-            "git clone https://github.com/Bimbok/Tide-island.git ~/.config/quickshell/Tide-island",
+            "git clone https://github.com/Bimbok/Tide-island-extended.git ~/.config/quickshell/Tide-island",
         },
         {
           name: "hypr",
@@ -1815,16 +1815,6 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
             "git clone https://github.com/Bimbok/kitty.git ~/.config/kitty",
         },
         {
-          name: "ghostty",
-          repo: "Bimbok/ghostty",
-          url: "https://github.com/Bimbok/ghostty.git",
-          description:
-            "Modern fast Ghostty terminal emulator configuration with custom shaders.",
-          category: "Terminal",
-          cloneCmd:
-            "git clone https://github.com/Bimbok/ghostty.git ~/.config/ghostty",
-        },
-        {
           name: "fastfetch",
           repo: "Bimbok/fastfetch",
           url: "https://github.com/Bimbok/fastfetch.git",
@@ -1853,16 +1843,6 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
           category: "Launcher",
           cloneCmd:
             "git clone https://github.com/Bimbok/rofi.git ~/.config/rofi",
-        },
-        {
-          name: "wlogout",
-          repo: "Bimbok/wlogout",
-          url: "https://github.com/Bimbok/wlogout.git",
-          description:
-            "Wlogout Wayland session & lock screen power menu with custom CSS.",
-          category: "Session",
-          cloneCmd:
-            "git clone https://github.com/Bimbok/wlogout.git ~/.config/wlogout",
         },
         {
           name: "yazi",
