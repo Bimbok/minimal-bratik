@@ -872,6 +872,36 @@ export const PORTFOLIO_DATA = {
       featured: true,
     },
     {
+      id: "koala",
+      title: "Koala",
+      repoPath: "Bimbok/Koala",
+      tagline:
+        "Ultra-lightweight Material 3 PDF viewer & 10-tool document utility for Android (< 1.88 MiB)",
+      description:
+        "An ultra-fast, minimal PDF viewer and document utility built entirely with Kotlin, Jetpack Compose, and Material 3. Uses the native Android rendering engine with zero external native binaries, dynamic Material You theming, and 10 built-in PDF tools while keeping the optimized release APK under 1.88 MiB.",
+      imagePath: "/projects/koala.png",
+      logoUrl: "/projects/koala-logo.png",
+      architecture: [
+        "Zero external native binaries (0 KB) — powered directly by native Android PDF rendering with full R8 minification & resource shrinking (release APK under 1.88 MiB)",
+        "Material You dynamic theming & adaptive monochrome icon derived from system wallpaper (Android 12+), targeting API 36 (min API 26)",
+        "Direct text selection & link awareness (Android 15+), distraction-free immersive mode, dual vertical/horizontal paging, and 5x pinch-to-zoom",
+        "10 built-in utilities: Merge, Split, Image↔PDF (with EXIF orientation), Add Images, Compress, Reorder & Rotate, Remove Pages, Unlock, and RC4 Password Protection",
+      ],
+      tech: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Material 3",
+        "Android",
+        "Gradle",
+        "R8",
+        "PDF",
+      ],
+      techIcons: ["kotlin", "androidstudio", "gradle"],
+      status: "Active",
+      githubUrl: "https://github.com/Bimbok/Koala",
+      featured: true,
+    },
+    {
       id: "sizuka",
       title: "Sizuka",
       repoPath: "Bimbok/sizuka",
