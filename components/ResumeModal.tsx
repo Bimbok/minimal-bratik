@@ -348,15 +348,6 @@ export const ResumeModal: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span className="font-bold text-white font-sans">{activeResume.name}</span>
                 </div>
-                <a
-                  href={`https://drive.google.com/file/d/${activeResume.id}/view`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-[11px] text-neutral-400 hover:text-white flex items-center gap-1"
-                >
-                  <span>Open in Drive</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
               </div>
 
               {/* Embedded Google Drive PDF Viewer */}
