@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
-import { X, ExternalLink, Cpu, Check, Copy, Play } from "lucide-react";
+import { X, ExternalLink, Cpu, Check, Copy, Play, Layers, GraduationCap } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
 
 export const ProjectDetailModal: React.FC = () => {
@@ -54,7 +54,8 @@ export const ProjectDetailModal: React.FC = () => {
 
   if (!selectedProject) return null;
 
-  const gitCloneCmd = `git clone ${selectedProject.githubUrl}.git`;
+  const hasEcosystem = Boolean(selectedProject.ecosystemRepos && selectedProject.ecosystemRepos.length > 0);
+  const gitCloneCmd = `git clone ${selectedProject.cloneUrl || `${selectedProject.githubUrl}.git`}`;
 
   const handleCopyCmd = () => {
     navigator.clipboard.writeText(gitCloneCmd);
@@ -90,6 +91,12 @@ export const ProjectDetailModal: React.FC = () => {
             <span className="text-[10px] uppercase font-mono font-extrabold px-2 py-0.5 rounded-md bg-neutral-900 text-neutral-300 border border-neutral-800">
               {selectedProject.status}
             </span>
+            {selectedProject.badge && (
+              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-cyan-950/60 text-cyan-200 border border-cyan-500/30">
+                <GraduationCap className="w-3 h-3 text-cyan-300" />
+                <span>{selectedProject.badge}</span>
+              </span>
+            )}
           </div>
           <button
             onClick={() => {
@@ -155,6 +162,37 @@ export const ProjectDetailModal: React.FC = () => {
               </div>
             </div>
 
+            {/* Ecosystem Repositories (for multi-repo org projects) */}
+            {selectedProject.ecosystemRepos && selectedProject.ecosystemRepos.length > 0 && (
+              <div className="space-y-2.5 pt-1">
+                <div className="font-bold text-[11px] text-neutral-400 uppercase tracking-wider flex items-center gap-2 font-mono">
+                  <Layers className="w-4 h-4 text-white" />
+                  <span>Ecosystem Repositories ({selectedProject.ecosystemRepos.length})</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {selectedProject.ecosystemRepos.map((repo) => (
+                    <a
+                      key={repo.name}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-2.5 rounded-xl bg-neutral-950 border border-neutral-800/80 hover:border-neutral-600 transition-colors flex items-start justify-between gap-2 group/repo"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white font-mono truncate group-hover/repo:text-cyan-300 transition-colors">
+                          {repo.name}
+                        </div>
+                        <div className="text-[11px] text-neutral-400 font-sans mt-0.5 line-clamp-1">
+                          {repo.role}
+                        </div>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-neutral-500 group-hover/repo:text-white shrink-0 mt-0.5 transition-colors" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Clone Command Box */}
             <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between shadow-inner">
               <code className="text-white text-[11px] truncate mr-2 font-mono font-bold">
@@ -186,7 +224,10 @@ export const ProjectDetailModal: React.FC = () => {
         {/* Footer Actions */}
         <div className="px-5 py-3.5 bg-neutral-950 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="text-xs text-neutral-400 font-mono">
-            Repo Path: <span className="text-white font-bold">{selectedProject.repoPath}</span>
+            {hasEcosystem ? "Org" : "Repo Path"}:{" "}
+            <span className="text-white font-bold">
+              {hasEcosystem ? selectedProject.githubUrl.replace("https://github.com/", "") : selectedProject.repoPath}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -209,7 +250,13 @@ export const ProjectDetailModal: React.FC = () => {
               className="px-3.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-200 hover:text-white hover:bg-neutral-800 transition-all flex items-center gap-2 font-bold"
             >
               <GithubIcon className="w-4 h-4 text-white" />
-              <span>{selectedProject.secondaryGithubUrl ? "Main Repo" : "GitHub Repo"}</span>
+              <span>
+                {hasEcosystem
+                  ? "GitHub Org"
+                  : selectedProject.secondaryGithubUrl
+                  ? "Main Repo"
+                  : "GitHub Repo"}
+              </span>
             </a>
 
             {selectedProject.secondaryGithubUrl && (

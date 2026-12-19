@@ -1,16 +1,25 @@
+export interface ProjectEcosystemRepo {
+  name: string;
+  role: string;
+  url: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   repoPath: string;
+  badge?: string;
   tagline: string;
   description: string;
   imagePath?: string;
   architecture: string[];
+  ecosystemRepos?: ProjectEcosystemRepo[];
   tech: string[];
   techIcons?: string[];
   logoUrl?: string;
   status: "Live" | "Active" | "Building";
   githubUrl: string;
+  cloneUrl?: string;
   secondaryGithubUrl?: string;
   secondaryRepoLabel?: string;
   docsUrl?: string;
