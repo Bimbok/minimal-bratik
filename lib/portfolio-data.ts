@@ -902,6 +902,38 @@ export const PORTFOLIO_DATA = {
       featured: true,
     },
     {
+      id: "myob",
+      title: "MYOB",
+      repoPath: "Bimbok/myob",
+      tagline:
+        "Next-gen supermarket operating system & high-throughput retail POS with FIFO expiry markdowns",
+      description:
+        "An enterprise-grade retail management platform (Mind Your Own Business) built with Next.js 16, React 19, TypeScript, Clerk auth, and MongoDB Atlas. Combines sub-10ms barcode checkout, automated FIFO expiry markdowns, multi-tender split payments, customer loyalty CRM, shift reconciliation Z-reports, and offline-first IndexedDB persistence scaling to 50,000+ items.",
+      imagePath: "/projects/myob.jpg",
+      logoUrl: "/projects/myob-logo.png",
+      architecture: [
+        "High-throughput Express POS engine with sub-10ms barcode lookup, fractional unit weighing, multi-tender split payments (Cash, UPI, Card) & vector PDF receipt generation",
+        "Automated FIFO batch expiry markdown calculator (15% → 30% → 50% → 75%), printable markdown barcode tags, and spoilage/wastage ledger",
+        "60 FPS lazy virtualizer + in-memory search paired with unlimited IndexedDB offline caching and chunked streaming MongoDB Atlas synchronization (50,000+ items)",
+        "Multi-tenant isolation powered by Clerk authentication, customer CRM & lifetime spend loyalty tracking, automated PO replenishment, and end-of-day Z-reports",
+      ],
+      tech: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "MongoDB",
+        "Clerk",
+        "IndexedDB",
+        "Recharts",
+      ],
+      techIcons: ["nextjs", "react", "ts", "tailwind", "mongodb"],
+      status: "Live",
+      githubUrl: "https://github.com/Bimbok/myob",
+      liveUrl: "https://myob-hq.vercel.app/",
+      featured: false,
+    },
+    {
       id: "sizuka",
       title: "Sizuka",
       repoPath: "Bimbok/sizuka",
