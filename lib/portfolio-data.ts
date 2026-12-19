@@ -1854,6 +1854,16 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
           cloneCmd:
             "git clone https://github.com/Bimbok/yazi.git ~/.config/yazi",
         },
+        {
+          name: "matugen",
+          repo: "Bimbok/matugen",
+          url: "https://github.com/Bimbok/matugen.git",
+          description:
+            "Central wallpaper-driven theming engine powered by Matugen — generates Material You palettes and live-reloads 15 active apps across Hyprland, Tide Island, Kitty, Neovim, tmux, Obsidian, Discord, and mpv.",
+          category: "Theming",
+          cloneCmd:
+            "git clone https://github.com/Bimbok/matugen.git ~/.config/matugen",
+        },
       ],
     },
     music: {
