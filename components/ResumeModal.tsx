@@ -36,17 +36,22 @@ export const ResumeModal: React.FC = () => {
   // Live resumes state fetched from Google Drive API
   const [liveResumes, setLiveResumes] = useState<ResumeDriveFile[]>(PORTFOLIO_DATA.resumeDriveFiles);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [savingResumeId, setSavingResumeId] = useState<string | null>(null);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // Fetch live resumes from Google Drive API route
+  // Fetch live resumes from Google Drive API route (+ global activeResumeId from MongoDB)
   const fetchLiveResumes = useCallback(async (forceRefresh = false) => {
     setIsRefreshing(true);
     try {
       const url = forceRefresh ? "/api/resumes?refresh=true" : "/api/resumes";
-      const res = await fetch(url);
+      const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
+
+      if (typeof data?.activeResumeId === "string" && data.activeResumeId.trim()) {
+        setActiveResumeId(data.activeResumeId);
+      }
 
       if (res.ok && data.success && Array.isArray(data.resumes) && data.resumes.length > 0) {
         setLiveResumes(data.resumes);
@@ -60,7 +65,7 @@ export const ResumeModal: React.FC = () => {
     } finally {
       setIsRefreshing(false);
     }
-  }, [showToast]);
+  }, [setActiveResumeId, showToast]);
 
   // Trigger live fetch when modal opens or when Admin logs in
   useEffect(() => {
@@ -150,10 +155,44 @@ export const ResumeModal: React.FC = () => {
     }
   };
 
-  const handleSelectActiveResume = (id: string, name: string) => {
-    setActiveResumeId(id);
-    audioEngine.playKeyClick("enter");
-    showToast(`Active Public Resume set to: ${name}`);
+  const handleSelectActiveResume = async (item: ResumeDriveFile) => {
+    if (savingResumeId) return;
+    setSavingResumeId(item.id);
+    try {
+      const res = await fetch("/api/resumes/active", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: item.id,
+          name: item.name,
+          fileTitle: item.fileTitle,
+        }),
+      });
+
+      if (res.status === 401) {
+        setIsAdmin(false);
+        setShowAdminLogin(true);
+        audioEngine.playError();
+        showToast("Admin session expired — please sign in again");
+        return;
+      }
+
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        audioEngine.playError();
+        showToast(data?.error || "Failed to save global active resume");
+        return;
+      }
+
+      setActiveResumeId(data.activeResumeId);
+      audioEngine.playKeyClick("enter");
+      showToast(`Global active resume updated: ${item.name}`);
+    } catch {
+      audioEngine.playError();
+      showToast("Network error while saving active resume");
+    } finally {
+      setSavingResumeId(null);
+    }
   };
 
   const handleDownloadPdf = () => {
@@ -259,26 +298,32 @@ export const ResumeModal: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                   {liveResumes.map((item) => {
                     const isActive = item.id === activeResumeId;
+                    const isSaving = savingResumeId === item.id;
                     return (
                       <div
                         key={item.id}
-                        onClick={() => handleSelectActiveResume(item.id, item.name)}
+                        onClick={() => handleSelectActiveResume(item)}
                         className={`p-3 rounded-lg border cursor-pointer transition-all space-y-1.5 ${
                           isActive
                             ? "bg-neutral-900 border-emerald-500/80 shadow-md ring-1 ring-emerald-500/40"
                             : "bg-neutral-950 border-neutral-800 hover:border-neutral-700"
-                        }`}
+                        } ${isSaving ? "opacity-75 pointer-events-none" : ""}`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-white font-mono">
                             {item.tag}
                           </span>
-                          {isActive && (
+                          {isSaving ? (
+                            <span className="flex items-center gap-1 text-[10px] text-amber-300 font-bold">
+                              <RefreshCw className="w-3 h-3 animate-spin" />
+                              SAVING
+                            </span>
+                          ) : isActive ? (
                             <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold">
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                               ACTIVE
                             </span>
-                          )}
+                          ) : null}
                         </div>
 
                         <p className="text-xs font-bold text-white font-sans truncate">

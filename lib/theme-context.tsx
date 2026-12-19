@@ -84,7 +84,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Load stored settings from localStorage
+  // Load stored settings from localStorage & sync global resume/admin state from server
   useEffect(() => {
     const timer = setTimeout(() => {
       const savedTheme = localStorage.getItem("mini_portfolio_theme") as ThemeMode | null;
@@ -97,26 +97,52 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setIsMuted(muted);
         audioEngine.setMuted(muted);
       }
-      const savedAdmin = localStorage.getItem("bimbok_admin_authenticated");
-      if (savedAdmin === "true") {
-        setIsAdminState(true);
-      }
-      const savedResumeId = localStorage.getItem("bimbok_active_resume_id");
-      if (savedResumeId) {
-        setActiveResumeIdState(savedResumeId);
-      }
+      // Clean up legacy localStorage-only resume/admin keys
+      localStorage.removeItem("bimbok_active_resume_id");
+      localStorage.removeItem("bimbok_admin_authenticated");
     }, 0);
-    return () => clearTimeout(timer);
+
+    let isMounted = true;
+
+    fetch("/api/resumes/active", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.success && typeof data.activeResumeId === "string") {
+          setActiveResumeIdState(data.activeResumeId);
+        }
+      })
+      .catch(() => {
+        // Keep default fallback ID
+      });
+
+    fetch("/api/admin/verify", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.success) {
+          setIsAdminState(Boolean(data.authenticated));
+        }
+      })
+      .catch(() => {
+        // Keep unauthenticated state
+      });
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
   }, []);
 
   const setIsAdmin = (val: boolean) => {
     setIsAdminState(val);
-    localStorage.setItem("bimbok_admin_authenticated", String(val));
+    if (!val) {
+      fetch("/api/admin/verify", { method: "DELETE" }).catch(() => {
+        // Ignore network errors on sign out
+      });
+    }
   };
 
   const setActiveResumeId = (id: string) => {
     setActiveResumeIdState(id);
-    localStorage.setItem("bimbok_active_resume_id", id);
   };
 
   const setTheme = (newTheme: ThemeMode) => {
