@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { isMobileBrowser } from "../lib/scroll-utils";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, CertificationItem } from "../lib/portfolio-data";
 import { audioEngine } from "../lib/audio";
@@ -28,8 +29,9 @@ export const CertificationsModal: React.FC = () => {
     };
   }, [certificationsOpen]);
 
-  // Instantiate isolated Lenis smooth scroll for internal popup content
+  // Instantiate isolated Lenis smooth scroll for internal popup content (disabled on mobile browsers)
   useEffect(() => {
+    if (isMobileBrowser()) return;
     if (!certificationsOpen || !wrapperRef.current || !contentRef.current) return;
 
     const modalLenis = new Lenis({

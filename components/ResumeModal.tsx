@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Lenis from "lenis";
+import { isMobileBrowser } from "../lib/scroll-utils";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
@@ -96,6 +97,7 @@ export const ResumeModal: React.FC = () => {
   }, [resumeOpen]);
 
   useEffect(() => {
+    if (isMobileBrowser()) return;
     if (!resumeOpen || !wrapperRef.current || !contentRef.current) return;
 
     const modalLenis = new Lenis({

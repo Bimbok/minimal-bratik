@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { isMobileBrowser } from "../lib/scroll-utils";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, TraktData } from "../lib/portfolio-data";
 import { Modal } from "./ui/modal";
@@ -87,8 +88,9 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
     };
   }, [movieModalOpen]);
 
-  // Dedicated Lenis smooth momentum scrolling inside the modal
+  // Dedicated Lenis smooth momentum scrolling inside the modal (disabled on mobile browsers)
   useEffect(() => {
+    if (isMobileBrowser()) return;
     if (!movieModalOpen || !scrollWrapperRef.current || !scrollContentRef.current) return;
 
     const modalLenis = new Lenis({

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { isMobileBrowser } from "../lib/scroll-utils";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { X, ExternalLink, Cpu, Check, Copy, Play, Layers, GraduationCap } from "lucide-react";
@@ -27,6 +28,7 @@ export const ProjectDetailModal: React.FC = () => {
   }, [selectedProject]);
 
   useEffect(() => {
+    if (isMobileBrowser()) return;
     if (!selectedProject || !wrapperRef.current || !contentRef.current) return;
 
     const modalLenis = new Lenis({

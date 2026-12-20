@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { isMobileBrowser } from "../lib/scroll-utils";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, RiceScreenshot, DotfileRepo } from "../lib/portfolio-data";
 import { audioEngine } from "../lib/audio";
@@ -55,8 +56,9 @@ export const RiceDetailModal: React.FC = () => {
     };
   }, [riceModalOpen]);
 
-  // Dedicated Lenis smooth scrolling inside modal
+  // Dedicated Lenis smooth scrolling inside modal (disabled on mobile browsers)
   useEffect(() => {
+    if (isMobileBrowser()) return;
     if (!riceModalOpen || !scrollWrapperRef.current || !scrollContentRef.current) return;
 
     const modalLenis = new Lenis({
