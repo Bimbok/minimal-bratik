@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { isMobileBrowser } from "../lib/scroll-utils";
+import { createPortal } from "react-dom";
+import { useModalLenis } from "../lib/use-modal-lenis";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, CertificationItem } from "../lib/portfolio-data";
-import { audioEngine } from "../lib/audio";
 import { Award, X, ExternalLink, Calendar, CheckCircle2, Maximize2 } from "lucide-react";
-import { Badge, Button, LinkButton } from "./ui";
+import { Badge, Button, LinkButton, Modal } from "./ui";
 
 export const CertificationsModal: React.FC = () => {
   const { certificationsOpen, setCertificationsOpen } = useThemeContext();
@@ -16,92 +15,67 @@ export const CertificationsModal: React.FC = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // Pause main page Lenis scroll when modal is active
+  useModalLenis(wrapperRef, contentRef, {
+    enabled: certificationsOpen,
+    wheelMultiplier: 0.8,
+  });
+
+  // Close lightbox on Escape before outer modal handles it
   useEffect(() => {
-    const mainLenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
-    if (certificationsOpen) {
-      if (mainLenis) mainLenis.stop();
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      if (mainLenis) mainLenis.start();
-      document.body.style.overflow = "";
+    if (!selectedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setSelectedImage(null);
+      }
     };
-  }, [certificationsOpen]);
-
-  // Instantiate isolated Lenis smooth scroll for internal popup content (disabled on mobile browsers)
-  useEffect(() => {
-    if (isMobileBrowser()) return;
-    if (!certificationsOpen || !wrapperRef.current || !contentRef.current) return;
-
-    const modalLenis = new Lenis({
-      wrapper: wrapperRef.current,
-      content: contentRef.current,
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
-      wheelMultiplier: 0.8,
-      touchMultiplier: 1.2,
-      infinite: false,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      modalLenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      modalLenis.destroy();
-    };
-  }, [certificationsOpen]);
-
-  if (!certificationsOpen) return null;
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [selectedImage]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 font-mono">
-      {/* Backdrop overlay */}
-      <div
-        className="fixed inset-0"
-        onClick={() => setCertificationsOpen(false)}
-      />
-
-      <div className="relative w-full max-w-4xl max-h-[90vh] rounded-2xl bg-[#0e0f12] border border-neutral-700 shadow-2xl overflow-hidden flex flex-col z-10 text-neutral-200">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-800 bg-neutral-950 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-white">
-              <Award className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-extrabold text-white tracking-tight font-sans">
-                Verified Certifications & Achievements
-              </h2>
-              <p className="text-[11px] text-neutral-400 font-mono">
-                Official credentials, hackathon recognitions & course completions
-              </p>
-            </div>
+    <>
+      <Modal
+        isOpen={certificationsOpen}
+        onClose={() => {
+          if (!selectedImage) setCertificationsOpen(false);
+        }}
+        maxWidth="4xl"
+        className="bg-[#0e0f12] border-neutral-700 text-neutral-200 max-h-[90vh]"
+        bodyClassName="p-0 overflow-hidden flex flex-col"
+        icon={
+          <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 text-white">
+            <Award className="w-5 h-5" />
           </div>
-
-          <div className="flex items-center gap-3">
-            <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-[10px] text-neutral-400">
-              ESC to exit
-            </kbd>
-            <button
-              onClick={() => {
-                audioEngine.playKeyClick("down");
-                setCertificationsOpen(false);
-              }}
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+        }
+        title={
+          <div>
+            <h2 className="text-base font-extrabold text-white tracking-tight font-sans truncate">
+              Verified Certifications & Achievements
+            </h2>
+            <p className="text-[11px] text-neutral-400 font-mono font-normal truncate">
+              Official credentials, hackathon recognitions & course completions
+            </p>
+          </div>
+        }
+        headerActions={
+          <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-[10px] text-neutral-400">
+            ESC to exit
+          </kbd>
+        }
+        footer={
+          <div className="flex items-center justify-between text-xs text-neutral-500">
+            <span>Official documents verified & cataloged</span>
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => setCertificationsOpen(false)}
             >
-              <X className="w-5 h-5" />
-            </button>
+              Close
+            </Button>
           </div>
-        </div>
-
-        {/* Inner Container with dedicated Lenis smooth scroll */}
+        }
+      >
         <div
           ref={wrapperRef}
           data-lenis-prevent
@@ -187,41 +161,32 @@ export const CertificationsModal: React.FC = () => {
             ))}
           </div>
         </div>
+      </Modal>
 
-        {/* Footer */}
-        <div className="px-5 py-3 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-xs text-neutral-500 shrink-0">
-          <span>Official documents verified & cataloged</span>
-          <Button
-            variant="default"
-            size="sm"
-            onClick={() => setCertificationsOpen(false)}
-          >
-            Close
-          </Button>
-        </div>
-
-      </div>
-
-      {/* High-Res Lightbox Modal */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 animate-in fade-in duration-200 cursor-zoom-out"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button
+      {/* High-Res Portaled Lightbox Overlay */}
+      {selectedImage &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/95 animate-in fade-in duration-200 cursor-zoom-out"
             onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 p-2 rounded-full bg-neutral-900 border border-neutral-800 text-white hover:bg-neutral-800"
           >
-            <X className="w-6 h-6" />
-          </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={selectedImage}
-            alt="Full resolution certificate"
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
-          />
-        </div>
-      )}
-    </div>
+            <button
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close full resolution image"
+              className="absolute top-4 right-4 p-2 rounded-full bg-neutral-900 border border-neutral-800 text-white hover:bg-neutral-800 cursor-pointer"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={selectedImage}
+              alt="Full resolution certificate"
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+            />
+          </div>,
+          document.body
+        )}
+    </>
   );
 };

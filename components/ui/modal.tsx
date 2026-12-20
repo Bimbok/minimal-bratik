@@ -17,8 +17,11 @@ export interface ModalProps {
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
   className?: string;
   bodyClassName?: string;
+  topAccentClassName?: string;
   children: React.ReactNode;
 }
+
+let activeModalCount = 0;
 
 const maxWidthMap = {
   sm: "max-w-sm",
@@ -41,6 +44,7 @@ export const Modal: React.FC<ModalProps> = ({
   maxWidth = "3xl",
   className,
   bodyClassName,
+  topAccentClassName,
   children,
 }) => {
   // Listen for Escape key and lock background scroll while open
@@ -50,8 +54,11 @@ export const Modal: React.FC<ModalProps> = ({
     const mainLenis = (
       window as unknown as { lenis?: { stop: () => void; start: () => void } }
     ).lenis;
-    if (mainLenis) mainLenis.stop();
-    document.body.style.overflow = "hidden";
+    activeModalCount += 1;
+    if (activeModalCount === 1) {
+      if (mainLenis) mainLenis.stop();
+      document.body.style.overflow = "hidden";
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -63,8 +70,11 @@ export const Modal: React.FC<ModalProps> = ({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      if (mainLenis) mainLenis.start();
-      document.body.style.overflow = "";
+      activeModalCount = Math.max(0, activeModalCount - 1);
+      if (activeModalCount === 0) {
+        if (mainLenis) mainLenis.start();
+        document.body.style.overflow = "";
+      }
     };
   }, [isOpen, onClose]);
 
@@ -105,15 +115,25 @@ export const Modal: React.FC<ModalProps> = ({
               className
             )}
           >
+            {/* Optional Top Gradient Accent */}
+            {topAccentClassName && (
+              <div
+                className={cn(
+                  "absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent to-transparent z-20 pointer-events-none",
+                  topAccentClassName
+                )}
+              />
+            )}
+
             {/* Modal Header */}
             {(title || headerActions) && (
               <div className="px-4 sm:px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between shrink-0 gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {icon && <span className="text-white shrink-0">{icon}</span>}
                   {title && (
-                    <span className="font-extrabold text-sm text-white font-sans tracking-tight truncate">
+                    <div className="font-extrabold text-sm text-white font-sans tracking-tight min-w-0 truncate">
                       {title}
-                    </span>
+                    </div>
                   )}
                 </div>
 
