@@ -157,7 +157,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-neutral-300" />
-                  <span>/home (Overview & Bio)</span>
+                  <span>Home <span className="text-neutral-400 font-normal">— Overview & Bio</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">1</kbd>
               </Command.Item>
@@ -168,7 +168,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Code2 className="w-4 h-4 text-neutral-300" />
-                  <span>~/.config/skills (Tech Stack & Tools)</span>
+                  <span>Skills <span className="text-neutral-400 font-normal">— Tech Stack & Tools</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">2</kbd>
               </Command.Item>
@@ -179,7 +179,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-neutral-300" />
-                  <span>/projects (12 Interactive Repositories)</span>
+                  <span>Projects <span className="text-neutral-400 font-normal">— {PORTFOLIO_DATA.projects.length} Repositories</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">3</kbd>
               </Command.Item>
@@ -190,7 +190,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Heart className="w-4 h-4 text-neutral-300" />
-                  <span>/hobbies (Anime Watchlist & Interests)</span>
+                  <span>Hobbies <span className="text-neutral-400 font-normal">— Anime, Rice, Music & Cinema</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">4</kbd>
               </Command.Item>
@@ -201,7 +201,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Camera className="w-4 h-4 text-neutral-300" />
-                  <span>/gallery (Portraits, Keynotes & Talks)</span>
+                  <span>Gallery <span className="text-neutral-400 font-normal">— Portraits, Keynotes & Talks</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">5</kbd>
               </Command.Item>
@@ -212,7 +212,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-neutral-300" />
-                  <span>/contact (EmailJS, Phone & SSH)</span>
+                  <span>Contact <span className="text-neutral-400 font-normal">— Email, Phone & Links</span></span>
                 </div>
                 <kbd className="text-[10px] text-neutral-500">6</kbd>
               </Command.Item>
@@ -258,7 +258,7 @@ END:VCARD`;
             </Command.Group>
 
             {/* Actions & System Group */}
-            <Command.Group heading="Actions & System" className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1 mt-2">
+            <Command.Group heading="Quick Actions" className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1 mt-2">
               <Command.Item
                 onSelect={() => {
                   setCommandPaletteOpen(false);
@@ -269,7 +269,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Download className="w-4 h-4 text-neutral-300" />
-                  <span>cat resume (View & Switch Developer Resumes)</span>
+                  <span>Resume <span className="text-neutral-400 font-normal">— View & Switch Developer Resumes</span></span>
                 </div>
               </Command.Item>
 
@@ -283,7 +283,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <MyAnimeListIcon className="w-4 h-4 text-[#2E51A2]" />
-                  <span>cat anime (View Anime Watchlist & MAL Profile)</span>
+                  <span>Anime Watchlist <span className="text-neutral-400 font-normal">— MyAnimeList Profile</span></span>
                 </div>
               </Command.Item>
 
@@ -297,7 +297,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Music className="w-4 h-4 text-[#eb743b]" />
-                  <span>cat music (View Music Vault & ListenBrainz Scrobbles)</span>
+                  <span>Music Vault <span className="text-neutral-400 font-normal">— ListenBrainz Scrobbles</span></span>
                 </div>
               </Command.Item>
 
@@ -311,7 +311,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Clapperboard className="w-4 h-4 text-[#7349CC]" />
-                  <span>cat cinema (View Cinema & Trakt.tv Series Watchlist)</span>
+                  <span>Cinema & TV <span className="text-neutral-400 font-normal">— Trakt.tv Watchlist</span></span>
                 </div>
               </Command.Item>
 
@@ -325,7 +325,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <HyprlandIcon className="w-4 h-4 text-[#58E1FF]" />
-                  <span>cat rice (Linux & Hyprland Rice Lightbox & Dotfiles)</span>
+                  <span>Hyprland Rice <span className="text-neutral-400 font-normal">— Gallery & Dotfiles</span></span>
                 </div>
               </Command.Item>
 
@@ -339,7 +339,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Award className="w-4 h-4 text-neutral-300" />
-                  <span>{"cat certificates (SIH '25, AWS AI Bharat, Cisco & Udemy)"}</span>
+                  <span>Certificates <span className="text-neutral-400 font-normal">{"— SIH '25, AWS AI Bharat, Cisco & Udemy"}</span></span>
                 </div>
               </Command.Item>
 
@@ -353,7 +353,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-neutral-300" />
-                  <span>neofetch (Display Workstation & System Specs)</span>
+                  <span>System Specs <span className="text-neutral-400 font-normal">— Workstation & Setup</span></span>
                 </div>
               </Command.Item>
 
@@ -367,7 +367,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-neutral-300" />
-                  <span>help (Show Vim Keybindings & Quick Help)</span>
+                  <span>Keyboard Shortcuts <span className="text-neutral-400 font-normal">— Keymaps & Quick Help</span></span>
                 </div>
               </Command.Item>
 
@@ -377,7 +377,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-neutral-300" />
-                  <span>vcard (Download Bratik Mukherjee .vcf)</span>
+                  <span>Download Contact Card <span className="text-neutral-400 font-normal">— Bratik Mukherjee (.vcf)</span></span>
                 </div>
               </Command.Item>
 
@@ -391,7 +391,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-neutral-300" />
-                  <span>matrix (Toggle Code Rain Canvas)</span>
+                  <span>Toggle Matrix Rain <span className="text-neutral-400 font-normal">— Background Canvas</span></span>
                 </div>
               </Command.Item>
 
@@ -417,7 +417,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Palette className="w-4 h-4 text-white" />
-                  <span>theme dark (Deep Monochrome Blackish Default)</span>
+                  <span>Dark Theme <span className="text-neutral-400 font-normal">— Deep Monochrome Default</span></span>
                 </div>
               </Command.Item>
               <Command.Item
@@ -426,7 +426,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Palette className="w-4 h-4 text-amber-400" />
-                  <span>theme gruvbox (Retro Warm Dark Terminal)</span>
+                  <span>Gruvbox Theme <span className="text-neutral-400 font-normal">— Retro Warm Dark</span></span>
                 </div>
               </Command.Item>
               <Command.Item
@@ -435,7 +435,7 @@ END:VCARD`;
               >
                 <div className="flex items-center gap-2">
                   <Palette className="w-4 h-4 text-emerald-400" />
-                  <span>theme crt (Amber Phosphor Scanline CRT)</span>
+                  <span>CRT Theme <span className="text-neutral-400 font-normal">— Phosphor Scanlines</span></span>
                 </div>
               </Command.Item>
             </Command.Group>
