@@ -1,20 +1,16 @@
 import type { MetadataRoute } from "next";
+import { GALLERY_IMAGES, SITE_URL } from "../lib/gallery-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://bratikmkj.vercel.app";
-
   return [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
       images: [
-        `${baseUrl}/images/profile/bratik-mukherjee-developer.jpg`,
-        `${baseUrl}/images/profile/bratik-mukherjee-bimbok-speaker.jpg`,
-        `${baseUrl}/images/profile/bratik-mukherjee-keynote.jpg`,
-        `${baseUrl}/images/profile/bratik-mukherjee-bimbok.jpg`,
-        `${baseUrl}/banner.png`,
+        ...GALLERY_IMAGES.map((img) => `${SITE_URL}${img.src}`),
+        `${SITE_URL}/banner.png`,
       ],
     },
   ];

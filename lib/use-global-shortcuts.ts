@@ -270,9 +270,9 @@ export function useGlobalShortcuts() {
         }
       }
 
-      // Quick tab number jumps (1 to 6)
-      if (["1", "2", "3", "4", "5", "6"].includes(e.key)) {
-        const sectionIds = ["home", "experience", "projects", "opensource", "skills", "hobbies"];
+      // Quick tab number jumps (1 to 7)
+      if (["1", "2", "3", "4", "5", "6", "7"].includes(e.key)) {
+        const sectionIds = ["home", "experience", "projects", "opensource", "skills", "hobbies", "gallery"];
         const targetId = sectionIds[parseInt(e.key) - 1];
         const elem = document.getElementById(targetId);
         if (elem) {

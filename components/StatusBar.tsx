@@ -97,8 +97,9 @@ export const StatusBar: React.FC = () => {
     projects: "3: projects.tsx",
     skills: "4: skills.json",
     hobbies: "5: hobbies.md",
-    lab: "6: lab.sh",
-    contact: "7: contact.yml",
+    gallery: "6: gallery.md",
+    lab: "7: lab.sh",
+    contact: "8: contact.yml",
   };
 
   const vimModeBgMap = {

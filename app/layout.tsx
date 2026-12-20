@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "../lib/theme-context";
+import { GALLERY_IMAGES, SITE_URL } from "../lib/gallery-data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -141,21 +142,46 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const galleryImageObjects = GALLERY_IMAGES.map((img) => ({
+    "@type": "ImageObject",
+    "@id": `${SITE_URL}${img.src}`,
+    url: `${SITE_URL}${img.src}`,
+    contentUrl: `${SITE_URL}${img.src}`,
+    width: img.width,
+    height: img.height,
+    name: `Bratik Mukherjee (Bimbok) — ${img.title}`,
+    caption: img.caption,
+    description: img.description,
+    contentLocation: img.location,
+    author: { "@id": `${SITE_URL}/#person` },
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "ProfilePage",
-        "@id": "https://bratikmkj.vercel.app/#webpage",
-        url: "https://bratikmkj.vercel.app",
+        "@id": `${SITE_URL}/#webpage`,
+        url: SITE_URL,
         name: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
         description:
           "Official portfolio of Bratik Mukherjee (Bimbok Mukherjee), Co-Founder at AlgoScope and Systems Architect based in Kolkata, India.",
-        mainEntity: { "@id": "https://bratikmkj.vercel.app/#person" },
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+        hasPart: { "@id": `${SITE_URL}/#gallery` },
+      },
+      {
+        "@type": "ImageGallery",
+        "@id": `${SITE_URL}/#gallery`,
+        url: `${SITE_URL}/#gallery`,
+        name: "Bratik Mukherjee (Bimbok) — Official Photo Gallery",
+        description:
+          "Developer portraits, keynote speeches, and stage presentations of Bratik Mukherjee (Bimbok).",
+        author: { "@id": `${SITE_URL}/#person` },
+        associatedMedia: galleryImageObjects,
       },
       {
         "@type": "Person",
-        "@id": "https://bratikmkj.vercel.app/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Bratik Mukherjee",
         alternateName: ["Bimbok Mukherjee", "Bimbok", "bim_bok"],
         givenName: "Bratik",
@@ -163,48 +189,9 @@ export default function RootLayout({
         jobTitle: "Full Stack & Software Developer — System Architect",
         description:
           "Results-driven Full-Stack Developer & Systems Architect based in Kolkata, India. Co-Founder of AlgoScope, GSSoC 2026 Maintainer, AWS Hackathon Finalist.",
-        url: "https://bratikmkj.vercel.app",
+        url: SITE_URL,
         image: [
-          {
-            "@type": "ImageObject",
-            "@id": "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-developer.jpg",
-            url: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-developer.jpg",
-            contentUrl: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-developer.jpg",
-            caption: "Bratik Mukherjee (Bimbok) - Full Stack Developer & Systems Architect",
-            description:
-              "Official portrait headshot of Bratik Mukherjee (also known as Bimbok), Software Developer and Co-Founder of AlgoScope.",
-            name: "Bratik Mukherjee (Bimbok) Developer Portrait",
-          },
-          {
-            "@type": "ImageObject",
-            "@id": "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok-speaker.jpg",
-            url: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok-speaker.jpg",
-            contentUrl: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok-speaker.jpg",
-            caption: "Bratik Mukherjee (Bimbok) delivering keynote speech on technology and entrepreneurship",
-            description:
-              "Bratik Mukherjee speaking at technical keynote event discussing engineering, systems architecture, and entrepreneurship.",
-            name: "Bratik Mukherjee Keynote Speaker",
-          },
-          {
-            "@type": "ImageObject",
-            "@id": "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-keynote.jpg",
-            url: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-keynote.jpg",
-            contentUrl: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-keynote.jpg",
-            caption: "Bratik Mukherjee addressing audience during university presentation",
-            description:
-              "Bratik Mukherjee presenting software engineering principles at university symposium at Techno Main Salt Lake.",
-            name: "Bratik Mukherjee Stage Presentation",
-          },
-          {
-            "@type": "ImageObject",
-            "@id": "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok.jpg",
-            url: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok.jpg",
-            contentUrl: "https://bratikmkj.vercel.app/images/profile/bratik-mukherjee-bimbok.jpg",
-            caption: "Bratik Mukherjee (Bimbok) portrait in West Bengal",
-            description:
-              "Photo of Bratik Mukherjee, Full Stack Developer and Systems Architect based in Kolkata, India.",
-            name: "Bratik Mukherjee (Bimbok) Outdoor Portrait",
-          },
+          ...galleryImageObjects,
           {
             "@type": "ImageObject",
             "@id": "https://avatars.githubusercontent.com/u/132834022?v=4",

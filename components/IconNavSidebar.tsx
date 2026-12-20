@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useThemeContext, SectionId } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
-import { User, Briefcase, FolderGit2, Activity, Cpu, Heart, Mail } from "lucide-react";
+import { User, Briefcase, FolderGit2, Activity, Cpu, Heart, Camera, Mail } from "lucide-react";
 
 interface NavItem {
   id: string;
@@ -22,13 +22,14 @@ export const IconNavSidebar: React.FC = () => {
     { id: "opensource", label: "Open Source", icon: Activity },
     { id: "skills", label: "Skills", icon: Cpu },
     { id: "hobbies", label: "Hobbies", icon: Heart },
+    { id: "gallery", label: "Gallery", icon: Camera },
     { id: "contact", label: "Contact", icon: Mail },
   ];
 
   // Observe active section scroll position dynamically
   useEffect(() => {
     const handleScroll = () => {
-      const sectionIds = ["home", "experience", "projects", "opensource", "skills", "hobbies", "contact"];
+      const sectionIds = ["home", "experience", "projects", "opensource", "skills", "hobbies", "gallery", "contact"];
       for (const id of sectionIds) {
         const elem = document.getElementById(id);
         if (elem) {

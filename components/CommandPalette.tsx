@@ -24,6 +24,7 @@ import {
   Play,
   UserPlus,
   Heart,
+  Camera,
   Music,
   Clapperboard,
 } from "lucide-react";
@@ -195,6 +196,17 @@ END:VCARD`;
               </Command.Item>
 
               <Command.Item
+                onSelect={() => handleSelectSection("gallery")}
+                className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
+              >
+                <div className="flex items-center gap-2">
+                  <Camera className="w-4 h-4 text-neutral-300" />
+                  <span>/gallery (Portraits, Keynotes & Talks)</span>
+                </div>
+                <kbd className="text-[10px] text-neutral-500">5</kbd>
+              </Command.Item>
+
+              <Command.Item
                 onSelect={() => handleSelectSection("contact")}
                 className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
               >
@@ -202,7 +214,7 @@ END:VCARD`;
                   <Mail className="w-4 h-4 text-neutral-300" />
                   <span>/contact (EmailJS, Phone & SSH)</span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">5</kbd>
+                <kbd className="text-[10px] text-neutral-500">6</kbd>
               </Command.Item>
             </Command.Group>
 

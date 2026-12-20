@@ -6,7 +6,7 @@ import { Project } from "./portfolio-data";
 
 export type ThemeMode = "dark" | "gruvbox" | "crt";
 export type VimMode = "NORMAL" | "COMMAND" | "VISUAL";
-export type SectionId = "home" | "experience" | "projects" | "skills" | "hobbies" | "lab" | "contact";
+export type SectionId = "home" | "experience" | "projects" | "skills" | "hobbies" | "gallery" | "lab" | "contact";
 
 interface ThemeContextType {
   theme: ThemeMode;
