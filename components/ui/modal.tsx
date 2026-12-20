@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { audioEngine } from "../../lib/audio";
@@ -12,8 +13,10 @@ export interface ModalProps {
   title?: React.ReactNode;
   icon?: React.ReactNode;
   headerActions?: React.ReactNode;
+  footer?: React.ReactNode;
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
   className?: string;
+  bodyClassName?: string;
   children: React.ReactNode;
 }
 
@@ -34,13 +37,21 @@ export const Modal: React.FC<ModalProps> = ({
   title,
   icon,
   headerActions,
+  footer,
   maxWidth = "3xl",
   className,
+  bodyClassName,
   children,
 }) => {
-  // Listen for Escape key
+  // Listen for Escape key and lock background scroll while open
   useEffect(() => {
     if (!isOpen) return;
+
+    const mainLenis = (
+      window as unknown as { lenis?: { stop: () => void; start: () => void } }
+    ).lenis;
+    if (mainLenis) mainLenis.stop();
+    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -50,7 +61,11 @@ export const Modal: React.FC<ModalProps> = ({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      if (mainLenis) mainLenis.start();
+      document.body.style.overflow = "";
+    };
   }, [isOpen, onClose]);
 
   const handleClose = () => {
@@ -58,17 +73,23 @@ export const Modal: React.FC<ModalProps> = ({
     onClose();
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 font-mono">
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 font-mono"
+        >
           {/* Backdrop Blur Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
             onClick={handleClose}
           />
 
@@ -79,7 +100,7 @@ export const Modal: React.FC<ModalProps> = ({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: "spring", damping: 24, stiffness: 300 }}
             className={cn(
-              "relative w-full rounded-2xl bg-neutral-900 border border-neutral-800 shadow-2xl overflow-hidden flex flex-col z-10 max-h-[90vh]",
+              "relative w-full rounded-2xl bg-neutral-900 border border-neutral-800 shadow-2xl overflow-hidden flex flex-col z-10 max-h-[92vh]",
               maxWidthMap[maxWidth],
               className
             )}
@@ -110,12 +131,20 @@ export const Modal: React.FC<ModalProps> = ({
             )}
 
             {/* Modal Body */}
-            <div className="overflow-y-auto flex-1 p-4 sm:p-5">
+            <div className={cn("overflow-y-auto flex-1 p-4 sm:p-5", bodyClassName)}>
               {children}
             </div>
+
+            {/* Optional Modal Footer */}
+            {footer && (
+              <div className="px-4 sm:px-5 py-3 bg-neutral-950 border-t border-neutral-800 shrink-0">
+                {footer}
+              </div>
+            )}
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
