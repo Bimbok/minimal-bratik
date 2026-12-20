@@ -29,7 +29,7 @@ export const KeyboardHelpModal: React.FC = () => {
     { key: ":", action: "Open Vim floating command prompt input" },
     { key: "?", action: "Toggle this Keyboard Shortcuts help sheet" },
     { key: "ESC", action: "Close active prompt or modal window" },
-    { key: "↑ ↑ ↓ ↓ ← → ← → B A", action: "Konami Code: Toggle Retro CRT Theme" },
+    { key: "↑ ↑ ↓ ↓ ← → ← → B A", action: "Konami Code: Confetti Easter Egg" },
   ];
 
   return (

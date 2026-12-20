@@ -3,13 +3,12 @@
 import React, { useEffect } from "react";
 import { Command } from "cmdk";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
-import { useThemeContext, SectionId, ThemeMode } from "../lib/theme-context";
+import { useThemeContext, SectionId } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { MyAnimeListIcon, HyprlandIcon } from "./BrandIcons";
 import {
   Search,
   Terminal,
-  Palette,
   Volume2,
   VolumeX,
   Layers,
@@ -34,7 +33,6 @@ export const CommandPalette: React.FC = () => {
     setCommandPaletteOpen,
     setActiveSection,
     setSelectedProject,
-    setTheme,
     toggleAudio,
     isMuted,
     setResumeOpen,
@@ -75,12 +73,6 @@ export const CommandPalette: React.FC = () => {
         elem.scrollIntoView({ behavior: "smooth" });
       }
     }
-  };
-
-  const handleSelectTheme = (t: ThemeMode) => {
-    setTheme(t);
-    setCommandPaletteOpen(false);
-    showToast(`Switched theme to ${t.toUpperCase()}`);
   };
 
   const handleDownloadVCard = () => {
@@ -389,37 +381,6 @@ END:VCARD`;
                 <div className="flex items-center gap-2">
                   {isMuted ? <VolumeX className="w-4 h-4 text-neutral-400" /> : <Volume2 className="w-4 h-4 text-white" />}
                   <span>{isMuted ? "Unmute Key Click Sounds" : "Mute Key Click Sounds"}</span>
-                </div>
-              </Command.Item>
-            </Command.Group>
-
-            {/* Themes Group */}
-            <Command.Group heading="Themes" className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1 mt-2">
-              <Command.Item
-                onSelect={() => handleSelectTheme("dark")}
-                className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
-              >
-                <div className="flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-white" />
-                  <span>Dark Theme <span className="text-neutral-400 font-normal">— Deep Monochrome Default</span></span>
-                </div>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelectTheme("gruvbox")}
-                className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
-              >
-                <div className="flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-amber-400" />
-                  <span>Gruvbox Theme <span className="text-neutral-400 font-normal">— Retro Warm Dark</span></span>
-                </div>
-              </Command.Item>
-              <Command.Item
-                onSelect={() => handleSelectTheme("crt")}
-                className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
-              >
-                <div className="flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-emerald-400" />
-                  <span>CRT Theme <span className="text-neutral-400 font-normal">— Phosphor Scanlines</span></span>
                 </div>
               </Command.Item>
             </Command.Group>

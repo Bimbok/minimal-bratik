@@ -4,13 +4,12 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { audioEngine } from "./audio";
 import { Project } from "./portfolio-data";
 
-export type ThemeMode = "dark" | "gruvbox" | "crt";
+export type ThemeMode = "dark";
 export type VimMode = "NORMAL" | "COMMAND" | "VISUAL";
 export type SectionId = "home" | "experience" | "projects" | "skills" | "hobbies" | "gallery" | "lab" | "contact";
 
 interface ThemeContextType {
   theme: ThemeMode;
-  setTheme: (theme: ThemeMode) => void;
   isMuted: boolean;
   toggleAudio: () => void;
   vimMode: VimMode;
@@ -58,7 +57,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme] = useState<ThemeMode>("dark");
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [vimModeState, setVimMode] = useState<VimMode>("NORMAL");
   const [activeSection, setActiveSection] = useState<SectionId>("home");
@@ -84,17 +83,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Load stored settings from localStorage & sync global resume/admin state from server
   useEffect(() => {
     const timer = setTimeout(() => {
-      const savedTheme = localStorage.getItem("mini_portfolio_theme") as ThemeMode | null;
-      if (savedTheme && ["dark", "gruvbox", "crt"].includes(savedTheme)) {
-        setThemeState(savedTheme);
-      }
       const savedAudio = localStorage.getItem("mini_portfolio_muted");
       if (savedAudio !== null) {
         const muted = savedAudio === "true";
         setIsMuted(muted);
         audioEngine.setMuted(muted);
       }
-      // Clean up legacy localStorage-only resume/admin keys
+      // Clean up legacy theme & localStorage-only resume/admin keys
+      localStorage.removeItem("mini_portfolio_theme");
       localStorage.removeItem("bimbok_active_resume_id");
       localStorage.removeItem("bimbok_admin_authenticated");
     }, 0);
@@ -142,12 +138,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setActiveResumeIdState(id);
   };
 
-  const setTheme = (newTheme: ThemeMode) => {
-    setThemeState(newTheme);
-    localStorage.setItem("mini_portfolio_theme", newTheme);
-    audioEngine.playChime();
-  };
-
   const toggleAudio = () => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
@@ -177,7 +167,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ThemeContext.Provider
       value={{
         theme,
-        setTheme,
         isMuted,
         toggleAudio,
         vimMode,

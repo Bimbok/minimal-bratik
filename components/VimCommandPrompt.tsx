@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
-import { useThemeContext, ThemeMode } from "../lib/theme-context";
+import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { Terminal, X } from "lucide-react";
 
@@ -11,7 +11,6 @@ export const VimCommandPrompt: React.FC = () => {
     vimPromptOpen,
     setVimPromptOpen,
     setSelectedProject,
-    setTheme,
     setResumeOpen,
     setAnimeModalOpen,
     setRiceModalOpen,
@@ -90,15 +89,6 @@ export const VimCommandPrompt: React.FC = () => {
         const elem = document.getElementById("projects");
         if (elem) elem.scrollIntoView({ behavior: "smooth" });
       }
-    } else if (main === "theme") {
-      if (arg === "dark" || arg === "gruvbox" || arg === "crt") {
-        setTheme(arg as ThemeMode);
-        setVimPromptOpen(false);
-        showToast(`Theme changed to ${arg}`);
-      } else {
-        audioEngine.playError();
-        showToast("Usage: :theme [dark | gruvbox | crt]");
-      }
     } else if (main === "sound" || main === "mute") {
       toggleAudio();
       setVimPromptOpen(false);
@@ -152,7 +142,7 @@ export const VimCommandPrompt: React.FC = () => {
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="cat resume | fetch | theme dark | q"
+            placeholder="cat resume | fetch | sound | q"
             className="w-full bg-transparent text-white focus:outline-none placeholder:text-neutral-500 text-xs font-mono"
           />
           <button

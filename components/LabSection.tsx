@@ -13,7 +13,7 @@ interface HistoryEntry {
 }
 
 export const LabSection: React.FC = () => {
-  const { setTheme, toggleAudio, setResumeOpen, setNeofetchOpen, setMusicModalOpen, setMovieModalOpen } = useThemeContext();
+  const { toggleAudio, setResumeOpen, setNeofetchOpen, setMusicModalOpen, setMovieModalOpen } = useThemeContext();
   const [inputVal, setInputVal] = useState("");
   const [history, setHistory] = useState<HistoryEntry[]>([
     {
@@ -24,7 +24,7 @@ export const LabSection: React.FC = () => {
             ⚡ Welcome to agy-sh v2.4 (x86_64-pc-linux-gnu)
           </p>
           <p className="text-[var(--text-muted)]">
-            Type <span className="text-[var(--text-primary)] font-semibold">help</span> to list available commands or try <span className="text-[var(--text-primary)] font-semibold">neofetch</span>, <span className="text-[var(--text-primary)] font-semibold">theme crt</span>, or <span className="text-[var(--text-primary)] font-semibold">sudo rm -rf /</span>.
+            Type <span className="text-[var(--text-primary)] font-semibold">help</span> to list available commands or try <span className="text-[var(--text-primary)] font-semibold">neofetch</span>, <span className="text-[var(--text-primary)] font-semibold">ls</span>, or <span className="text-[var(--text-primary)] font-semibold">sudo rm -rf /</span>.
           </p>
         </div>
       ),
@@ -57,7 +57,6 @@ export const LabSection: React.FC = () => {
             <div><span className="text-[var(--accent-color)] font-bold">cat &lt;file&gt;</span> - Read file (resume, bio, skills)</div>
             <div><span className="text-[var(--accent-color)] font-bold">fetch / neofetch</span> - Show system specifications</div>
             <div><span className="text-[var(--accent-color)] font-bold">ls</span> - List directory contents</div>
-            <div><span className="text-[var(--accent-color)] font-bold">theme &lt;name&gt;</span> - Switch theme (dark, gruvbox, crt)</div>
             <div><span className="text-[var(--accent-color)] font-bold">sound / mute</span> - Toggle mechanical key audio</div>
             <div><span className="text-[var(--accent-color)] font-bold">whoami</span> - Display active session user</div>
             <div><span className="text-[var(--accent-color)] font-bold">ping</span> - Check network connection latency</div>
@@ -116,15 +115,6 @@ export const LabSection: React.FC = () => {
       case "neofetch":
         setNeofetchOpen(true);
         output = <p className="text-xs text-[var(--accent-color)] font-bold">Rendering system specs neofetch...</p>;
-        break;
-
-      case "theme":
-        if (arg === "dark" || arg === "gruvbox" || arg === "crt") {
-          setTheme(arg);
-          output = <p className="text-xs text-emerald-400">Theme switched to: {arg}</p>;
-        } else {
-          output = <p className="text-xs text-red-400">Usage: theme [dark | gruvbox | crt]</p>;
-        }
         break;
 
       case "sound":
@@ -255,7 +245,7 @@ export const LabSection: React.FC = () => {
               type="text"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
-              placeholder="type 'help', 'neofetch', 'cat resume', 'theme crt'..."
+              placeholder="type 'help', 'neofetch', 'cat resume', 'ls'..."
               className="flex-1 bg-transparent text-[var(--text-primary)] focus:outline-none placeholder:text-[var(--text-muted)] font-mono text-xs"
             />
             <button

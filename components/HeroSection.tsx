@@ -6,11 +6,11 @@ import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { GithubHoverCard } from "./GithubHoverCard";
 import { XIcon, BlueskyIcon, InstagramIcon, YoutubeIcon, RedditIcon, GmailIcon, ResumeIcon } from "./BrandIcons";
-import { Command, Sun, Award } from "lucide-react";
+import { Command, Award } from "lucide-react";
 import { Button, LinkButton } from "./ui";
 
 export const HeroSection: React.FC = () => {
-  const { setResumeOpen, setCommandPaletteOpen, setCertificationsOpen, theme, setTheme } = useThemeContext();
+  const { setResumeOpen, setCommandPaletteOpen, setCertificationsOpen } = useThemeContext();
 
   return (
     <section id="home" className="space-y-6">
@@ -55,14 +55,6 @@ export const HeroSection: React.FC = () => {
             >
               <Command className="w-3.5 h-3.5 text-neutral-300" />
               <span>⌘K</span>
-            </button>
-
-            <button
-              onClick={() => setTheme(theme === "dark" ? "gruvbox" : theme === "gruvbox" ? "crt" : "dark")}
-              className="p-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white transition-colors"
-              title="Toggle Theme"
-            >
-              <Sun className="w-4 h-4" />
             </button>
           </div>
         </div>
