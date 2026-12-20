@@ -16,7 +16,6 @@ export const VimCommandPrompt: React.FC = () => {
     setAnimeModalOpen,
     setRiceModalOpen,
     setNeofetchOpen,
-    setMatrixRainActive,
     toggleAudio,
     showToast,
     setCommandPaletteOpen,
@@ -100,10 +99,6 @@ export const VimCommandPrompt: React.FC = () => {
         audioEngine.playError();
         showToast("Usage: :theme [dark | gruvbox | crt]");
       }
-    } else if (main === "matrix") {
-      setMatrixRainActive((prev) => !prev);
-      setVimPromptOpen(false);
-      showToast("Toggled Matrix Code Rain");
     } else if (main === "sound" || main === "mute") {
       toggleAudio();
       setVimPromptOpen(false);
@@ -157,7 +152,7 @@ export const VimCommandPrompt: React.FC = () => {
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="cat resume | fetch | theme dark | matrix | q"
+            placeholder="cat resume | fetch | theme dark | q"
             className="w-full bg-transparent text-white focus:outline-none placeholder:text-neutral-500 text-xs font-mono"
           />
           <button

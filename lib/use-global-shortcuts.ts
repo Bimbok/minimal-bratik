@@ -22,7 +22,6 @@ export function useGlobalShortcuts() {
     setCommandPaletteOpen,
     setVimPromptOpen,
     setKeyboardHelpOpen,
-    setMatrixRainActive,
     setTheme,
     theme,
     showToast,
@@ -85,10 +84,9 @@ export function useGlobalShortcuts() {
         konamiIndexRef.current += 1;
         if (konamiIndexRef.current === KONAMI_CODE.length) {
           konamiIndexRef.current = 0;
-          setMatrixRainActive(true);
           setTheme(theme === "crt" ? "dark" : "crt");
           audioEngine.playChime();
-          showToast("🎮 KONAMI CODE UNLOCKED! Matrix & Retro CRT Mode Enabled.");
+          showToast("🎮 KONAMI CODE UNLOCKED! Retro CRT Mode Toggled.");
           try {
             import("canvas-confetti").then((confetti) => {
               confetti.default({
@@ -300,7 +298,6 @@ export function useGlobalShortcuts() {
     setCommandPaletteOpen,
     setVimPromptOpen,
     setKeyboardHelpOpen,
-    setMatrixRainActive,
     setTheme,
     showToast,
     setSelectedProject,

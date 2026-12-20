@@ -12,7 +12,6 @@ import {
   Palette,
   Volume2,
   VolumeX,
-  Sparkles,
   Layers,
   Code2,
   Mail,
@@ -46,7 +45,6 @@ export const CommandPalette: React.FC = () => {
     setMovieModalOpen,
     setRiceModalOpen,
     setKeyboardHelpOpen,
-    setMatrixRainActive,
     showToast,
   } = useThemeContext();
 
@@ -378,20 +376,6 @@ END:VCARD`;
                 <div className="flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-neutral-300" />
                   <span>Download Contact Card <span className="text-neutral-400 font-normal">— Bratik Mukherjee (.vcf)</span></span>
-                </div>
-              </Command.Item>
-
-              <Command.Item
-                onSelect={() => {
-                  setCommandPaletteOpen(false);
-                  setMatrixRainActive((prev) => !prev);
-                  audioEngine.playChime();
-                }}
-                className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
-              >
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-neutral-300" />
-                  <span>Toggle Matrix Rain <span className="text-neutral-400 font-normal">— Background Canvas</span></span>
                 </div>
               </Command.Item>
 

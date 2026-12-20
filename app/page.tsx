@@ -27,7 +27,6 @@ import { KeyboardHelpModal } from "../components/KeyboardHelpModal";
 import { ProjectDetailModal } from "../components/ProjectDetailModal";
 import { ToastNotification } from "../components/ToastNotification";
 import { FloatingScrollButtons } from "../components/FloatingScrollButtons";
-import { MatrixRainCanvas } from "../components/MatrixRainCanvas";
 
 export default function Home() {
   // Register global Vim keybindings & shortcuts
@@ -37,9 +36,6 @@ export default function Home() {
     <SmoothScrollProvider>
       <div className="min-h-screen bg-[#050505] text-neutral-200 relative pb-20 selection:bg-white selection:text-black">
         
-        {/* Background Matrix Rain (if activated) */}
-        <MatrixRainCanvas />
-
         {/* Fixed Vertical Icon Navigation Dock (Pinned on left viewport) */}
         <IconNavSidebar />
 

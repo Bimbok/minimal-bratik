@@ -47,8 +47,6 @@ interface ThemeContextType {
   setRiceModalTab: (tab: "gallery" | "video" | "dotfiles") => void;
   keyboardHelpOpen: boolean;
   setKeyboardHelpOpen: (open: boolean) => void;
-  matrixRainActive: boolean;
-  setMatrixRainActive: (active: boolean | ((prev: boolean) => boolean)) => void;
   selectedProject: Project | null;
   setSelectedProject: (project: Project | null) => void;
 
@@ -79,7 +77,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [riceModalOpen, setRiceModalOpen] = useState(false);
   const [riceModalTab, setRiceModalTab] = useState<"gallery" | "video" | "dotfiles">("gallery");
   const [keyboardHelpOpen, setKeyboardHelpOpen] = useState(false);
-  const [matrixRainActive, setMatrixRainActive] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -149,11 +146,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setThemeState(newTheme);
     localStorage.setItem("mini_portfolio_theme", newTheme);
     audioEngine.playChime();
-    
-    // Auto toggle matrix rain if CRT theme is picked
-    if (newTheme === "crt") {
-      setMatrixRainActive(true);
-    }
   };
 
   const toggleAudio = () => {
@@ -218,8 +210,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setRiceModalTab,
         keyboardHelpOpen,
         setKeyboardHelpOpen,
-        matrixRainActive,
-        setMatrixRainActive,
         selectedProject,
         setSelectedProject,
         toastMessage,

@@ -13,7 +13,7 @@ interface HistoryEntry {
 }
 
 export const LabSection: React.FC = () => {
-  const { setTheme, setMatrixRainActive, toggleAudio, setResumeOpen, setNeofetchOpen, setMusicModalOpen, setMovieModalOpen } = useThemeContext();
+  const { setTheme, toggleAudio, setResumeOpen, setNeofetchOpen, setMusicModalOpen, setMovieModalOpen } = useThemeContext();
   const [inputVal, setInputVal] = useState("");
   const [history, setHistory] = useState<HistoryEntry[]>([
     {
@@ -24,7 +24,7 @@ export const LabSection: React.FC = () => {
             ⚡ Welcome to agy-sh v2.4 (x86_64-pc-linux-gnu)
           </p>
           <p className="text-[var(--text-muted)]">
-            Type <span className="text-[var(--text-primary)] font-semibold">help</span> to list available commands or try <span className="text-[var(--text-primary)] font-semibold">neofetch</span>, <span className="text-[var(--text-primary)] font-semibold">matrix</span>, or <span className="text-[var(--text-primary)] font-semibold">sudo rm -rf /</span>.
+            Type <span className="text-[var(--text-primary)] font-semibold">help</span> to list available commands or try <span className="text-[var(--text-primary)] font-semibold">neofetch</span>, <span className="text-[var(--text-primary)] font-semibold">theme crt</span>, or <span className="text-[var(--text-primary)] font-semibold">sudo rm -rf /</span>.
           </p>
         </div>
       ),
@@ -58,7 +58,6 @@ export const LabSection: React.FC = () => {
             <div><span className="text-[var(--accent-color)] font-bold">fetch / neofetch</span> - Show system specifications</div>
             <div><span className="text-[var(--accent-color)] font-bold">ls</span> - List directory contents</div>
             <div><span className="text-[var(--accent-color)] font-bold">theme &lt;name&gt;</span> - Switch theme (dark, gruvbox, crt)</div>
-            <div><span className="text-[var(--accent-color)] font-bold">matrix</span> - Toggle digital Matrix code rain</div>
             <div><span className="text-[var(--accent-color)] font-bold">sound / mute</span> - Toggle mechanical key audio</div>
             <div><span className="text-[var(--accent-color)] font-bold">whoami</span> - Display active session user</div>
             <div><span className="text-[var(--accent-color)] font-bold">ping</span> - Check network connection latency</div>
@@ -126,11 +125,6 @@ export const LabSection: React.FC = () => {
         } else {
           output = <p className="text-xs text-red-400">Usage: theme [dark | gruvbox | crt]</p>;
         }
-        break;
-
-      case "matrix":
-        setMatrixRainActive((prev) => !prev);
-        output = <p className="text-xs text-emerald-400">Toggled Matrix Rain sequence!</p>;
         break;
 
       case "sound":
@@ -261,7 +255,7 @@ export const LabSection: React.FC = () => {
               type="text"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
-              placeholder="type 'help', 'neofetch', 'cat resume', 'matrix'..."
+              placeholder="type 'help', 'neofetch', 'cat resume', 'theme crt'..."
               className="flex-1 bg-transparent text-[var(--text-primary)] focus:outline-none placeholder:text-[var(--text-muted)] font-mono text-xs"
             />
             <button
@@ -274,7 +268,7 @@ export const LabSection: React.FC = () => {
         </div>
       ) : (
         /* Dev Utility Playground */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
+        <div className="grid grid-cols-1 gap-6 font-mono text-xs">
           
           {/* Base64 & Hash Generator */}
           <div className="p-5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] space-y-3">
@@ -296,28 +290,6 @@ export const LabSection: React.FC = () => {
                 </code>
               </div>
             </div>
-          </div>
-
-          {/* Matrix Trigger Quick Launcher */}
-          <div className="p-5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-color)] flex flex-col justify-between space-y-4">
-            <div>
-              <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
-                <TermIcon className="w-4 h-4 text-[var(--accent-color)]" />
-                <span>Retro Matrix Digital Rain Trigger</span>
-              </h3>
-              <p className="text-xs text-[var(--text-secondary)] mt-2 leading-relaxed">
-                Launch hardware-accelerated Matrix canvas code rain effect or test retro CRT green phosphor mode.
-              </p>
-            </div>
-            <button
-              onClick={() => {
-                audioEngine.playChime();
-                setMatrixRainActive((prev) => !prev);
-              }}
-              className="w-full py-2.5 rounded bg-[var(--badge-bg)] border border-[var(--accent-color)] text-[var(--accent-color)] font-bold hover:brightness-110 transition-all text-center"
-            >
-              [Toggle Matrix Code Rain]
-            </button>
           </div>
 
         </div>
