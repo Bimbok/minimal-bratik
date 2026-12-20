@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { isMobileBrowser } from "../lib/scroll-utils";
+import { useModalLenis } from "../lib/use-modal-lenis";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, MusicData } from "../lib/portfolio-data";
 import { Modal } from "./ui/modal";
@@ -48,46 +47,11 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
     };
   }, [musicModalOpen]);
 
-  // Lock outer body scroll while modal is active
-  useEffect(() => {
-    const mainLenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
-    if (musicModalOpen) {
-      if (mainLenis) mainLenis.stop();
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      if (mainLenis) mainLenis.start();
-      document.body.style.overflow = "";
-    };
-  }, [musicModalOpen]);
-
-  // Dedicated Lenis smooth momentum scrolling inside the modal (disabled on mobile browsers)
-  useEffect(() => {
-    if (isMobileBrowser()) return;
-    if (!musicModalOpen || !scrollWrapperRef.current || !scrollContentRef.current) return;
-
-    const modalLenis = new Lenis({
-      wrapper: scrollWrapperRef.current,
-      content: scrollContentRef.current,
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.2,
-      infinite: false,
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      modalLenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      modalLenis.destroy();
-    };
-  }, [musicModalOpen, activeTab, liveMusic]);
+  // Dedicated Lenis smooth momentum scrolling inside the modal (handled via shared hook)
+  useModalLenis(scrollWrapperRef, scrollContentRef, {
+    enabled: musicModalOpen,
+    deps: [activeTab, liveMusic],
+  });
 
   const music = liveMusic || PORTFOLIO_DATA.hobbies.music;
   if (!music) return null;

@@ -1,24 +1,12 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { useThemeContext } from "../lib/theme-context";
 import { Keyboard } from "lucide-react";
 import { Modal } from "./ui/modal";
 
 export const KeyboardHelpModal: React.FC = () => {
   const { keyboardHelpOpen, setKeyboardHelpOpen } = useThemeContext();
-
-  useEffect(() => {
-    const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
-    if (keyboardHelpOpen) {
-      if (lenis) lenis.stop();
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      if (lenis) lenis.start();
-      document.body.style.overflow = "";
-    };
-  }, [keyboardHelpOpen]);
 
   const shortcuts = [
     { key: "j / k", action: "Scroll down / up smoothly" },
