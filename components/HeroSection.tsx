@@ -29,7 +29,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* Profile Info Header */}
-      <div className="relative px-2 sm:px-4 -mt-20 sm:-mt-24 space-y-4 font-mono z-10">
+      <div className="relative px-2 sm:px-4 -mt-20 sm:-mt-24 space-y-4 font-sans z-10">
         
         {/* Avatar & Top Right Commands */}
         <div className="flex items-end justify-between gap-4">
@@ -44,17 +44,17 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Quick command buttons inside hero */}
-          <div className="flex items-center gap-2 text-xs pb-1">
+          <div className="flex items-center gap-2 text-xs pb-1 font-mono">
             <button
               onClick={() => {
                 audioEngine.playKeyClick("down");
                 setCommandPaletteOpen(true);
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5"
-              title="Command Menu (Cmd + K)"
+              className="px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              title="Command Menu (Cmd / Ctrl + K)"
             >
               <Command className="w-3.5 h-3.5 text-neutral-300" />
-              <span>⌘K</span>
+              <span>K</span>
             </button>
           </div>
         </div>
@@ -65,11 +65,11 @@ export const HeroSection: React.FC = () => {
             <h1 className="text-3xl sm:text-4xl font-black tracking-[-0.03em] leading-none text-white font-sans">
               {PORTFOLIO_DATA.profile.name}
             </h1>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-neutral-900 text-neutral-300 border border-neutral-800 font-medium">
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-neutral-900 text-neutral-300 border border-neutral-800 font-mono font-medium">
               B.Tech IT
             </span>
           </div>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-neutral-400 font-mono">
             {PORTFOLIO_DATA.profile.role}
           </p>
         </div>
