@@ -82,7 +82,6 @@ export const ResumeModal: React.FC = () => {
 
   useModalLenis(wrapperRef, contentRef, {
     enabled: resumeOpen,
-    wheelMultiplier: 0.8,
     deps: [isAdmin, liveResumes],
   });
 

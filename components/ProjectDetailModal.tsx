@@ -17,7 +17,6 @@ export const ProjectDetailModal: React.FC = () => {
 
   useModalLenis(wrapperRef, contentRef, {
     enabled: Boolean(selectedProject),
-    wheelMultiplier: 0.8,
   });
 
   if (!selectedProject) return null;

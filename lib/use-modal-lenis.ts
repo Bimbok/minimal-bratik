@@ -17,7 +17,7 @@ interface UseModalLenisOptions {
 export function useModalLenis(
   wrapperRef: RefObject<HTMLDivElement | null>,
   contentRef: RefObject<HTMLDivElement | null>,
-  { enabled, wheelMultiplier = 0.85, deps = [] }: UseModalLenisOptions
+  { enabled, wheelMultiplier = 1.15, deps = [] }: UseModalLenisOptions
 ) {
   useEffect(() => {
     if (!enabled || isMobileBrowser()) return;
@@ -26,10 +26,10 @@ export function useModalLenis(
     const modalLenis = new Lenis({
       wrapper: wrapperRef.current,
       content: contentRef.current,
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
+      duration: 0.95,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       wheelMultiplier,
-      touchMultiplier: 1.2,
+      touchMultiplier: 1.5,
       infinite: false,
     });
 

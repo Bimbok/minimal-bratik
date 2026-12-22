@@ -17,7 +17,6 @@ export const CertificationsModal: React.FC = () => {
 
   useModalLenis(wrapperRef, contentRef, {
     enabled: certificationsOpen,
-    wheelMultiplier: 0.8,
   });
 
   // Close lightbox on Escape before outer modal handles it

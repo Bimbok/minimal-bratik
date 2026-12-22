@@ -30,10 +30,10 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
       if (lenis) return;
 
       lenis = new Lenis({
-        duration: 2.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
-        wheelMultiplier: 0.65,
-        touchMultiplier: 1.2,
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        wheelMultiplier: 1.15,
+        touchMultiplier: 1.5,
         infinite: false,
       });
 
