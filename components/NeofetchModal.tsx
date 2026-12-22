@@ -41,7 +41,7 @@ export const NeofetchModal: React.FC = () => {
       isOpen={neofetchOpen}
       onClose={() => setNeofetchOpen(false)}
       title="system_specs.neofetch"
-      icon={<Cpu className="w-4 h-4 text-emerald-400" />}
+      icon={<Cpu className="w-4 h-4 text-sky-400" />}
       maxWidth="2xl"
       className="bg-[var(--bg-card)] border-[var(--border-color)] text-xs text-[var(--text-primary)]"
       headerActions={
@@ -51,7 +51,7 @@ export const NeofetchModal: React.FC = () => {
           onClick={handleCopySpecs}
           className="text-[10px] gap-1 px-2 py-1"
         >
-          {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+          {copied ? <Check className="w-3 h-3 text-sky-400" /> : <Copy className="w-3 h-3" />}
           <span>{copied ? "Copied!" : "Copy JSON"}</span>
         </Button>
       }

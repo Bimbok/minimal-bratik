@@ -62,7 +62,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
         </div>
         <div className="px-2 py-1 border-l border-neutral-800/80">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Completed</div>
-          <div className="text-xs sm:text-sm font-bold text-emerald-400 mt-0.5">{stats.completed} Titles</div>
+          <div className="text-xs sm:text-sm font-bold text-sky-400 mt-0.5">{stats.completed} Titles</div>
         </div>
       </div>
 
@@ -104,8 +104,8 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
                   loading="lazy"
                 />
                 {item.status === "watching" && (
-                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-emerald-500/50 text-[9px] font-bold text-emerald-400 flex items-center gap-1 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-sky-500/50 text-[9px] font-bold text-sky-400 flex items-center gap-1 font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                     Watching
                   </div>
                 )}
@@ -145,7 +145,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
                 {/* Progress Bar & Episodes */}
                 <div className="mt-2.5 pt-2 border-t border-neutral-800/80">
                   <div className="flex items-center justify-between text-[10px] font-mono mb-1">
-                    <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                    <span className="text-sky-400 font-semibold flex items-center gap-1">
                       <Play className="w-2.5 h-2.5 fill-current" />
                       Ep {item.episodesWatched} / {item.totalEpisodes}
                     </span>
@@ -154,7 +154,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
 
                   <div className="w-full h-1.5 rounded-full bg-neutral-950 border border-neutral-800 overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                      className="h-full bg-sky-500 rounded-full transition-all duration-500"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>

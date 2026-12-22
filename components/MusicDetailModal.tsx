@@ -39,9 +39,9 @@ const ModalTrackArt: React.FC<{
       {showEqOverlay && track.nowPlaying && (
         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
           <span className="flex items-center gap-0.5 h-3">
-            <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
-            <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:150ms]" />
-            <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:300ms]" />
+            <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
+            <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:150ms]" />
+            <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:300ms]" />
           </span>
         </div>
       )}
@@ -255,7 +255,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                           {track.nowPlaying && (
                             <Badge
                               variant="status"
-                              className="text-emerald-400 border-emerald-800/60 bg-emerald-950/50 shrink-0"
+                              className="text-sky-400 border-sky-800/60 bg-sky-950/50 shrink-0"
                             >
                               Now Playing
                             </Badge>

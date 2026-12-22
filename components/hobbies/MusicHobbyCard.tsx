@@ -98,7 +98,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                 variant={isNowPlaying ? "status" : "subtle"}
                 className={
                   isNowPlaying
-                    ? "text-emerald-400 border-emerald-800/60 bg-emerald-950/60 text-[9px]"
+                    ? "text-sky-400 border-sky-800/60 bg-sky-950/60 text-[9px]"
                     : "text-[9px]"
                 }
               >
@@ -128,7 +128,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                 <div className="absolute w-4 h-4 rounded-full bg-neutral-950 border border-neutral-600 flex items-center justify-center shadow">
                   <div
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isNowPlaying ? "bg-emerald-400" : "bg-[#eb743b]"
+                      isNowPlaying ? "bg-sky-400" : "bg-[#eb743b]"
                     }`}
                   />
                 </div>
@@ -194,7 +194,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                   {track.nowPlaying ? (
                     <Badge
                       variant="status"
-                      className="text-emerald-400 border-emerald-800/60 bg-emerald-950/60 text-[9px] py-0 px-1.5"
+                      className="text-sky-400 border-sky-800/60 bg-sky-950/60 text-[9px] py-0 px-1.5"
                     >
                       Now Playing
                     </Badge>

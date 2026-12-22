@@ -41,9 +41,9 @@ export const HeroSection: React.FC = () => {
             <img
               src="https://avatars.githubusercontent.com/u/132834022?v=4"
               alt={PORTFOLIO_DATA.profile.name}
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[#08090b] shadow-2xl object-cover bg-neutral-900"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#08090b] shadow-2xl object-cover bg-neutral-900"
             />
-            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#08090b]" />
+            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#08090b]" />
           </div>
 
           {/* Quick command buttons inside hero */}

@@ -180,7 +180,7 @@ export const HobbySection: React.FC = () => {
             icon: <ListenBrainzIcon className="w-3.5 h-3.5 shrink-0" />,
             badge: musicData.nowPlaying ? (
               <span
-                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0"
                 title="Now Playing"
               />
             ) : undefined,
@@ -195,7 +195,7 @@ export const HobbySection: React.FC = () => {
             icon: <TraktIcon className="w-3.5 h-3.5 text-[#7349CC] shrink-0" />,
             badge: cinemaData.nowWatching ? (
               <span
-                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0"
                 title="Now Watching"
               />
             ) : undefined,

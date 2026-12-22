@@ -103,7 +103,7 @@ export const GithubHoverCard: React.FC = () => {
                   alt={profile.login}
                   className="w-12 h-12 rounded-lg border border-neutral-700 object-cover bg-neutral-900"
                 />
-                <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-neutral-900" />
+                <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-neutral-900" />
               </div>
 
               <div className="flex-1 min-w-0">

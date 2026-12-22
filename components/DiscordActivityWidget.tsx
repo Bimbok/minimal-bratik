@@ -522,15 +522,15 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
                       {isListening ? (
                         <>
                           <span className="flex items-center gap-0.5 h-2">
-                            <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
-                            <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:200ms]" />
-                            <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:400ms]" />
+                            <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
+                            <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:200ms]" />
+                            <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:400ms]" />
                           </span>
                           <span>LISTENING</span>
                         </>
                       ) : isWatching ? (
                         <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                           <span>WATCHING</span>
                         </>
                       ) : (
@@ -601,9 +601,9 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
                   />
                   <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono inline-flex items-center gap-1">
                     <span className="flex items-center gap-0.5 h-2">
-                      <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
-                      <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:200ms]" />
-                      <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:400ms]" />
+                      <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
+                      <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:200ms]" />
+                      <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:400ms]" />
                     </span>
                     <span>LISTENING</span>
                   </span>

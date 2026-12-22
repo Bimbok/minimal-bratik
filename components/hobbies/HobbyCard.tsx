@@ -160,11 +160,11 @@ export const HobbyBoxedStats: React.FC<{ stats: HobbyBoxedStat[] }> = ({ stats }
 );
 
 export const LiveEqualizerLabel: React.FC<{ label: string }> = ({ label }) => (
-  <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
+  <span className="text-[10px] text-sky-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
     <span className="flex items-center gap-0.5 h-2.5">
-      <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
-      <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:150ms]" />
-      <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:300ms]" />
+      <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
+      <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:150ms]" />
+      <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:300ms]" />
     </span>
     <span>{label}</span>
   </span>

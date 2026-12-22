@@ -155,7 +155,7 @@ export const AnimeDetailModal: React.FC = () => {
         </div>
         <div className="px-2 py-0.5 border-l border-neutral-800/80">
           <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Total Entries</div>
-          <div className="text-xs font-bold text-emerald-400">{stats.totalEntries} Titles</div>
+          <div className="text-xs font-bold text-sky-400">{stats.totalEntries} Titles</div>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ export const AnimeDetailModal: React.FC = () => {
               {
                 id: "watching",
                 label: `Watching (${watchingCount})`,
-                icon: <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />,
+                icon: <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0" />,
               },
               {
                 id: "completed",
@@ -248,8 +248,8 @@ export const AnimeDetailModal: React.FC = () => {
                         loading="lazy"
                       />
                       {item.status === "watching" && (
-                        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-emerald-500/40 text-[9px] font-bold text-emerald-400 flex items-center gap-1 font-mono">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-sky-500/40 text-[9px] font-bold text-sky-400 flex items-center gap-1 font-mono">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                           Live
                         </div>
                       )}
@@ -300,7 +300,7 @@ export const AnimeDetailModal: React.FC = () => {
                                 <CheckCircle2 className="w-2.5 h-2.5 text-neutral-400" /> Completed
                               </span>
                             ) : (
-                              <span className="text-emerald-400 font-semibold">
+                              <span className="text-sky-400 font-semibold">
                                 Ep {item.episodesWatched} / {item.totalEpisodes}
                               </span>
                             )}
@@ -311,7 +311,7 @@ export const AnimeDetailModal: React.FC = () => {
                         <div className="w-full h-1.5 rounded-full bg-neutral-950 border border-neutral-800 overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
-                              item.status === "completed" ? "bg-neutral-400" : "bg-emerald-500"
+                              item.status === "completed" ? "bg-neutral-400" : "bg-sky-500"
                             }`}
                             style={{ width: `${progressPct}%` }}
                           />

@@ -69,7 +69,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                 variant={isWatching ? "status" : "subtle"}
                 className={
                   isWatching
-                    ? "text-emerald-400 border-emerald-800/60 bg-emerald-950/60 text-[9px]"
+                    ? "text-sky-400 border-sky-800/60 bg-sky-950/60 text-[9px]"
                     : "text-[9px]"
                 }
               >

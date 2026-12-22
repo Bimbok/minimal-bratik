@@ -234,8 +234,8 @@ END:VCARD`;
           </div>
 
           {sentSuccess ? (
-            <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-800/80 text-emerald-300 text-xs flex items-center gap-2.5 animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-sky-950/40 border border-sky-800/80 text-sky-300 text-xs flex items-center gap-2.5 animate-in fade-in">
+              <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
               <span>{statusMessage || "Message delivered successfully! I will reply shortly."}</span>
             </div>
           ) : (
