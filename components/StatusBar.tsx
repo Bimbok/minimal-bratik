@@ -108,7 +108,7 @@ export const StatusBar: React.FC = () => {
       onFocus={handleMouseEnter}
       onBlur={handleMouseLeave}
       className={cn(
-        "hidden md:flex fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-4xl w-auto px-3.5 py-1.5 rounded-2xl bg-[#0b0c0e]/95 border border-neutral-800/90 shadow-2xl backdrop-blur-xl font-mono text-[11px] select-none items-center justify-between gap-4 transition-all duration-300 ease-out",
+        "hidden md:flex fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-4xl w-auto px-3.5 py-1.5 rounded-2xl bg-[#101216]/95 border border-neutral-700/60 shadow-2xl backdrop-blur-xl font-mono text-[11px] select-none items-center justify-between gap-4 transition-all duration-300 ease-out",
         isVisible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-16 opacity-0 pointer-events-none"

@@ -8,19 +8,19 @@
 @layer base {
   :root,
   [data-theme="dark"] {
-    --bg-main: #050505;
-    --bg-card: #0d0e11;
-    --bg-card-hover: #14161b;
-    --border-color: #1c1e24;
-    --border-highlight: #2d313a;
+    --bg-main: #020203;
+    --bg-card: #101216;
+    --bg-card-hover: #171a20;
+    --border-color: #252830;
+    --border-highlight: #3a3f4b;
     --text-primary: #f3f4f6;
     --text-secondary: #9ca3af;
     --text-muted: #9ca3af;
     --accent-color: #e5e7eb;
     --accent-glow: rgba(255, 255, 255, 0.08);
-    --badge-bg: #18191d;
+    --badge-bg: #1c2028;
     --badge-text: #e5e7eb;
-    --terminal-bg: #08090b;
+    --terminal-bg: #0a0b0e;
   }
 
   html {

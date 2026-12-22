@@ -371,9 +371,9 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   }
 
   return (
-    <div className="rounded-xl bg-neutral-950/75 border border-neutral-800/80 overflow-hidden backdrop-blur-md group relative flex flex-col h-full max-h-[168px] lg:max-h-none">
+    <div className="rounded-xl bg-[#0b0c10]/90 border border-neutral-700/55 overflow-hidden backdrop-blur-md group relative flex flex-col h-full max-h-[168px] lg:max-h-none shadow-inner">
       {/* Subtle Top Meta Strip (pinned) */}
-      <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-800/60 bg-neutral-950/60 text-[10px] font-mono shrink-0">
+      <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-700/45 bg-[#171a20]/90 text-[10px] font-mono shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

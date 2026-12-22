@@ -49,7 +49,7 @@ export const ExperienceSection: React.FC = () => {
           return (
             <Card
               key={item.id}
-              className="rounded-xl bg-neutral-900/60 border border-neutral-800/70 hover:border-neutral-700/80 transition-colors font-mono"
+              className="rounded-xl bg-[#171a20] border border-neutral-700/55 hover:bg-[#1c2028] hover:border-neutral-600/80 transition-colors font-mono"
             >
               {/* Header Row */}
               <button
@@ -58,7 +58,7 @@ export const ExperienceSection: React.FC = () => {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   {/* Real Official Brand Logo Image */}
-                  <div className="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800/80 overflow-hidden shrink-0 p-1 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#0c0d11] border border-neutral-700/50 overflow-hidden shrink-0 p-1 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.logoUrl}

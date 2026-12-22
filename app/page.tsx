@@ -34,7 +34,7 @@ export default function Home() {
 
   return (
     <SmoothScrollProvider>
-      <div className="min-h-screen bg-[#050505] text-neutral-200 relative pb-20 selection:bg-white selection:text-black">
+      <div className="min-h-screen bg-[#020203] text-neutral-200 relative pb-20 selection:bg-white selection:text-black">
         
         {/* Subtle Winter Ambient Snowfall (Dec–Feb only, behind main card) */}
         <WinterSnowfall />
@@ -45,8 +45,8 @@ export default function Home() {
         {/* Main Centered Window Container */}
         <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-6 sm:pt-10 pb-8 relative z-10">
           
-          {/* Minimal Window Frame with Glassmorphism */}
-          <div className="rounded-2xl border border-neutral-800/80 bg-[#0d0e11]/95 shadow-2xl backdrop-blur-xl p-4 sm:p-7 relative overflow-hidden">
+          {/* Minimal Window Frame with Clear Elevation */}
+          <div className="rounded-2xl border border-neutral-700/60 bg-[#101216]/95 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_28px_80px_rgba(0,0,0,0.9)] backdrop-blur-xl p-4 sm:p-7 relative overflow-hidden">
             
             {/* Subtle Dotted Background Grid Lines */}
             <div

@@ -84,7 +84,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
       {/* Main Content: Featured Obsession Track + Recent Scrobbles Strip */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-4">
         {spotlight && (
-          <div className="lg:col-span-5 p-3.5 rounded-xl bg-neutral-950/90 border border-neutral-800 flex flex-col justify-between space-y-3 relative overflow-hidden group/top">
+          <div className="lg:col-span-5 p-3.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 flex flex-col justify-between space-y-3 relative overflow-hidden group/top">
             <div className="flex items-center justify-between text-xs font-mono">
               {isNowPlaying ? (
                 <LiveEqualizerLabel label="Now Playing" />
@@ -177,7 +177,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                 href={track.url || musicData.listenbrainzProfileUrl || "https://listenbrainz.org/user/bimbok/"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-neutral-950/60 border border-neutral-800/80 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs group/track"
+                className="p-2 rounded-lg bg-[#0c0d11] border border-neutral-700/50 hover:border-neutral-500/70 transition-colors flex items-center justify-between gap-3 text-xs group/track"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <TrackThumb src={track.imageUrl} alt={track.name} />

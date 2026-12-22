@@ -19,7 +19,7 @@ export const HeroSection: React.FC = () => {
     <section id="home" className="space-y-6">
       
       {/* Top Rectangular Banner Image (Solo Leveling Wallpaper) with Monochrome Filter & Seamless Gradient */}
-      <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-neutral-800/80 shadow-2xl bg-[#08090b] group">
+      <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-neutral-700/60 shadow-2xl bg-[#0c0d11] group">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/banner.png"
@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
           className="w-full h-full object-cover object-top opacity-90 filter grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
         />
         {/* Multi-stage Gradient Blend for Seamless Lower Portion Melting */}
-        <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#08090b] via-[#08090b]/75 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#101216] via-[#101216]/75 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/40 to-transparent pointer-events-none" />
       </div>
 
@@ -41,9 +41,9 @@ export const HeroSection: React.FC = () => {
             <img
               src="https://avatars.githubusercontent.com/u/132834022?v=4"
               alt={PORTFOLIO_DATA.profile.name}
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#08090b] shadow-2xl object-cover bg-neutral-900"
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#101216] shadow-2xl object-cover bg-[#171a20]"
             />
-            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#08090b]" />
+            <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#101216]" />
           </div>
 
           {/* Quick command buttons inside hero */}

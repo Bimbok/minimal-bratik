@@ -30,7 +30,7 @@ export const HobbyCardShell: React.FC<HobbyCardShellProps> = ({
   return (
     <Card
       variant="interactive"
-      className="p-5 sm:p-6 bg-neutral-900/40 border-neutral-800 relative"
+      className="p-5 sm:p-6 bg-[#171a20] border-neutral-700/55 relative"
     >
       {/* Subtle Top Gradient Accent */}
       <div
@@ -45,7 +45,7 @@ export const HobbyCardShell: React.FC<HobbyCardShellProps> = ({
         <div className="flex items-center gap-3 min-w-0">
           <div
             className={cn(
-              "w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center text-white shadow-inner transition-colors shrink-0",
+              "w-10 h-10 rounded-xl bg-[#0c0d11] border border-neutral-700/50 flex items-center justify-center text-white shadow-inner transition-colors shrink-0",
               iconBoxClassName
             )}
           >
@@ -146,7 +146,7 @@ export const HobbyBoxedStats: React.FC<{ stats: HobbyBoxedStat[] }> = ({ stats }
     {stats.map((stat) => (
       <div
         key={stat.label}
-        className="p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80"
+        className="p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50"
       >
         <div suppressHydrationWarning className="text-base font-extrabold text-white">
           {stat.value}

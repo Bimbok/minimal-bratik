@@ -57,7 +57,7 @@ export const IconNavSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="hidden xl:flex flex-col items-center gap-2 fixed left-4 lg:left-6 top-1/2 -translate-y-1/2 z-40 font-mono text-xs p-2 rounded-2xl bg-[#0b0c0e]/95 border border-neutral-800/80 shadow-2xl backdrop-blur-md">
+    <aside className="hidden xl:flex flex-col items-center gap-2 fixed left-4 lg:left-6 top-1/2 -translate-y-1/2 z-40 font-mono text-xs p-2 rounded-2xl bg-[#101216]/95 border border-neutral-700/60 shadow-2xl backdrop-blur-md">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = activeId === item.id;
@@ -68,7 +68,7 @@ export const IconNavSidebar: React.FC = () => {
               className={`p-2.5 rounded-xl border transition-all duration-200 flex items-center justify-center focus:outline-none ${
                 isActive
                   ? "bg-neutral-800 text-white border-neutral-700 shadow-md scale-105"
-                  : "bg-neutral-900/60 border-neutral-800/80 text-neutral-400 hover:text-white hover:border-neutral-700 hover:bg-neutral-800/80"
+                  : "bg-[#171a20] border-neutral-700/55 text-neutral-400 hover:text-white hover:border-neutral-600 hover:bg-[#1c2028]"
               }`}
               aria-label={item.label}
             >

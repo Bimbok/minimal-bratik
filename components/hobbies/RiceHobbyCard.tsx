@@ -54,7 +54,7 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
       }
     >
       {/* Rice Specs Matrix */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4 p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80 text-center font-mono">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4 p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 text-center font-mono">
         <div className="px-2 py-1">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Compositor</div>
           <div className="text-xs sm:text-sm font-bold text-[#58E1FF] mt-0.5">Hyprland</div>
@@ -134,7 +134,7 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
           {riceData.dotfiles.map((dot) => (
             <div
               key={dot.name}
-              className="p-2.5 rounded-xl bg-neutral-950/80 border border-neutral-800/80 hover:border-neutral-700 transition-all flex items-center justify-between gap-2 group/dot"
+              className="p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 hover:border-neutral-500/70 transition-all flex items-center justify-between gap-2 group/dot"
             >
               <div className="min-w-0 flex-1">
                 <a

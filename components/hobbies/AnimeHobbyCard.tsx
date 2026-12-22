@@ -44,7 +44,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
       subtitle="Directly synced with official MyAnimeList profile & statistics."
     >
       {/* Quick Profile Stat Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80 text-center font-mono">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 text-center font-mono">
         <div className="px-2 py-1">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Days Watched</div>
           <div className="text-xs sm:text-sm font-bold text-white mt-0.5">{stats.daysWatched} Days</div>
@@ -85,7 +85,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
                 audioEngine.playKeyClick("down");
                 onOpenModal();
               }}
-              className="p-3.5 rounded-xl bg-[#090a0d] border border-neutral-800 hover:border-neutral-600 transition-all cursor-pointer flex gap-3.5 group/card"
+              className="p-3.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 hover:border-neutral-500/70 transition-all cursor-pointer flex gap-3.5 group/card"
             >
               {/* Anime Poster with Hover Scaling */}
               <div className="relative w-20 sm:w-24 h-28 sm:h-32 rounded-lg overflow-hidden shrink-0 bg-neutral-950 border border-neutral-800 shadow-md">
