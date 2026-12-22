@@ -2,13 +2,17 @@
 
 import React, { useState, useEffect } from "react";
 import { Heart } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useThemeContext } from "../lib/theme-context";
 import { PORTFOLIO_DATA, AnimeItem, MusicData, TraktData } from "../lib/portfolio-data";
-import { Section } from "./ui";
+import { Section, TabNavigation } from "./ui";
+import { MyAnimeListIcon, HyprlandIcon, ListenBrainzIcon, TraktIcon } from "./BrandIcons";
 import { AnimeHobbyCard } from "./hobbies/AnimeHobbyCard";
 import { RiceHobbyCard } from "./hobbies/RiceHobbyCard";
 import { MusicHobbyCard } from "./hobbies/MusicHobbyCard";
 import { CinemaHobbyCard } from "./hobbies/CinemaHobbyCard";
+
+type HobbyTab = "anime" | "linux" | "music" | "cinema";
 
 const DEFAULT_ANIME_STATS = {
   daysWatched: 7.2,
@@ -24,6 +28,7 @@ export const HobbySection: React.FC = () => {
     useThemeContext();
   const riceData = PORTFOLIO_DATA.hobbies.linuxRice;
 
+  const [activeTab, setActiveTab] = useState<HobbyTab>("anime");
   const [animeData, setAnimeData] = useState<AnimeItem[]>(PORTFOLIO_DATA.hobbies.anime);
   const [profileUrl, setProfileUrl] = useState<string>(PORTFOLIO_DATA.hobbies.animeProfileUrl);
   const [musicData, setMusicData] = useState<MusicData | undefined>(PORTFOLIO_DATA.hobbies.music);
@@ -146,48 +151,119 @@ export const HobbySection: React.FC = () => {
     };
   }, []);
 
+  const tabs = [
+    {
+      id: "anime" as const,
+      label: "Anime",
+      icon: <MyAnimeListIcon className="w-3.5 h-3.5 text-[#2E51A2] shrink-0" />,
+    },
+    ...(riceData
+      ? [
+          {
+            id: "linux" as const,
+            label: "Linux",
+            icon: (isActive: boolean) => (
+              <HyprlandIcon
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  isActive ? "text-[#0891b2]" : "text-[#58E1FF]"
+                }`}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...(musicData
+      ? [
+          {
+            id: "music" as const,
+            label: "Music",
+            icon: <ListenBrainzIcon className="w-3.5 h-3.5 shrink-0" />,
+            badge: musicData.nowPlaying ? (
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                title="Now Playing"
+              />
+            ) : undefined,
+          },
+        ]
+      : []),
+    ...(cinemaData
+      ? [
+          {
+            id: "cinema" as const,
+            label: "Cinema",
+            icon: <TraktIcon className="w-3.5 h-3.5 text-[#7349CC] shrink-0" />,
+            badge: cinemaData.nowWatching ? (
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"
+                title="Now Watching"
+              />
+            ) : undefined,
+          },
+        ]
+      : []),
+  ];
+
   return (
-    <Section id="hobbies" className="space-y-6 pt-4">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-800/80">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight font-sans flex items-center gap-2">
-            <Heart className="w-5 h-5 text-neutral-400" />
-            <span>Hobbies & Personal Life</span>
-          </h2>
-        </div>
+    <Section id="hobbies" className="space-y-5 pt-4">
+      {/* Section Header + Existing TabNavigation Switcher */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-800/80">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight font-sans flex items-center gap-2">
+          <Heart className="w-5 h-5 text-neutral-400" />
+          <span>Hobbies & Personal Life</span>
+        </h2>
+
+        <TabNavigation
+          layoutId="hobbies-section-tabs"
+          size="sm"
+          tabs={tabs}
+          activeTab={activeTab}
+          onChange={(id) => setActiveTab(id)}
+        />
       </div>
 
-      {/* Hobby Modules */}
-      <div className="grid grid-cols-1 gap-6">
-        <AnimeHobbyCard
-          animeData={animeData}
-          stats={stats}
-          profileUrl={profileUrl}
-          onOpenModal={() => setAnimeModalOpen(true)}
-        />
+      {/* Active Hobby Module */}
+      <div role="tabpanel">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+          >
+            {activeTab === "anime" && (
+              <AnimeHobbyCard
+                animeData={animeData}
+                stats={stats}
+                profileUrl={profileUrl}
+                onOpenModal={() => setAnimeModalOpen(true)}
+              />
+            )}
 
-        {riceData && (
-          <RiceHobbyCard
-            riceData={riceData}
-            onOpenModal={() => setRiceModalOpen(true)}
-            showToast={showToast}
-          />
-        )}
+            {activeTab === "linux" && riceData && (
+              <RiceHobbyCard
+                riceData={riceData}
+                onOpenModal={() => setRiceModalOpen(true)}
+                showToast={showToast}
+              />
+            )}
 
-        {musicData && (
-          <MusicHobbyCard
-            musicData={musicData}
-            onOpenModal={() => setMusicModalOpen(true)}
-          />
-        )}
+            {activeTab === "music" && musicData && (
+              <MusicHobbyCard
+                musicData={musicData}
+                onOpenModal={() => setMusicModalOpen(true)}
+              />
+            )}
 
-        {cinemaData && (
-          <CinemaHobbyCard
-            cinemaData={cinemaData}
-            onOpenModal={() => setMovieModalOpen(true)}
-          />
-        )}
+            {activeTab === "cinema" && cinemaData && (
+              <CinemaHobbyCard
+                cinemaData={cinemaData}
+                onOpenModal={() => setMovieModalOpen(true)}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </Section>
   );
