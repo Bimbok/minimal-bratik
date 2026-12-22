@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { useGlobalShortcuts } from "../lib/use-global-shortcuts";
 import { SmoothScrollProvider } from "../components/SmoothScrollProvider";
 import { HeroSection } from "../components/HeroSection";
@@ -13,20 +14,55 @@ import { GallerySection } from "../components/GallerySection";
 import { ContactSection } from "../components/ContactSection";
 import { IconNavSidebar } from "../components/IconNavSidebar";
 import { StatusBar } from "../components/StatusBar";
-import { CommandPalette } from "../components/CommandPalette";
-import { VimCommandPrompt } from "../components/VimCommandPrompt";
-import { NeofetchModal } from "../components/NeofetchModal";
-import { ResumeModal } from "../components/ResumeModal";
-import { CertificationsModal } from "../components/CertificationsModal";
-import { AnimeDetailModal } from "../components/AnimeDetailModal";
-import { RiceDetailModal } from "../components/RiceDetailModal";
-import { MusicDetailModal } from "../components/MusicDetailModal";
-import { MovieDetailModal } from "../components/MovieDetailModal";
-import { KeyboardHelpModal } from "../components/KeyboardHelpModal";
-import { ProjectDetailModal } from "../components/ProjectDetailModal";
 import { ToastNotification } from "../components/ToastNotification";
 import { FloatingScrollButtons } from "../components/FloatingScrollButtons";
 import { WinterSnowfall } from "../components/WinterSnowfall";
+
+// Lazy-load closed-by-default modals & command overlays to slim initial JS payload
+const CommandPalette = dynamic(
+  () => import("../components/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
+const VimCommandPrompt = dynamic(
+  () => import("../components/VimCommandPrompt").then((m) => m.VimCommandPrompt),
+  { ssr: false }
+);
+const NeofetchModal = dynamic(
+  () => import("../components/NeofetchModal").then((m) => m.NeofetchModal),
+  { ssr: false }
+);
+const ResumeModal = dynamic(
+  () => import("../components/ResumeModal").then((m) => m.ResumeModal),
+  { ssr: false }
+);
+const CertificationsModal = dynamic(
+  () => import("../components/CertificationsModal").then((m) => m.CertificationsModal),
+  { ssr: false }
+);
+const AnimeDetailModal = dynamic(
+  () => import("../components/AnimeDetailModal").then((m) => m.AnimeDetailModal),
+  { ssr: false }
+);
+const RiceDetailModal = dynamic(
+  () => import("../components/RiceDetailModal").then((m) => m.RiceDetailModal),
+  { ssr: false }
+);
+const MusicDetailModal = dynamic(
+  () => import("../components/MusicDetailModal").then((m) => m.MusicDetailModal),
+  { ssr: false }
+);
+const MovieDetailModal = dynamic(
+  () => import("../components/MovieDetailModal").then((m) => m.MovieDetailModal),
+  { ssr: false }
+);
+const KeyboardHelpModal = dynamic(
+  () => import("../components/KeyboardHelpModal").then((m) => m.KeyboardHelpModal),
+  { ssr: false }
+);
+const ProjectDetailModal = dynamic(
+  () => import("../components/ProjectDetailModal").then((m) => m.ProjectDetailModal),
+  { ssr: false }
+);
 
 export default function Home() {
   // Register global Vim keybindings & shortcuts
@@ -76,7 +112,7 @@ export default function Home() {
         {/* Sticky Bottom Neovim Status Bar */}
         <StatusBar />
 
-        {/* Modals & Overlays */}
+        {/* Lazy-loaded Modals & Overlays */}
         <CommandPalette />
         <VimCommandPrompt />
         <NeofetchModal />

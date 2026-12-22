@@ -24,6 +24,8 @@ export const HeroSection: React.FC = () => {
         <img
           src="/banner.png"
           alt="Solo Leveling Banner"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-top opacity-90 filter grayscale hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
         />
         {/* Multi-stage Gradient Blend for Seamless Lower Portion Melting */}
@@ -41,6 +43,8 @@ export const HeroSection: React.FC = () => {
             <img
               src="https://avatars.githubusercontent.com/u/132834022?v=4"
               alt={PORTFOLIO_DATA.profile.name}
+              fetchPriority="high"
+              decoding="async"
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#101216] shadow-2xl object-cover bg-[#171a20]"
             />
             <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#101216]" />

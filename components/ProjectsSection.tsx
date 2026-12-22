@@ -107,6 +107,8 @@ export const ProjectsSection: React.FC = () => {
                     <img
                       src={project.imagePath}
                       alt={project.title}
+                      loading={page === 0 ? "eager" : "lazy"}
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover/img:scale-110 group-hover/img:brightness-110 transition-transform duration-500 ease-out filter contrast-105"
                     />
                   ) : (

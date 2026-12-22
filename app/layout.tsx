@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "../lib/theme-context";
 import { GALLERY_IMAGES, SITE_URL } from "../lib/gallery-data";
+import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -169,7 +170,29 @@ export default function RootLayout({
         description:
           "Official portfolio of Bratik Mukherjee (Bimbok Mukherjee), Co-Founder at AlgoScope and Systems Architect based in Kolkata, India.",
         mainEntity: { "@id": `${SITE_URL}/#person` },
-        hasPart: { "@id": `${SITE_URL}/#gallery` },
+        hasPart: [
+          { "@id": `${SITE_URL}/#gallery` },
+          { "@id": `${SITE_URL}/#projects` },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#projects`,
+        name: "Featured Software & Systems Projects by Bratik Mukherjee (Bimbok)",
+        itemListElement: PORTFOLIO_DATA.projects.slice(0, 8).map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: project.title,
+            description: project.tagline,
+            codeRepository: project.githubUrl,
+            url: project.liveUrl || project.githubUrl,
+            programmingLanguage: project.tech.slice(0, 4),
+            author: { "@id": `${SITE_URL}/#person` },
+            ...(project.imagePath ? { image: `${SITE_URL}${project.imagePath}` } : {}),
+          },
+        })),
       },
       {
         "@type": "ImageGallery",
@@ -253,6 +276,9 @@ export default function RootLayout({
     >
       <head>
         <meta name="google-site-verification" content="gFurputTJW0d-GTnJHv-VcLR0X_g7NSB-N2VV71rMno" />
+        <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://skillicons.dev" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.lanyard.rest" />
         <link rel="icon" href="https://avatars.githubusercontent.com/u/132834022?v=4" />
         <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/132834022?v=4" />
         <script

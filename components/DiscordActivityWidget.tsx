@@ -90,7 +90,11 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   useEffect(() => {
     let isMounted = true;
 
-    const fetchLanyardStatus = async () => {
+    const fetchLanyardStatus = async (isInitial = false) => {
+      if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+
       try {
         let res = await fetch(
           `https://api.lanyard.rest/v1/users/${discordUserId}`,
@@ -117,8 +121,8 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
       }
     };
 
-    fetchLanyardStatus();
-    const interval = setInterval(fetchLanyardStatus, 4000);
+    fetchLanyardStatus(true);
+    const interval = setInterval(() => fetchLanyardStatus(false), 6000);
 
     return () => {
       isMounted = false;
