@@ -60,12 +60,12 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Name & Title */}
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-sans">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-[-0.03em] leading-none text-white font-sans">
               {PORTFOLIO_DATA.profile.name}
             </h1>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-300 border border-neutral-800 font-medium">
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-neutral-900 text-neutral-300 border border-neutral-800 font-medium">
               B.Tech IT
             </span>
           </div>
@@ -119,7 +119,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Socials Row with Original Brand Icons */}
         <div className="space-y-2 pt-3 border-t border-neutral-800/60 text-xs">
-          <div className="text-[11px] text-neutral-500 font-medium">Here are my <span className="text-neutral-200 font-bold">socials</span></div>
+          <div className="text-[11px] text-neutral-400 font-medium">Here are my <span className="text-neutral-200 font-bold">socials</span></div>
           <div className="flex flex-wrap items-center gap-2">
             
             {/* GitHub Hover Card with Original Icon */}
