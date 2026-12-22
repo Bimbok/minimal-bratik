@@ -181,7 +181,7 @@ export const GallerySection: React.FC = () => {
           activeImage && selectedIndex !== null ? (
             <span className="flex items-center gap-2">
               <span className="truncate">{activeImage.title}</span>
-              <span className="text-neutral-500 font-mono text-[11px] font-normal shrink-0">
+              <span className="text-neutral-400 font-mono text-[11px] font-normal shrink-0">
                 {selectedIndex + 1} / {GALLERY_IMAGES.length}
               </span>
             </span>
@@ -209,7 +209,7 @@ export const GallerySection: React.FC = () => {
               <p className="text-xs text-neutral-300 font-sans">
                 {activeImage.caption}
               </p>
-              <div className="flex items-center gap-3 text-[10px] text-neutral-500 font-mono shrink-0">
+              <div className="flex items-center gap-3 text-[10px] text-neutral-400 font-mono shrink-0">
                 <span className="flex items-center gap-1">
                   <MapPin className="w-3 h-3" />
                   {activeImage.location}

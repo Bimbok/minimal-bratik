@@ -264,7 +264,7 @@ export const DiscordActivityWidget: React.FC = () => {
             <Radio className="w-4 h-4 animate-pulse" />
             <span>Discord Presence Setup Required</span>
           </div>
-          <span className="text-[10px] text-neutral-500">
+          <span className="text-[10px] text-neutral-400">
             @{discordUsername}
           </span>
         </div>

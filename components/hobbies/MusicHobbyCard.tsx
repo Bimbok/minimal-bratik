@@ -40,7 +40,7 @@ const TrackThumb: React.FC<{ src?: string; alt: string; className?: string }> = 
           onError={() => setFailedSrc(src || null)}
         />
       ) : (
-        <Disc className="w-4 h-4 text-neutral-500" />
+        <Disc className="w-4 h-4 text-neutral-400" />
       )}
     </div>
   );
@@ -123,7 +123,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                     onError={() => setFailedSpotlightSrc(spotlight.imageUrl || null)}
                   />
                 ) : (
-                  <Disc className="w-7 h-7 text-neutral-600" />
+                  <Disc className="w-7 h-7 text-neutral-400" />
                 )}
                 <div className="absolute w-4 h-4 rounded-full bg-neutral-950 border border-neutral-600 flex items-center justify-center shadow">
                   <div
@@ -142,7 +142,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                   {spotlight.artist}
                 </p>
                 {spotlight.album && (
-                  <p className="text-[11px] text-neutral-500 font-sans truncate mt-0.5">
+                  <p className="text-[11px] text-neutral-400 font-sans truncate mt-0.5">
                     {spotlight.album}
                   </p>
                 )}
@@ -165,7 +165,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
 
         {/* Right Column: Recent Tracks Mini-Feed */}
         <div className="lg:col-span-7 space-y-1.5">
-          <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider mb-1 flex items-center justify-between">
+          <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Recently Scrobbled</span>
             <span>Via YTM / Scrobbler</span>
           </div>
@@ -199,7 +199,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                       Now Playing
                     </Badge>
                   ) : (
-                    <span className="text-[10px] font-mono text-neutral-500 shrink-0">
+                    <span className="text-[10px] font-mono text-neutral-400 shrink-0">
                       {track.playedAt}
                     </span>
                   )}
@@ -218,7 +218,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
             <span>•</span>
             <span>{musicData.stats.lovedTracks} Loved Tracks</span>
             <span>•</span>
-            <span className="text-neutral-500 truncate">
+            <span className="text-neutral-400 truncate">
               Top:{" "}
               {musicData.topArtists?.slice(0, 3).map((a) => a.name).join(", ") ||
                 "Kishore Kumar, Mohammed Rafi, Arijit Singh"}

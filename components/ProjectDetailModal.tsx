@@ -233,7 +233,7 @@ export const ProjectDetailModal: React.FC = () => {
                         {repo.role}
                       </div>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-neutral-500 group-hover/repo:text-white shrink-0 mt-0.5 transition-colors" />
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover/repo:text-white shrink-0 mt-0.5 transition-colors" />
                   </a>
                 ))}
               </div>

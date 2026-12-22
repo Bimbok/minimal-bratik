@@ -80,7 +80,7 @@ export const ExperienceSection: React.FC = () => {
                       )}
                     </div>
                     <div className="text-xs text-neutral-400 truncate">
-                      {item.role} • <span className="text-neutral-500">{item.company}</span>
+                      {item.role} • <span className="text-neutral-400">{item.company}</span>
                     </div>
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export const ExperienceSection: React.FC = () => {
                 <div className="flex items-center gap-3 text-right shrink-0">
                   <div className="text-xs text-neutral-400">
                     <div className="font-medium text-neutral-200">{item.dates}</div>
-                    <div className="text-[10px] text-neutral-500 flex items-center justify-end gap-1">
+                    <div className="text-[10px] text-neutral-400 flex items-center justify-end gap-1">
                       <MapPin className="w-2.5 h-2.5 text-neutral-400" />
                       <span>{item.location}</span>
                     </div>

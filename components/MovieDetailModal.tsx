@@ -180,19 +180,19 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
           <div className="flex items-center gap-2 sm:gap-3 font-mono text-center">
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.episodesWatched}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Episodes</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Episodes</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.showsWatched}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Shows</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Shows</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.totalHours}h</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Watched</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Watched</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.moviesWatched}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Movies</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Movies</div>
             </div>
           </div>
         </div>
@@ -227,7 +227,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
 
           {/* Quick Search */}
           <div className="relative w-full sm:w-52 shrink-0 font-mono text-xs">
-            <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -259,7 +259,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <Tv className="w-6 h-6 text-neutral-500 m-auto" />
+                      <Tv className="w-6 h-6 text-neutral-400 m-auto" />
                     )}
                   </div>
                   <div>
@@ -287,7 +287,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
             {activeTab === "history" && (
               <div className="space-y-2.5">
                 {filteredHistory.length === 0 ? (
-                  <div className="py-12 text-center text-neutral-500 font-mono text-xs">
+                  <div className="py-12 text-center text-neutral-400 font-mono text-xs">
                     No history items match &quot;{searchQuery}&quot;
                   </div>
                 ) : (
@@ -312,7 +312,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
                               }}
                             />
                           ) : (
-                            <Film className="w-4 h-4 text-neutral-500" />
+                            <Film className="w-4 h-4 text-neutral-400" />
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                           <span className="absolute bottom-0.5 left-1 text-[8px] font-mono text-white/90 font-bold uppercase">
@@ -339,7 +339,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
                               </Badge>
                             )}
                             <span>{item.watchedAt}</span>
-                            {item.year && <span className="text-neutral-500">• {item.year}</span>}
+                            {item.year && <span className="text-neutral-400">• {item.year}</span>}
                           </div>
                         </div>
                       </div>
@@ -367,7 +367,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
             {activeTab === "shows" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {filteredShows.length === 0 ? (
-                  <div className="col-span-full py-12 text-center text-neutral-500 font-mono text-xs">
+                  <div className="col-span-full py-12 text-center text-neutral-400 font-mono text-xs">
                     No TV shows match &quot;{searchQuery}&quot;
                   </div>
                 ) : (
@@ -387,7 +387,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
                             loading="lazy"
                           />
                         ) : (
-                          <Tv className="w-6 h-6 text-neutral-500 m-auto" />
+                          <Tv className="w-6 h-6 text-neutral-400 m-auto" />
                         )}
                       </div>
 
@@ -425,7 +425,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
             {activeTab === "movies" && (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
                 {filteredMovies.length === 0 ? (
-                  <div className="col-span-full py-12 text-center text-neutral-500 font-mono text-xs">
+                  <div className="col-span-full py-12 text-center text-neutral-400 font-mono text-xs">
                     No movies match &quot;{searchQuery}&quot;
                   </div>
                 ) : (
@@ -448,7 +448,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
                             loading="lazy"
                           />
                         ) : (
-                          <Film className="w-8 h-8 text-neutral-500 m-auto" />
+                          <Film className="w-8 h-8 text-neutral-400 m-auto" />
                         )}
                       </div>
 
@@ -475,7 +475,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-500 font-mono shrink-0">
+        <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400 font-mono shrink-0">
           <span>Connected via Trakt.tv API v2</span>
           <Button variant="default" size="sm" onClick={() => setMovieModalOpen(false)}>
             Close

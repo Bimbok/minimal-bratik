@@ -129,7 +129,7 @@ export const HobbyCardFooter: React.FC<HobbyCardFooterProps> = ({
         >
           {profileIcon}
           <span>{profileLabel}</span>
-          <ExternalLink className="w-3 h-3 text-neutral-500" />
+          <ExternalLink className="w-3 h-3 text-neutral-400" />
         </a>
       </div>
     </div>
@@ -151,7 +151,7 @@ export const HobbyBoxedStats: React.FC<{ stats: HobbyBoxedStat[] }> = ({ stats }
         <div suppressHydrationWarning className="text-base font-extrabold text-white">
           {stat.value}
         </div>
-        <div className="text-[10px] text-neutral-500 uppercase tracking-wider">
+        <div className="text-[10px] text-neutral-400 uppercase tracking-wider">
           {stat.label}
         </div>
       </div>

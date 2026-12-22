@@ -61,7 +61,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       </h2>
 
       {subtitle && (
-        <span className="text-[11px] font-mono text-neutral-500">
+        <span className="text-[11px] font-mono text-neutral-400">
           {subtitle}
         </span>
       )}

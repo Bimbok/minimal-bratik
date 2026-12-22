@@ -57,7 +57,7 @@ export const ProjectsSection: React.FC = () => {
                 ) : (
                   /* Fallback code canvas for Sizuka / Code projects */
                   <div className="w-full h-full p-4 bg-[#090a0c] text-neutral-300 font-mono text-[11px] flex flex-col justify-between group-hover/img:scale-105 transition-transform duration-500">
-                    <div className="flex items-center justify-between text-neutral-500 text-[10px] border-b border-neutral-800 pb-2">
+                    <div className="flex items-center justify-between text-neutral-400 text-[10px] border-b border-neutral-800 pb-2">
                       <span className="flex items-center gap-1.5 text-neutral-300 font-semibold">
                         <Code2 className="w-3.5 h-3.5" />
                         {project.title} Console
@@ -71,7 +71,7 @@ export const ProjectsSection: React.FC = () => {
                       <div className="pl-4"><span className="text-neutral-300">println</span>(<span className="text-neutral-200">&quot;Ready: &quot;</span> + status);</div>
                       <div>&#125;</div>
                     </div>
-                    <div className="text-[10px] text-neutral-500 border-t border-neutral-800 pt-1.5 flex items-center justify-between">
+                    <div className="text-[10px] text-neutral-400 border-t border-neutral-800 pt-1.5 flex items-center justify-between">
                       <span>$ {project.id} --status</span>
                       <span className="text-neutral-200 font-bold">Status: OK</span>
                     </div>

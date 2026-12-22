@@ -144,7 +144,7 @@ export const GithubHeatmap: React.FC = () => {
               />
             </div>
           ) : (
-            <div className="w-full h-32 rounded bg-neutral-950/80 animate-pulse flex items-center justify-center text-neutral-500 font-mono text-xs">
+            <div className="w-full h-32 rounded bg-neutral-950/80 animate-pulse flex items-center justify-center text-neutral-400 font-mono text-xs">
               Loading GitHub contribution calendar...
             </div>
           )}
@@ -162,7 +162,7 @@ export const GithubHeatmap: React.FC = () => {
                 <GithubIcon className="w-4 h-4 text-white" />
                 <span className="font-extrabold text-white font-sans text-xs">GitHub Profile Overview</span>
               </div>
-              <span className="text-[10px] text-neutral-500">github.com/Bimbok</span>
+              <span className="text-[10px] text-neutral-400">github.com/Bimbok</span>
             </div>
 
             <div className="space-y-2 text-xs">
@@ -200,7 +200,7 @@ export const GithubHeatmap: React.FC = () => {
                 <Code2 className="w-4 h-4 text-white" />
                 <span className="font-extrabold text-white font-sans text-xs">Most Used Languages</span>
               </div>
-              <span className="text-[10px] text-neutral-500">Repository Analysis</span>
+              <span className="text-[10px] text-neutral-400">Repository Analysis</span>
             </div>
 
             <div className="space-y-2.5">

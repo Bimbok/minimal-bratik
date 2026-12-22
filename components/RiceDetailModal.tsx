@@ -156,23 +156,23 @@ export const RiceDetailModal: React.FC = () => {
       {/* Specs Overview Grid */}
       <div className="px-4 sm:px-5 py-2.5 bg-[#0a0b0e] border-b border-neutral-800/80 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-mono shrink-0">
         <div className="px-1.5 py-0.5">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-wider">Compositor</div>
+          <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Compositor</div>
           <div className="text-[11px] font-bold text-white truncate">Hyprland</div>
         </div>
         <div className="px-1.5 py-0.5 border-l border-neutral-800/80">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-wider">Dynamic Island</div>
+          <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Dynamic Island</div>
           <div className="text-[11px] font-bold text-amber-400 truncate" title="Quickshell Tide-Island">Tide-Island</div>
         </div>
         <div className="px-1.5 py-0.5 border-t sm:border-t-0 border-neutral-800/80 sm:border-l">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-wider">Terminal</div>
+          <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Terminal</div>
           <div className="text-[11px] font-bold text-white truncate">Kitty & Ghostty</div>
         </div>
         <div className="px-1.5 py-0.5 border-t sm:border-t-0 border-l border-neutral-800/80">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-wider">Editor</div>
+          <div className="text-[9px] text-neutral-400 uppercase tracking-wider">Editor</div>
           <div className="text-[11px] font-bold text-white truncate">Neovim (Lua)</div>
         </div>
         <div className="px-1.5 py-0.5 border-t sm:border-t-0 border-neutral-800/80 sm:border-l col-span-2 sm:col-span-1">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-wider">File Manager</div>
+          <div className="text-[9px] text-neutral-400 uppercase tracking-wider">File Manager</div>
           <div className="text-[11px] font-bold text-emerald-400 truncate">Yazi (Rust)</div>
         </div>
       </div>
@@ -215,7 +215,7 @@ export const RiceDetailModal: React.FC = () => {
           }}
         />
 
-        <span className="text-[10px] text-neutral-500 font-mono hidden sm:inline shrink-0">
+        <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline shrink-0">
           Use <kbd className="px-1 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-400">←</kbd> /{" "}
           <kbd className="px-1 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-400">→</kbd> to switch
         </span>
@@ -299,7 +299,7 @@ export const RiceDetailModal: React.FC = () => {
 
               {/* Thumbnails Row Selector */}
               <div>
-                <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider mb-2">
+                <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mb-2">
                   Quick Switch Screenshots
                 </div>
                 <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-1.5 sm:gap-2">
@@ -420,7 +420,7 @@ export const RiceDetailModal: React.FC = () => {
                             <h4 className="text-xs sm:text-sm font-bold text-white font-mono group-hover:text-neutral-100 transition-colors">
                               ~/.config/{dot.name}
                             </h4>
-                            <span className="text-[10px] text-neutral-500 font-mono">
+                            <span className="text-[10px] text-neutral-400 font-mono">
                               {dot.repo}
                             </span>
                           </div>

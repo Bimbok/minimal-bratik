@@ -135,12 +135,12 @@ END:VCARD`;
 
           {/* Command Options List with data-lenis-prevent */}
           <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto overscroll-contain p-2 space-y-1">
-            <Command.Empty className="p-4 text-center text-neutral-500">
+            <Command.Empty className="p-4 text-center text-neutral-400">
               No matching commands found.
             </Command.Empty>
 
             {/* Navigation Group */}
-            <Command.Group heading="Navigate Sections" className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1">
+            <Command.Group heading="Navigate Sections" className="text-[10px] uppercase font-bold text-neutral-400 px-2 py-1">
               <Command.Item
                 onSelect={() => handleSelectSection("home")}
                 className="flex items-center justify-between p-2.5 rounded-md hover:bg-neutral-800 text-neutral-200 cursor-pointer aria-selected:bg-neutral-800 aria-selected:text-white"
@@ -149,7 +149,7 @@ END:VCARD`;
                   <Terminal className="w-4 h-4 text-neutral-300" />
                   <span>Home <span className="text-neutral-400 font-normal">— Overview & Bio</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">1</kbd>
+                <kbd className="text-[10px] text-neutral-400">1</kbd>
               </Command.Item>
 
               <Command.Item
@@ -160,7 +160,7 @@ END:VCARD`;
                   <Code2 className="w-4 h-4 text-neutral-300" />
                   <span>Skills <span className="text-neutral-400 font-normal">— Tech Stack & Tools</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">2</kbd>
+                <kbd className="text-[10px] text-neutral-400">2</kbd>
               </Command.Item>
 
               <Command.Item
@@ -171,7 +171,7 @@ END:VCARD`;
                   <Layers className="w-4 h-4 text-neutral-300" />
                   <span>Projects <span className="text-neutral-400 font-normal">— {PORTFOLIO_DATA.projects.length} Repositories</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">3</kbd>
+                <kbd className="text-[10px] text-neutral-400">3</kbd>
               </Command.Item>
 
               <Command.Item
@@ -182,7 +182,7 @@ END:VCARD`;
                   <Heart className="w-4 h-4 text-neutral-300" />
                   <span>Hobbies <span className="text-neutral-400 font-normal">— Anime, Rice, Music & Cinema</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">4</kbd>
+                <kbd className="text-[10px] text-neutral-400">4</kbd>
               </Command.Item>
 
               <Command.Item
@@ -193,7 +193,7 @@ END:VCARD`;
                   <Camera className="w-4 h-4 text-neutral-300" />
                   <span>Gallery <span className="text-neutral-400 font-normal">— Portraits, Keynotes & Talks</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">5</kbd>
+                <kbd className="text-[10px] text-neutral-400">5</kbd>
               </Command.Item>
 
               <Command.Item
@@ -204,12 +204,12 @@ END:VCARD`;
                   <Mail className="w-4 h-4 text-neutral-300" />
                   <span>Contact <span className="text-neutral-400 font-normal">— Email, Phone & Links</span></span>
                 </div>
-                <kbd className="text-[10px] text-neutral-500">6</kbd>
+                <kbd className="text-[10px] text-neutral-400">6</kbd>
               </Command.Item>
             </Command.Group>
 
             {/* Projects & Repositories Group */}
-            <Command.Group heading={`Projects & Repositories (${PORTFOLIO_DATA.projects.length} Total)`} className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1 mt-2">
+            <Command.Group heading={`Projects & Repositories (${PORTFOLIO_DATA.projects.length} Total)`} className="text-[10px] uppercase font-bold text-neutral-400 px-2 py-1 mt-2">
               {PORTFOLIO_DATA.projects.map((proj) => (
                 <Command.Item
                   key={proj.id}
@@ -248,7 +248,7 @@ END:VCARD`;
             </Command.Group>
 
             {/* Actions & System Group */}
-            <Command.Group heading="Quick Actions" className="text-[10px] uppercase font-bold text-neutral-500 px-2 py-1 mt-2">
+            <Command.Group heading="Quick Actions" className="text-[10px] uppercase font-bold text-neutral-400 px-2 py-1 mt-2">
               <Command.Item
                 onSelect={() => {
                   setCommandPaletteOpen(false);

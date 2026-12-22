@@ -64,7 +64,7 @@ export const CertificationsModal: React.FC = () => {
           </kbd>
         }
         footer={
-          <div className="flex items-center justify-between text-xs text-neutral-500">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
             <span>Official documents verified & cataloged</span>
             <Button
               variant="default"

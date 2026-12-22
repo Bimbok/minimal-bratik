@@ -108,7 +108,7 @@ export const ProjectGithubHoverCard: React.FC<{
                 className="w-7 h-7 rounded-lg border border-neutral-700 object-cover"
               />
               <div className="min-w-0">
-                <div className="text-[10px] text-neutral-500 font-sans font-bold">
+                <div className="text-[10px] text-neutral-400 font-sans font-bold">
                   LIVE GITHUB REPO STATS
                 </div>
                 <div className="text-xs font-extrabold text-white truncate">
@@ -125,15 +125,15 @@ export const ProjectGithubHoverCard: React.FC<{
             {/* Stats Grid */}
             <div className="grid grid-cols-3 gap-1.5 p-2 rounded-lg bg-neutral-950/90 border border-neutral-800 text-[10px] text-center">
               <div>
-                <div className="text-neutral-500 text-[9px]">STARS</div>
+                <div className="text-neutral-400 text-[9px]">STARS</div>
                 <div className="font-extrabold text-amber-400 mt-0.5">⭐ {stats.stargazers_count}</div>
               </div>
               <div>
-                <div className="text-neutral-500 text-[9px]">FORKS</div>
+                <div className="text-neutral-400 text-[9px]">FORKS</div>
                 <div className="font-extrabold text-sky-400 mt-0.5">🔀 {stats.forks_count}</div>
               </div>
               <div>
-                <div className="text-neutral-500 text-[9px]">ISSUES</div>
+                <div className="text-neutral-400 text-[9px]">ISSUES</div>
                 <div className="font-extrabold text-white mt-0.5">🐛 {stats.open_issues_count}</div>
               </div>
             </div>
@@ -144,7 +144,7 @@ export const ProjectGithubHoverCard: React.FC<{
                 <span className="w-2 h-2 rounded-full bg-neutral-300 animate-pulse" />
                 {stats.language || "Multi"}
               </span>
-              <span className="flex items-center gap-1 text-neutral-500">
+              <span className="flex items-center gap-1 text-neutral-400">
                 <Calendar className="w-2.5 h-2.5" />
                 <span>Pushed {formatDate(stats.pushed_at)}</span>
               </span>

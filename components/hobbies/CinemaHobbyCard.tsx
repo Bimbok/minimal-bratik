@@ -91,7 +91,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                     }}
                   />
                 ) : (
-                  <Tv className="w-6 h-6 text-neutral-500 m-auto" />
+                  <Tv className="w-6 h-6 text-neutral-400 m-auto" />
                 )}
               </div>
 
@@ -127,7 +127,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
 
         {/* Right Column: Recent Watched Episodes & Movies */}
         <div className="lg:col-span-7 space-y-1.5">
-          <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider mb-1 flex items-center justify-between">
+          <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Recently Watched</span>
             <span>From Stremio / Web</span>
           </div>
@@ -152,7 +152,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                       }}
                     />
                   ) : (
-                    <Film className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                    <Film className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                   )}
                   <span className="font-semibold text-neutral-200 truncate font-sans">
                     {item.showTitle ? `${item.showTitle}: ` : ""}
@@ -164,7 +164,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] font-mono text-neutral-500 shrink-0">
+                <span className="text-[10px] font-mono text-neutral-400 shrink-0">
                   {item.watchedAt}
                 </span>
               </div>
@@ -183,7 +183,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
             <span>•</span>
             <span>{cinemaData.stats.moviesWatched} Movies</span>
             <span>•</span>
-            <span className="text-neutral-500">{cinemaData.stats.totalHours}h Screen Time</span>
+            <span className="text-neutral-400">{cinemaData.stats.totalHours}h Screen Time</span>
           </>
         }
         actionLabel="Explore Cinema Vault"

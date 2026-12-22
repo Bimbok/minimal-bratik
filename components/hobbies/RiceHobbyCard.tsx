@@ -125,7 +125,7 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
             <FolderGit2 className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
             <span>Modular Dotfiles ({riceData.dotfiles.length} Repositories)</span>
           </span>
-          <span className="text-neutral-500 text-[9px] sm:text-[10px]">
+          <span className="text-neutral-400 text-[9px] sm:text-[10px]">
             One-click copy clone command
           </span>
         </div>
@@ -148,9 +148,9 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
                   className="text-xs font-bold text-white font-mono hover:underline flex items-center gap-1 truncate"
                 >
                   <span className="truncate">~/.config/{dot.name}</span>
-                  <ExternalLink className="w-2.5 h-2.5 text-neutral-500 inline shrink-0" />
+                  <ExternalLink className="w-2.5 h-2.5 text-neutral-400 inline shrink-0" />
                 </a>
-                <span className="text-[10px] text-neutral-500 font-mono block truncate">
+                <span className="text-[10px] text-neutral-400 font-mono block truncate">
                   {dot.category}
                 </span>
               </div>

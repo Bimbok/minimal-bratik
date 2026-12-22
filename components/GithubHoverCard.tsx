@@ -117,7 +117,7 @@ export const GithubHoverCard: React.FC = () => {
                   @{profile.login}
                 </div>
                 {profile.location && (
-                  <div className="flex items-center gap-1 text-[10px] text-neutral-500 mt-0.5">
+                  <div className="flex items-center gap-1 text-[10px] text-neutral-400 mt-0.5">
                     <MapPin className="w-3 h-3" />
                     <span>{profile.location}</span>
                   </div>
@@ -135,15 +135,15 @@ export const GithubHoverCard: React.FC = () => {
             {/* Real GitHub API Metrics */}
             <div className="grid grid-cols-3 gap-2 py-2 border-y border-neutral-800 text-center text-[10px]">
               <div className="p-1.5 rounded bg-neutral-950">
-                <div className="text-[9px] text-neutral-500">Public Repos</div>
+                <div className="text-[9px] text-neutral-400">Public Repos</div>
                 <div className="font-bold text-white mt-0.5">{profile.public_repos}</div>
               </div>
               <div className="p-1.5 rounded bg-neutral-950">
-                <div className="text-[9px] text-neutral-500">Followers</div>
+                <div className="text-[9px] text-neutral-400">Followers</div>
                 <div className="font-bold text-white mt-0.5">{profile.followers}</div>
               </div>
               <div className="p-1.5 rounded bg-neutral-950">
-                <div className="text-[9px] text-neutral-500">Following</div>
+                <div className="text-[9px] text-neutral-400">Following</div>
                 <div className="font-bold text-white mt-0.5">{profile.following}</div>
               </div>
             </div>

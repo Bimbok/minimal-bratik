@@ -114,7 +114,7 @@ export function TabNavigation<T extends string = string>({
                     "text-[10px] ml-0.5",
                     isActive
                       ? "text-black/70 font-semibold"
-                      : "text-neutral-500"
+                      : "text-neutral-400"
                   )}
                 >
                   ({tab.count})

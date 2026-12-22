@@ -289,7 +289,7 @@ export const ResumeModal: React.FC = () => {
 
                         <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-1 border-t border-neutral-900">
                           <span className="truncate max-w-[140px]">{item.fileTitle}</span>
-                          <ExternalLink className="w-3 h-3 text-neutral-500" />
+                          <ExternalLink className="w-3 h-3 text-neutral-400" />
                         </div>
                       </div>
                     );

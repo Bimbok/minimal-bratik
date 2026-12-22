@@ -128,7 +128,7 @@ export const VimCommandPrompt: React.FC = () => {
           </span>
           <button
             onClick={() => setVimPromptOpen(false)}
-            className="text-neutral-500 hover:text-white transition-colors"
+            className="text-neutral-400 hover:text-white transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -153,7 +153,7 @@ export const VimCommandPrompt: React.FC = () => {
           </button>
         </div>
 
-        <div className="text-[9px] text-neutral-500 flex items-center justify-between pt-1 border-t border-neutral-800/60">
+        <div className="text-[9px] text-neutral-400 flex items-center justify-between pt-1 border-t border-neutral-800/60">
           <span>Try: <code className="text-neutral-300">cat resume</code>, <code className="text-neutral-300">fetch</code></span>
           <span>[ESC to exit]</span>
         </div>

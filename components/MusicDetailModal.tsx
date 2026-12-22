@@ -34,7 +34,7 @@ const ModalTrackArt: React.FC<{
           onError={() => setFailedSrc(track.imageUrl || null)}
         />
       ) : (
-        <Music className="w-4 h-4 text-neutral-500" />
+        <Music className="w-4 h-4 text-neutral-400" />
       )}
       {showEqOverlay && track.nowPlaying && (
         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
@@ -176,15 +176,15 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               <div className="text-sm sm:text-base font-extrabold text-white">
                 {stats.scrobbles.toLocaleString()}
               </div>
-              <div className="text-[10px] text-neutral-500 uppercase">Listens</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Listens</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.artists}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Artists</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Artists</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
               <div className="text-sm sm:text-base font-extrabold text-white">{stats.lovedTracks}</div>
-              <div className="text-[10px] text-neutral-500 uppercase">Loved</div>
+              <div className="text-[10px] text-neutral-400 uppercase">Loved</div>
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
             onChange={(id) => setActiveTab(id as "recent" | "artists" | "topTracks")}
           />
 
-          <span className="text-[10px] text-neutral-500 font-mono hidden sm:inline">
+          <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline">
             Scrobbling from YouTube Music & Web Scrobbler
           </span>
         </div>
@@ -263,12 +263,12 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                         </div>
                         <div className="text-xs text-neutral-400 font-mono truncate">
                           {track.artist}
-                          {track.album && <span className="text-neutral-500"> • {track.album}</span>}
+                          {track.album && <span className="text-neutral-400"> • {track.album}</span>}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0 text-right font-mono text-[11px] text-neutral-500">
+                    <div className="flex items-center gap-3 shrink-0 text-right font-mono text-[11px] text-neutral-400">
                       <span>{track.playedAt}</span>
                       {track.url && (
                         <a
@@ -299,7 +299,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                     className="p-3.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-900 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 text-center font-mono font-bold text-neutral-500 text-xs shrink-0">
+                      <span className="w-6 text-center font-mono font-bold text-neutral-400 text-xs shrink-0">
                         #{idx + 1}
                       </span>
                       <div className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 text-white font-bold text-xs">
@@ -310,13 +310,13 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                           {artist.name}
                         </h4>
                         {artist.playcount && (
-                          <span className="text-[10px] text-neutral-500 font-mono">
+                          <span className="text-[10px] text-neutral-400 font-mono">
                             {artist.playcount} listens
                           </span>
                         )}
                       </div>
                     </div>
-                    <ExternalLink className="w-3 h-3 text-neutral-600 group-hover:text-white transition-colors shrink-0" />
+                    <ExternalLink className="w-3 h-3 text-neutral-400 group-hover:text-white transition-colors shrink-0" />
                   </a>
                 ))}
               </div>
@@ -339,7 +339,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                         </h4>
                         <p className="text-xs text-neutral-400 font-mono truncate">
                           {topTrack.artist}
-                          {topTrack.album && <span className="text-neutral-500"> • {topTrack.album}</span>}
+                          {topTrack.album && <span className="text-neutral-400"> • {topTrack.album}</span>}
                         </p>
                       </div>
                     </div>
@@ -373,7 +373,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                         className="p-2.5 rounded-lg bg-neutral-950/60 border border-neutral-800 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-5 text-center font-mono text-[11px] font-bold text-neutral-500 shrink-0">
+                          <span className="w-5 text-center font-mono text-[11px] font-bold text-neutral-400 shrink-0">
                             #{i + 2}
                           </span>
                           <ModalTrackArt track={track} sizeClassName="w-8 h-8 rounded-md" />
@@ -418,13 +418,13 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                             </div>
                             <div className="text-neutral-400 font-mono text-[11px] truncate">
                               {track.artist}
-                              {track.album && <span className="text-neutral-500"> • {track.album}</span>}
+                              {track.album && <span className="text-neutral-400"> • {track.album}</span>}
                             </div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           {track.playedAt && (
-                            <span className="text-[10px] font-mono text-neutral-500 hidden sm:inline">
+                            <span className="text-[10px] font-mono text-neutral-400 hidden sm:inline">
                               {track.playedAt}
                             </span>
                           )}
@@ -435,7 +435,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                       </a>
                     ))
                   ) : (
-                    <div className="p-4 rounded-xl bg-neutral-950/40 border border-neutral-800/80 text-xs text-neutral-500 font-sans text-center">
+                    <div className="p-4 rounded-xl bg-neutral-950/40 border border-neutral-800/80 text-xs text-neutral-400 font-sans text-center">
                       Loved tracks synced from ListenBrainz feedback will appear here.
                     </div>
                   )}
@@ -446,7 +446,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-500 font-mono shrink-0">
+        <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400 font-mono shrink-0">
           <span>Connected via ListenBrainz API</span>
           <Button variant="default" size="sm" onClick={() => setMusicModalOpen(false)}>
             Close

@@ -191,7 +191,7 @@ export const AnimeDetailModal: React.FC = () => {
         </div>
 
         <div className="relative w-full sm:w-48 shrink-0">
-          <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -210,7 +210,7 @@ export const AnimeDetailModal: React.FC = () => {
       >
         <div ref={scrollContentRef}>
           {filteredAnime.length === 0 ? (
-            <div className="p-8 text-center text-neutral-500 font-sans text-xs">
+            <div className="p-8 text-center text-neutral-400 font-sans text-xs">
               No anime found matching your filter criteria.
             </div>
           ) : (

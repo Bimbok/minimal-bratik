@@ -46,7 +46,7 @@ export const KeyboardHelpModal: React.FC = () => {
         ))}
 
         {/* Footer info */}
-        <div className="pt-3 text-[11px] text-neutral-500 text-center font-mono">
+        <div className="pt-3 text-[11px] text-neutral-400 text-center font-mono">
           Neovim & Vim keybindings are enabled globally on desktop!
         </div>
       </div>

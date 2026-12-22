@@ -147,7 +147,7 @@ END:VCARD`;
           <Card className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-2">
             <div className="text-[11px] text-neutral-400 font-medium flex items-center justify-between">
               <span>Direct Email Contact</span>
-              <span className="text-[10px] text-neutral-500">bimbokmkj@gmail.com</span>
+              <span className="text-[10px] text-neutral-400">bimbokmkj@gmail.com</span>
             </div>
             <div className="flex items-center justify-between p-2 rounded bg-neutral-950 border border-neutral-800 text-xs">
               <code className="text-white font-bold">{PORTFOLIO_DATA.profile.socials.email}</code>
@@ -168,7 +168,7 @@ END:VCARD`;
                 <Phone className="w-3.5 h-3.5 text-white" />
                 Phone & Recruiter Contact
               </span>
-              <span className="text-[10px] text-neutral-500">+91 9883593295</span>
+              <span className="text-[10px] text-neutral-400">+91 9883593295</span>
             </div>
 
             {/* Direct Phone Number Box - Tapping opens dialer on mobile */}
@@ -247,7 +247,7 @@ END:VCARD`;
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Your Name"
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-600 font-mono"
+                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 font-mono"
               />
               <input
                 type="email"
@@ -256,7 +256,7 @@ END:VCARD`;
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="your@email.com"
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-600 font-mono"
+                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 font-mono"
               />
               <textarea
                 required
@@ -265,7 +265,7 @@ END:VCARD`;
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Write your message..."
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-600 resize-none font-mono"
+                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 resize-none font-mono"
               />
               <Button
                 variant="primary"
@@ -293,7 +293,7 @@ END:VCARD`;
       </div>
 
       {/* Footer copyright */}
-      <div className="mt-12 pt-4 border-t border-neutral-800/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-2">
+      <div className="mt-12 pt-4 border-t border-neutral-800/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-400 gap-2">
         <div>
           © {new Date().getFullYear()} Bratik Mukherjee. Built with Next.js 16 & Tailwind CSS.
         </div>

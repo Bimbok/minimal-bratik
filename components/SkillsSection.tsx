@@ -82,13 +82,13 @@ export const SkillsSection: React.FC = () => {
 
         {/* Search */}
         <div className="relative min-w-[180px] font-mono text-xs">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-500" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
             placeholder="Search skills..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-200 text-[11px] focus:outline-none focus:border-neutral-600 placeholder:text-neutral-600"
+            className="w-full pl-8 pr-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-200 text-[11px] focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500"
           />
         </div>
       </div>

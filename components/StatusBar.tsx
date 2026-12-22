@@ -125,7 +125,7 @@ export const StatusBar: React.FC = () => {
       </div>
 
       {/* Center Group: Vim Navigation Hints (Desktop) */}
-      <div className="hidden lg:flex items-center gap-3 text-neutral-500 text-[10px]">
+      <div className="hidden lg:flex items-center gap-3 text-neutral-400 text-[10px]">
         <span><kbd className="px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-semibold">j/k</kbd> scroll</span>
         <span>•</span>
         <span><kbd className="px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-white font-semibold">⌘K</kbd> palette</span>
@@ -161,7 +161,7 @@ export const StatusBar: React.FC = () => {
           title={isMuted ? "Audio Muted" : "Audio Active"}
         >
           {isMuted ? (
-            <VolumeX className="w-3.5 h-3.5 text-neutral-500" />
+            <VolumeX className="w-3.5 h-3.5 text-neutral-400" />
           ) : (
             <Volume2 className="w-3.5 h-3.5 text-white" />
           )}
