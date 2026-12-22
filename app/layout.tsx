@@ -279,6 +279,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://skillicons.dev" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.lanyard.rest" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="/llms-full.txt" />
         <link rel="icon" href="https://avatars.githubusercontent.com/u/132834022?v=4" />
         <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/132834022?v=4" />
         <script
