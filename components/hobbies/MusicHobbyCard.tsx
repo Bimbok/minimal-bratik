@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Disc, Heart, Play } from "lucide-react";
 import { MusicData } from "../../lib/portfolio-data";
 import { ListenBrainzIcon } from "../BrandIcons";
@@ -17,12 +17,52 @@ interface MusicHobbyCardProps {
   onOpenModal: () => void;
 }
 
+const TrackThumb: React.FC<{ src?: string; alt: string; className?: string }> = ({
+  src,
+  alt,
+  className = "w-9 h-9 rounded-lg",
+}) => {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showImage = Boolean(src && src !== failedSrc);
+
+  return (
+    <div
+      className={`${className} bg-neutral-900 border border-neutral-800 overflow-hidden shrink-0 flex items-center justify-center`}
+    >
+      {showImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
+          loading="lazy"
+          onError={() => setFailedSrc(src || null)}
+        />
+      ) : (
+        <Disc className="w-4 h-4 text-neutral-500" />
+      )}
+    </div>
+  );
+};
+
 export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
   musicData,
   onOpenModal,
 }) => {
+  const [failedSpotlightSrc, setFailedSpotlightSrc] = useState<string | null>(null);
   const isNowPlaying = Boolean(musicData.nowPlaying);
   const spotlight = musicData.nowPlaying || musicData.topTrack;
+  const showSpotlightArt = Boolean(spotlight?.imageUrl && spotlight.imageUrl !== failedSpotlightSrc);
+
+  // Avoid repeating the currently playing track inside the 3-row Recently Scrobbled feed
+  const nowPlayingName = musicData.nowPlaying?.name.trim().toLowerCase();
+  const distinctRecent = musicData.recentTracks.filter((track) => {
+    if (track.nowPlaying) return false;
+    if (nowPlayingName && track.name.trim().toLowerCase() === nowPlayingName) return false;
+    return true;
+  });
+  const feedTracks = (distinctRecent.length > 0 ? distinctRecent : musicData.recentTracks).slice(0, 3);
 
   return (
     <HobbyCardShell
@@ -37,7 +77,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
           { label: "Listens", value: musicData.stats.scrobbles.toLocaleString() },
           { label: "Artists", value: musicData.stats.artists },
           { label: "Loved Tracks", value: musicData.stats.lovedTracks },
-          { label: "This Week", value: musicData.stats.scrobblesThisWeek || 311 },
+          { label: "This Week", value: musicData.stats.scrobblesThisWeek || 0 },
         ]}
       />
 
@@ -66,25 +106,26 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
               </Badge>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
+              {/* Vinyl disc with album artwork */}
               <div
-                className={`relative w-12 h-12 rounded-full bg-neutral-900 border-2 border-neutral-700 flex items-center justify-center shrink-0 shadow-lg overflow-hidden transition-transform duration-700 ${
+                className={`relative w-14 h-14 rounded-full bg-neutral-900 border-2 border-neutral-700 flex items-center justify-center shrink-0 shadow-lg overflow-hidden transition-transform duration-700 ${
                   isNowPlaying ? "animate-spin [animation-duration:8s]" : "group-hover/top:rotate-90"
                 }`}
               >
-                {spotlight.imageUrl ? (
+                {showSpotlightArt ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={spotlight.imageUrl}
                     alt={spotlight.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover rounded-full opacity-80"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
+                    className="w-full h-full object-cover rounded-full"
+                    onError={() => setFailedSpotlightSrc(spotlight.imageUrl || null)}
                   />
-                ) : null}
-                <div className="absolute w-4 h-4 rounded-full bg-neutral-950 border border-neutral-600 flex items-center justify-center">
+                ) : (
+                  <Disc className="w-7 h-7 text-neutral-600" />
+                )}
+                <div className="absolute w-4 h-4 rounded-full bg-neutral-950 border border-neutral-600 flex items-center justify-center shadow">
                   <div
                     className={`w-1.5 h-1.5 rounded-full ${
                       isNowPlaying ? "bg-emerald-400" : "bg-[#eb743b]"
@@ -93,14 +134,18 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                 </div>
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h4 className="font-bold text-sm text-white font-sans tracking-tight truncate">
                   {spotlight.name}
                 </h4>
-                <p className="text-xs text-neutral-400 font-mono truncate">
-                  {spotlight.artist}{" "}
-                  {spotlight.album && <span className="text-neutral-500">• {spotlight.album}</span>}
+                <p className="text-xs text-neutral-400 font-mono truncate mt-0.5">
+                  {spotlight.artist}
                 </p>
+                {spotlight.album && (
+                  <p className="text-[11px] text-neutral-500 font-sans truncate mt-0.5">
+                    {spotlight.album}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -112,7 +157,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-white font-medium hover:underline pt-1"
               >
                 <Play className="w-3 h-3 fill-current text-white" />
-                <span>{isNowPlaying ? "Listen on ListenBrainz" : "Explore Track"}</span>
+                <span>{isNowPlaying ? "Listen / View Track" : "Explore Track"}</span>
               </a>
             )}
           </div>
@@ -122,37 +167,28 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
         <div className="lg:col-span-7 space-y-1.5">
           <div className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Recently Scrobbled</span>
-            <span>From LastWave / YTM</span>
+            <span>Via YTM / Scrobbler</span>
           </div>
 
           <div className="space-y-1.5">
-            {musicData.recentTracks.slice(0, 3).map((track, idx) => (
-              <div
-                key={idx}
-                className="p-2 rounded-lg bg-neutral-950/60 border border-neutral-850 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
+            {feedTracks.map((track, idx) => (
+              <a
+                key={track.id || `${track.name}-${idx}`}
+                href={track.url || musicData.listenbrainzProfileUrl || "https://listenbrainz.org/user/bimbok/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-neutral-950/60 border border-neutral-800/80 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs group/track"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {track.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={track.imageUrl}
-                      alt={track.name}
-                      referrerPolicy="no-referrer"
-                      className="w-5 h-5 rounded object-cover shrink-0"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  ) : (
-                    <Disc className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
-                  )}
-                  <span className="font-semibold text-neutral-200 truncate font-sans">
-                    {track.name}
-                  </span>
-                  <span className="text-neutral-500 font-mono text-[11px] truncate">
-                    — {track.artist}
-                  </span>
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <TrackThumb src={track.imageUrl} alt={track.name} />
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-neutral-100 group-hover/track:text-white truncate font-sans leading-snug">
+                      {track.name}
+                    </div>
+                    <div className="text-neutral-400 font-mono text-[11px] truncate leading-snug">
+                      {track.artist}
+                    </div>
+                  </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {track.nowPlaying ? (
@@ -168,7 +204,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                     </span>
                   )}
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>

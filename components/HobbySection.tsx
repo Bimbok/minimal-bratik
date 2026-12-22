@@ -44,24 +44,33 @@ export const HobbySection: React.FC = () => {
       });
   }, []);
 
-  // Real-time polling for ListenBrainz (every 4 seconds)
+  // Smart polling for ListenBrainz (every 15s while tab is visible)
   useEffect(() => {
     let isMounted = true;
+    let hydratedFromCache = false;
 
-    const fetchMusic = async () => {
-      try {
-        const cached = sessionStorage.getItem("bimbok_listenbrainz_cache");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed?.stats && isMounted) setMusicData(parsed);
+    const fetchMusic = async (isInitial = false) => {
+      if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+
+      if (!hydratedFromCache) {
+        hydratedFromCache = true;
+        try {
+          const cached = sessionStorage.getItem("bimbok_listenbrainz_cache");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed?.stats && isMounted) setMusicData(parsed);
+          }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
       }
 
       try {
         const res = await fetch(
-          `/api/listenbrainz?username=${PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"}&t=${Date.now()}`
+          `/api/listenbrainz?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok")}`,
+          { cache: "no-store" }
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -78,8 +87,8 @@ export const HobbySection: React.FC = () => {
       }
     };
 
-    fetchMusic();
-    const interval = setInterval(fetchMusic, 4000);
+    fetchMusic(true);
+    const interval = setInterval(() => fetchMusic(false), 15_000);
     return () => {
       isMounted = false;
       clearInterval(interval);

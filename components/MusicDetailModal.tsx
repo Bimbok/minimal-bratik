@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useModalLenis } from "../lib/use-modal-lenis";
 import { useThemeContext } from "../lib/theme-context";
-import { PORTFOLIO_DATA, MusicData } from "../lib/portfolio-data";
+import { PORTFOLIO_DATA, MusicData, MusicTrack } from "../lib/portfolio-data";
 import { Modal } from "./ui/modal";
 import { Button, LinkButton } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -11,23 +11,70 @@ import { TabNavigation } from "./ui";
 import { ListenBrainzIcon } from "./BrandIcons";
 import { Music, Disc, Heart, ExternalLink, Play, Users } from "lucide-react";
 
+const ModalTrackArt: React.FC<{
+  track: MusicTrack;
+  sizeClassName?: string;
+  showEqOverlay?: boolean;
+}> = ({ track, sizeClassName = "w-11 h-11 rounded-lg", showEqOverlay = false }) => {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showImage = Boolean(track.imageUrl && track.imageUrl !== failedSrc);
+
+  return (
+    <div
+      className={`relative ${sizeClassName} bg-neutral-900 border border-neutral-800 overflow-hidden shrink-0 flex items-center justify-center`}
+    >
+      {showImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={track.imageUrl}
+          alt={track.name}
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
+          loading="lazy"
+          onError={() => setFailedSrc(track.imageUrl || null)}
+        />
+      ) : (
+        <Music className="w-4 h-4 text-neutral-500" />
+      )}
+      {showEqOverlay && track.nowPlaying && (
+        <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+          <span className="flex items-center gap-0.5 h-3">
+            <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
+            <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:150ms]" />
+            <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:300ms]" />
+          </span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicData: propData }) => {
   const { musicModalOpen, setMusicModalOpen } = useThemeContext();
   const [activeTab, setActiveTab] = useState<"recent" | "artists" | "topTracks">("recent");
-  const [liveMusic, setLiveMusic] = useState<MusicData | undefined>(propData || PORTFOLIO_DATA.hobbies.music);
+  const [liveMusic, setLiveMusic] = useState<MusicData | undefined>(
+    propData || PORTFOLIO_DATA.hobbies.music
+  );
 
   const scrollWrapperRef = useRef<HTMLDivElement>(null);
   const scrollContentRef = useRef<HTMLDivElement>(null);
 
-  // Fetch live scrobbles directly from our ListenBrainz API endpoint with 4-second real-time polling
+  // Visibility-aware polling from our cached ListenBrainz API endpoint (every 15 seconds)
   useEffect(() => {
     if (!musicModalOpen) return;
     let isMounted = true;
 
-    const fetchLive = async () => {
+    const fetchLive = async (isInitial = false) => {
+      if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
+
       try {
         const res = await fetch(
-          `/api/listenbrainz?username=${PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"}&t=${Date.now()}`
+          `/api/listenbrainz?username=${encodeURIComponent(
+            PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"
+          )}`,
+          { cache: "no-store" }
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -39,15 +86,14 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
       }
     };
 
-    fetchLive();
-    const interval = setInterval(fetchLive, 4000);
+    fetchLive(true);
+    const interval = setInterval(() => fetchLive(false), 15_000);
     return () => {
       isMounted = false;
       clearInterval(interval);
     };
   }, [musicModalOpen]);
 
-  // Dedicated Lenis smooth momentum scrolling inside the modal (handled via shared hook)
   useModalLenis(scrollWrapperRef, scrollContentRef, {
     enabled: musicModalOpen,
     deps: [activeTab, liveMusic],
@@ -57,9 +103,14 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
   if (!music) return null;
 
   const stats = music.stats;
-  const recentTracks = music.recentTracks;
+  const nowPlaying = music.nowPlaying;
+  const recentTracks = nowPlaying
+    ? [nowPlaying, ...music.recentTracks.filter((t) => !t.nowPlaying)]
+    : music.recentTracks;
   const topArtists = music.topArtists || [];
   const topTrack = music.topTrack;
+  const topTracks = music.topTracks || [];
+  const lovedTracks = music.lovedTracks || [];
 
   return (
     <Modal
@@ -73,7 +124,11 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
         <LinkButton
           variant="secondary"
           size="sm"
-          href={music.listenbrainzProfileUrl || music.lastfmProfileUrl || "https://listenbrainz.org/user/bimbok/"}
+          href={
+            music.listenbrainzProfileUrl ||
+            music.lastfmProfileUrl ||
+            "https://listenbrainz.org/user/bimbok/"
+          }
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs gap-1.5"
@@ -118,7 +173,9 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
           {/* Quick Counter Badges */}
           <div className="flex items-center gap-2 sm:gap-3 font-mono text-center">
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
-              <div className="text-sm sm:text-base font-extrabold text-white">{stats.scrobbles.toLocaleString()}</div>
+              <div className="text-sm sm:text-base font-extrabold text-white">
+                {stats.scrobbles.toLocaleString()}
+              </div>
               <div className="text-[10px] text-neutral-500 uppercase">Listens</div>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
@@ -141,12 +198,16 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               {
                 id: "recent",
                 label: `Recent Listens (${recentTracks.length})`,
-                icon: (isActive) => <Disc className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-neutral-400"}`} />,
+                icon: (isActive) => (
+                  <Disc className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-neutral-400"}`} />
+                ),
               },
               {
                 id: "artists",
-                label: "Top Artists",
-                icon: (isActive) => <Users className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-neutral-400"}`} />,
+                label: `Top Artists (${topArtists.length})`,
+                icon: (isActive) => (
+                  <Users className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-neutral-400"}`} />
+                ),
               },
               {
                 id: "topTracks",
@@ -159,7 +220,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
           />
 
           <span className="text-[10px] text-neutral-500 font-mono hidden sm:inline">
-            Scrobbling from LastWave & YouTube Music
+            Scrobbling from YouTube Music & Web Scrobbler
           </span>
         </div>
 
@@ -175,37 +236,11 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               <div className="space-y-2">
                 {recentTracks.map((track, idx) => (
                   <div
-                    key={idx}
+                    key={track.id || `${track.name}-${idx}`}
                     className="p-3 rounded-xl bg-neutral-950/70 border border-neutral-800/80 hover:border-neutral-700 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="relative w-11 h-11 rounded-lg bg-neutral-900 border border-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
-                        {track.imageUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={track.imageUrl}
-                            alt={track.name}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.style.display = "none";
-                              const fallback = e.currentTarget.parentElement?.querySelector(".music-fallback");
-                              if (fallback) (fallback as HTMLElement).classList.remove("hidden");
-                            }}
-                          />
-                        ) : null}
-                        <Music className={`w-4 h-4 text-neutral-500 music-fallback ${track.imageUrl ? "hidden" : ""}`} />
-                        {track.nowPlaying && (
-                          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                            <span className="flex items-center gap-0.5 h-3">
-                              <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
-                              <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:150ms]" />
-                              <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:300ms]" />
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                      <ModalTrackArt track={track} showEqOverlay />
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -218,13 +253,17 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                             {track.name}
                           </a>
                           {track.nowPlaying && (
-                            <Badge variant="status" className="text-emerald-400 border-emerald-800/60 bg-emerald-950/50">
+                            <Badge
+                              variant="status"
+                              className="text-emerald-400 border-emerald-800/60 bg-emerald-950/50 shrink-0"
+                            >
                               Now Playing
                             </Badge>
                           )}
                         </div>
                         <div className="text-xs text-neutral-400 font-mono truncate">
-                          {track.artist} {track.album && <span className="text-neutral-500">• {track.album}</span>}
+                          {track.artist}
+                          {track.album && <span className="text-neutral-500"> • {track.album}</span>}
                         </div>
                       </div>
                     </div>
@@ -237,7 +276,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                           target="_blank"
                           rel="noopener noreferrer"
                           className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-white transition-opacity"
-                          title="Open on ListenBrainz / MusicBrainz"
+                          title="Open track"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -260,7 +299,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                     className="p-3.5 rounded-xl bg-neutral-950/70 border border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-900 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 text-center font-mono font-bold text-neutral-500 text-xs">
+                      <span className="w-6 text-center font-mono font-bold text-neutral-500 text-xs shrink-0">
                         #{idx + 1}
                       </span>
                       <div className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 text-white font-bold text-xs">
@@ -283,21 +322,25 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               </div>
             )}
 
-            {/* Tab 3: Top Tracks / Obsessions */}
+            {/* Tab 3: Top Tracks & Real Loved Feedback */}
             {activeTab === "topTracks" && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 {topTrack && (
                   <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#eb743b] shrink-0 shadow-lg">
-                        <Heart className="w-6 h-6 fill-current" />
-                      </div>
-                      <div>
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <ModalTrackArt track={topTrack} sizeClassName="w-14 h-14 rounded-xl shadow-lg" />
+                      <div className="min-w-0">
                         <Badge variant="accent" className="mb-1 text-[10px]">
                           Current #1 All-Time Obsession
+                          {topTrack.playcount ? ` • ${topTrack.playcount} plays` : ""}
                         </Badge>
-                        <h4 className="font-bold text-sm text-white font-sans">{topTrack.name}</h4>
-                        <p className="text-xs text-neutral-400 font-mono">{topTrack.artist} • {topTrack.album}</p>
+                        <h4 className="font-bold text-sm text-white font-sans truncate">
+                          {topTrack.name}
+                        </h4>
+                        <p className="text-xs text-neutral-400 font-mono truncate">
+                          {topTrack.artist}
+                          {topTrack.album && <span className="text-neutral-500"> • {topTrack.album}</span>}
+                        </p>
                       </div>
                     </div>
                     {topTrack.url && (
@@ -307,6 +350,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                         href={topTrack.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="shrink-0"
                       >
                         <span>Listen</span>
                         <Play className="w-3 h-3 fill-current" />
@@ -315,21 +359,86 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                   </div>
                 )}
 
-                <div className="space-y-2">
-                  <div className="text-xs font-bold text-neutral-400 font-mono">Curated Loved Tracks</div>
-                  {recentTracks.slice(0, 8).map((track, i) => (
-                    <div
-                      key={i}
-                      className="p-2.5 rounded-lg bg-neutral-950/50 border border-neutral-800 flex items-center justify-between text-xs"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Heart className="w-3.5 h-3.5 text-[#eb743b] fill-current shrink-0" />
-                        <span className="font-semibold text-white font-sans truncate">{track.name}</span>
-                        <span className="text-neutral-500 font-mono text-[11px] truncate">— {track.artist}</span>
-                      </div>
-                      <Badge variant="subtle" className="text-[9px]">Loved</Badge>
+                {topTracks.length > 1 && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-neutral-400 font-mono">
+                      Top All-Time Tracks
                     </div>
-                  ))}
+                    {topTracks.slice(1).map((track, i) => (
+                      <a
+                        key={track.id || `${track.name}-${i}`}
+                        href={track.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2.5 rounded-lg bg-neutral-950/60 border border-neutral-800 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="w-5 text-center font-mono text-[11px] font-bold text-neutral-500 shrink-0">
+                            #{i + 2}
+                          </span>
+                          <ModalTrackArt track={track} sizeClassName="w-8 h-8 rounded-md" />
+                          <div className="min-w-0">
+                            <div className="font-semibold text-white font-sans truncate">
+                              {track.name}
+                            </div>
+                            <div className="text-neutral-400 font-mono text-[11px] truncate">
+                              {track.artist}
+                            </div>
+                          </div>
+                        </div>
+                        {typeof track.playcount === "number" && (
+                          <Badge variant="subtle" className="text-[10px] shrink-0">
+                            {track.playcount} plays
+                          </Badge>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <div className="text-xs font-bold text-neutral-400 font-mono">
+                    Loved Tracks ({stats.lovedTracks} total on ListenBrainz)
+                  </div>
+                  {lovedTracks.length > 0 ? (
+                    lovedTracks.map((track, i) => (
+                      <a
+                        key={track.id || `${track.name}-${i}`}
+                        href={track.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2.5 rounded-lg bg-neutral-950/50 border border-neutral-800 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <Heart className="w-3.5 h-3.5 text-[#eb743b] fill-current shrink-0" />
+                          <ModalTrackArt track={track} sizeClassName="w-8 h-8 rounded-md" />
+                          <div className="min-w-0">
+                            <div className="font-semibold text-white font-sans truncate">
+                              {track.name}
+                            </div>
+                            <div className="text-neutral-400 font-mono text-[11px] truncate">
+                              {track.artist}
+                              {track.album && <span className="text-neutral-500"> • {track.album}</span>}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {track.playedAt && (
+                            <span className="text-[10px] font-mono text-neutral-500 hidden sm:inline">
+                              {track.playedAt}
+                            </span>
+                          )}
+                          <Badge variant="subtle" className="text-[9px]">
+                            Loved
+                          </Badge>
+                        </div>
+                      </a>
+                    ))
+                  ) : (
+                    <div className="p-4 rounded-xl bg-neutral-950/40 border border-neutral-800/80 text-xs text-neutral-500 font-sans text-center">
+                      Loved tracks synced from ListenBrainz feedback will appear here.
+                    </div>
+                  )}
                 </div>
               </div>
             )}

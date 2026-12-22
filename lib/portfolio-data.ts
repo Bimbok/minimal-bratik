@@ -121,6 +121,7 @@ export interface MusicTrack {
   nowPlaying?: boolean;
   playedAt?: string;
   loved?: boolean;
+  playcount?: number;
 }
 
 export interface MusicArtist {
@@ -145,6 +146,8 @@ export interface MusicData {
   avatarUrl?: string;
   stats: MusicStats;
   topTrack?: MusicTrack;
+  topTracks?: MusicTrack[];
+  lovedTracks?: MusicTrack[];
   nowPlaying?: MusicTrack | null;
   recentTracks: MusicTrack[];
   topArtists?: MusicArtist[];
