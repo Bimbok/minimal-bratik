@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "../lib/theme-context";
 import { GALLERY_IMAGES, SITE_URL } from "../lib/gallery-data";
@@ -17,128 +18,155 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://bratikmkj.vercel.app"),
-  title: {
-    default: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
-    template: "%s | Bratik Mukherjee (Bimbok)",
-  },
-  description:
-    "Bratik Mukherjee (also known as Bimbok Mukherjee) is a Full-Stack Developer & Systems Architect based in Kolkata, India. Co-Founder of AlgoScope, GSSoC 2026 Lead Maintainer, and AWS Hackathon Top 15% Finalist. Specializing in C/C++, Next.js, React, Node.js, Go, Kotlin, Python, and PostgreSQL.",
-  keywords: [
-    "Bratik Mukherjee",
-    "Bimbok Mukherjee",
-    "Bimbok",
-    "Bimbok Portfolio",
-    "Bratik Mukherjee Portfolio",
-    "Bratik Mukherjee Developer",
-    "Bimbok Developer",
-    "Full Stack Developer Kolkata",
-    "Software Developer India",
-    "System Architect",
-    "AlgoScope Co-Founder",
-    "GSSoC 2026 Maintainer",
-    "AWS Hackathon Finalist",
-    "Techno Main Salt Lake",
-    "React.js Developer",
-    "Next.js Systems Architect",
-    "C++ Linux File Manager",
-    "Go Bimagic CLI",
-    "Kotlin Android MVVM",
-    "Python ChromaDB AI",
-    "PostgreSQL Database Architect",
-    "Arch Linux Hyprland",
-    "Bratik Mukherjee Photos",
-    "Bratik Mukherjee Images",
-    "Bratik Mukherjee Keynote",
-    "Bratik Mukherjee Speaker",
-    "Bimbok Photos",
-    "Bimbok Images",
-    "Bimbok Face",
-    "Bratik Mukherjee Face",
-  ],
-  authors: [{ name: "Bratik Mukherjee (Bimbok)", url: "https://github.com/Bimbok" }],
-  creator: "Bratik Mukherjee (Bimbok)",
-  publisher: "Bratik Mukherjee",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+const ALLOWED_HOSTS = new Set([
+  "bratikmkj.vercel.app",
+  "bimbokmkj.vercel.app",
+]);
+
+async function getRequestOrigin(): Promise<string> {
+  const headerList = await headers();
+  const rawHost = (
+    headerList.get("x-forwarded-host") ||
+    headerList.get("host") ||
+    ""
+  )
+    .split(",")[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+
+  if (ALLOWED_HOSTS.has(rawHost)) {
+    return `https://${rawHost}`;
+  }
+  return SITE_URL;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const origin = await getRequestOrigin();
+
+  return {
+    metadataBase: new URL(origin),
+    title: {
+      default: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
+      template: "%s | Bratik Mukherjee (Bimbok)",
+    },
+    description:
+      "Bratik Mukherjee (also known as Bimbok Mukherjee) is a Full-Stack Developer & Systems Architect based in Kolkata, India. Co-Founder of AlgoScope, GSSoC 2026 Lead Maintainer, and AWS Hackathon Top 15% Finalist. Specializing in C/C++, Next.js, React, Node.js, Go, Kotlin, Python, and PostgreSQL.",
+    keywords: [
+      "Bratik Mukherjee",
+      "Bimbok Mukherjee",
+      "Bimbok",
+      "Bimbok Portfolio",
+      "Bratik Mukherjee Portfolio",
+      "Bratik Mukherjee Developer",
+      "Bimbok Developer",
+      "Full Stack Developer Kolkata",
+      "Software Developer India",
+      "System Architect",
+      "AlgoScope Co-Founder",
+      "GSSoC 2026 Maintainer",
+      "AWS Hackathon Finalist",
+      "Techno Main Salt Lake",
+      "React.js Developer",
+      "Next.js Systems Architect",
+      "C++ Linux File Manager",
+      "Go Bimagic CLI",
+      "Kotlin Android MVVM",
+      "Python ChromaDB AI",
+      "PostgreSQL Database Architect",
+      "Arch Linux Hyprland",
+      "Bratik Mukherjee Photos",
+      "Bratik Mukherjee Images",
+      "Bratik Mukherjee Keynote",
+      "Bratik Mukherjee Speaker",
+      "Bimbok Photos",
+      "Bimbok Images",
+      "Bimbok Face",
+      "Bratik Mukherjee Face",
+    ],
+    authors: [{ name: "Bratik Mukherjee (Bimbok)", url: "https://github.com/Bimbok" }],
+    creator: "Bratik Mukherjee (Bimbok)",
+    publisher: "Bratik Mukherjee",
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
-  icons: {
-    icon: [
-      { url: "https://avatars.githubusercontent.com/u/132834022?v=4", type: "image/png" },
-      { url: "/icon.png", type: "image/png" },
-    ],
-    shortcut: "https://avatars.githubusercontent.com/u/132834022?v=4",
-    apple: "https://avatars.githubusercontent.com/u/132834022?v=4",
-  },
-  openGraph: {
-    title: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
-    description:
-      "Official portfolio of Bratik Mukherjee (Bimbok Mukherjee). Co-Founder of AlgoScope, GSSoC 2026 Maintainer, AWS Hackathon Finalist. Systems & Web Architect specialized in Next.js, C/C++, Go, Kotlin & PostgreSQL.",
-    url: "https://bratikmkj.vercel.app",
-    siteName: "Bratik Mukherjee (Bimbok) Portfolio",
-    images: [
-      {
-        url: "/images/profile/bratik-mukherjee-developer.jpg",
-        width: 941,
-        height: 1672,
-        alt: "Bratik Mukherjee (Bimbok) - Full Stack Developer & Systems Architect",
-      },
-      {
-        url: "/images/profile/bratik-mukherjee-bimbok-speaker.jpg",
-        width: 1672,
-        height: 941,
-        alt: "Bratik Mukherjee (Bimbok) Keynote Speaker on Technology & Entrepreneurship",
-      },
-      {
-        url: "/banner.png",
-        width: 1200,
-        height: 630,
-        alt: "Bratik Mukherjee (Bimbok) Portfolio Banner",
-      },
-      {
-        url: "/images/profile/bratik-mukherjee-keynote.jpg",
-        width: 1672,
-        height: 941,
-        alt: "Bratik Mukherjee Presenting Software Engineering Principles",
-      },
-      {
-        url: "/images/profile/bratik-mukherjee-bimbok.jpg",
-        width: 1088,
-        height: 1446,
-        alt: "Bratik Mukherjee (Bimbok) Portrait in West Bengal",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
-    description:
-      "Bratik Mukherjee (Bimbok) - Full-Stack Developer & Systems Architect. Co-Founder of AlgoScope, GSSoC 2026 Lead Maintainer, AWS Hackathon Finalist.",
-    creator: "@bimbokmkj",
-    images: [
-      "/images/profile/bratik-mukherjee-developer.jpg",
-      "/images/profile/bratik-mukherjee-bimbok-speaker.jpg",
-      "/banner.png",
-    ],
-  },
-  alternates: {
-    canonical: "https://bratikmkj.vercel.app",
-  },
-  verification: {
-    google: "gFurputTJW0d-GTnJHv-VcLR0X_g7NSB-N2VV71rMno",
-  },
-};
+    icons: {
+      icon: [
+        { url: "https://avatars.githubusercontent.com/u/132834022?v=4", type: "image/png" },
+        { url: "/icon.png", type: "image/png" },
+      ],
+      shortcut: "https://avatars.githubusercontent.com/u/132834022?v=4",
+      apple: "https://avatars.githubusercontent.com/u/132834022?v=4",
+    },
+    openGraph: {
+      title: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
+      description:
+        "Official portfolio of Bratik Mukherjee (Bimbok Mukherjee). Co-Founder of AlgoScope, GSSoC 2026 Maintainer, AWS Hackathon Finalist. Systems & Web Architect specialized in Next.js, C/C++, Go, Kotlin & PostgreSQL.",
+      url: origin,
+      siteName: "Bratik Mukherjee (Bimbok) Portfolio",
+      images: [
+        {
+          url: `${origin}/images/profile/bratik-mukherjee-developer.jpg`,
+          width: 941,
+          height: 1672,
+          alt: "Bratik Mukherjee (Bimbok) - Full Stack Developer & Systems Architect",
+        },
+        {
+          url: `${origin}/images/profile/bratik-mukherjee-bimbok-speaker.jpg`,
+          width: 1672,
+          height: 941,
+          alt: "Bratik Mukherjee (Bimbok) Keynote Speaker on Technology & Entrepreneurship",
+        },
+        {
+          url: `${origin}/banner.png`,
+          width: 1200,
+          height: 630,
+          alt: "Bratik Mukherjee (Bimbok) Portfolio Banner",
+        },
+        {
+          url: `${origin}/images/profile/bratik-mukherjee-keynote.jpg`,
+          width: 1672,
+          height: 941,
+          alt: "Bratik Mukherjee Presenting Software Engineering Principles",
+        },
+        {
+          url: `${origin}/images/profile/bratik-mukherjee-bimbok.jpg`,
+          width: 1088,
+          height: 1446,
+          alt: "Bratik Mukherjee (Bimbok) Portrait in West Bengal",
+        },
+      ],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Bratik Mukherjee (Bimbok) | Full Stack & Software Developer — System Architect",
+      description:
+        "Bratik Mukherjee (Bimbok) - Full-Stack Developer & Systems Architect. Co-Founder of AlgoScope, GSSoC 2026 Lead Maintainer, AWS Hackathon Finalist.",
+      creator: "@bimbokmkj",
+      images: [
+        `${origin}/images/profile/bratik-mukherjee-developer.jpg`,
+        `${origin}/images/profile/bratik-mukherjee-bimbok-speaker.jpg`,
+        `${origin}/banner.png`,
+      ],
+    },
+    alternates: {
+      canonical: SITE_URL,
+    },
+    verification: {
+      google: "gFurputTJW0d-GTnJHv-VcLR0X_g7NSB-N2VV71rMno",
+    },
+  };
+}
 
 export default function RootLayout({
   children,
