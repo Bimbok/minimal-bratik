@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Star, GitFork, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Skeleton } from "./ui";
 
 interface RepoStats {
   name: string;
@@ -32,6 +33,7 @@ export const ProjectGithubHoverCard: React.FC<{
   fallbackForks?: number;
 }> = ({ repoPath, fallbackStars = 0, fallbackForks = 0 }) => {
   const [stats, setStats] = useState<RepoStats | null>(() => statsCache[repoPath] || null);
+  const [isLoading, setIsLoading] = useState<boolean>(() => !statsCache[repoPath]);
   const [hovered, setHovered] = useState<boolean>(false);
 
   useEffect(() => {
@@ -52,6 +54,8 @@ export const ProjectGithubHoverCard: React.FC<{
         }
       } catch (err) {
         console.error("Failed to fetch repo stats:", err);
+      } finally {
+        if (isMounted) setIsLoading(false);
       }
     };
 
@@ -80,12 +84,12 @@ export const ProjectGithubHoverCard: React.FC<{
       <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-300 cursor-pointer hover:border-neutral-700 transition-colors">
         <span className="flex items-center gap-1 text-amber-400 font-bold">
           <Star className="w-3 h-3 fill-amber-400/20" />
-          <span>{stars}</span>
+          {isLoading ? <Skeleton className="h-3 w-4" /> : <span>{stars}</span>}
         </span>
         <span className="text-neutral-600">•</span>
         <span className="flex items-center gap-1 text-sky-400 font-bold">
           <GitFork className="w-3 h-3" />
-          <span>{forks}</span>
+          {isLoading ? <Skeleton className="h-3 w-4" /> : <span>{forks}</span>}
         </span>
       </div>
 

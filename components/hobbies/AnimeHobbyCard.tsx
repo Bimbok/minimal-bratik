@@ -6,6 +6,7 @@ import { AnimeItem } from "../../lib/portfolio-data";
 import { audioEngine } from "../../lib/audio";
 import { MyAnimeListIcon } from "../BrandIcons";
 import { HobbyCardShell, HobbyCardFooter } from "./HobbyCard";
+import { Skeleton } from "../ui";
 
 interface AnimeStats {
   daysWatched: number;
@@ -20,6 +21,7 @@ interface AnimeHobbyCardProps {
   animeData: AnimeItem[];
   stats: AnimeStats;
   profileUrl: string;
+  isLoading?: boolean;
   onOpenModal: () => void;
 }
 
@@ -27,6 +29,7 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
   animeData,
   stats,
   profileUrl,
+  isLoading = false,
   onOpenModal,
 }) => {
   // Featured 1-2 anime: Watching first, then recently completed
@@ -47,22 +50,34 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50 text-center font-mono">
         <div className="px-2 py-1">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Days Watched</div>
-          <div className="text-xs sm:text-sm font-bold text-white mt-0.5">{stats.daysWatched} Days</div>
+          <div className="text-xs sm:text-sm font-bold text-white mt-0.5 h-5 flex items-center justify-center">
+            {isLoading ? <Skeleton className="h-3.5 w-14" /> : `${stats.daysWatched} Days`}
+          </div>
         </div>
         <div className="px-2 py-1 border-l border-neutral-800/80">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Mean Score</div>
-          <div className="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 flex items-center justify-center gap-1">
-            <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
-            <span>{stats.meanScore.toFixed(2)}</span>
+          <div className="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 h-5 flex items-center justify-center gap-1">
+            {isLoading ? (
+              <Skeleton className="h-3.5 w-12" />
+            ) : (
+              <>
+                <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
+                <span>{stats.meanScore.toFixed(2)}</span>
+              </>
+            )}
           </div>
         </div>
         <div className="px-2 py-1 border-l border-neutral-800/80">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Episodes</div>
-          <div className="text-xs sm:text-sm font-bold text-white mt-0.5">{stats.episodesWatched} Eps</div>
+          <div className="text-xs sm:text-sm font-bold text-white mt-0.5 h-5 flex items-center justify-center">
+            {isLoading ? <Skeleton className="h-3.5 w-14" /> : `${stats.episodesWatched} Eps`}
+          </div>
         </div>
         <div className="px-2 py-1 border-l border-neutral-800/80">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">Completed</div>
-          <div className="text-xs sm:text-sm font-bold text-sky-400 mt-0.5">{stats.completed} Titles</div>
+          <div className="text-xs sm:text-sm font-bold text-sky-400 mt-0.5 h-5 flex items-center justify-center">
+            {isLoading ? <Skeleton className="h-3.5 w-14" /> : `${stats.completed} Titles`}
+          </div>
         </div>
       </div>
 

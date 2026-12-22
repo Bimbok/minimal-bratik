@@ -34,19 +34,37 @@ export const HobbySection: React.FC = () => {
   const [musicData, setMusicData] = useState<MusicData | undefined>(PORTFOLIO_DATA.hobbies.music);
   const [cinemaData, setCinemaData] = useState<TraktData | undefined>(PORTFOLIO_DATA.hobbies.cinema);
   const [stats, setStats] = useState(PORTFOLIO_DATA.hobbies.stats || DEFAULT_ANIME_STATS);
+  const [isAnimeLoading, setIsAnimeLoading] = useState(false);
+  const [isMusicLoading, setIsMusicLoading] = useState(false);
+  const [isCinemaLoading, setIsCinemaLoading] = useState(false);
 
   // Fetch dynamic public profile data via Jikan/MAL API route
   useEffect(() => {
+    let isMounted = true;
+    const rafId = requestAnimationFrame(() => {
+      if (isMounted) setIsAnimeLoading(true);
+    });
+
     fetch(`/api/anime?username=${PORTFOLIO_DATA.hobbies.myAnimeListUsername || "Bimbok"}`)
       .then((res) => res.json())
       .then((data) => {
+        if (!isMounted) return;
         if (Array.isArray(data?.anime) && data.anime.length > 0) setAnimeData(data.anime);
         if (data?.profileUrl) setProfileUrl(data.profileUrl);
         if (data?.stats) setStats(data.stats);
       })
       .catch(() => {
         // Fallback already in place
+      })
+      .finally(() => {
+        cancelAnimationFrame(rafId);
+        if (isMounted) setIsAnimeLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+      cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Smart polling for ListenBrainz (every 15s while tab is visible)
@@ -61,15 +79,20 @@ export const HobbySection: React.FC = () => {
 
       if (!hydratedFromCache) {
         hydratedFromCache = true;
+        let hasCache = false;
         try {
           const cached = sessionStorage.getItem("bimbok_listenbrainz_cache");
           if (cached) {
             const parsed = JSON.parse(cached);
-            if (parsed?.stats && isMounted) setMusicData(parsed);
+            if (parsed?.stats && isMounted) {
+              setMusicData(parsed);
+              hasCache = true;
+            }
           }
         } catch {
           // ignore
         }
+        if (!hasCache && isMounted) setIsMusicLoading(true);
       }
 
       try {
@@ -89,6 +112,8 @@ export const HobbySection: React.FC = () => {
         }
       } catch {
         // Keep fallback data
+      } finally {
+        if (isInitial && isMounted) setIsMusicLoading(false);
       }
     };
 
@@ -112,15 +137,20 @@ export const HobbySection: React.FC = () => {
 
       if (!hydratedFromCache) {
         hydratedFromCache = true;
+        let hasCache = false;
         try {
           const cached = sessionStorage.getItem("bimbok_trakt_cache");
           if (cached) {
             const parsed = JSON.parse(cached);
-            if (parsed?.stats && isMounted) setCinemaData(parsed);
+            if (parsed?.stats && isMounted) {
+              setCinemaData(parsed);
+              hasCache = true;
+            }
           }
         } catch {
           // ignore
         }
+        if (!hasCache && isMounted) setIsCinemaLoading(true);
       }
 
       try {
@@ -140,6 +170,8 @@ export const HobbySection: React.FC = () => {
         }
       } catch {
         // Keep fallback data
+      } finally {
+        if (isInitial && isMounted) setIsCinemaLoading(false);
       }
     };
 
@@ -237,6 +269,7 @@ export const HobbySection: React.FC = () => {
                 animeData={animeData}
                 stats={stats}
                 profileUrl={profileUrl}
+                isLoading={isAnimeLoading}
                 onOpenModal={() => setAnimeModalOpen(true)}
               />
             )}
@@ -252,6 +285,7 @@ export const HobbySection: React.FC = () => {
             {activeTab === "music" && musicData && (
               <MusicHobbyCard
                 musicData={musicData}
+                isLoading={isMusicLoading}
                 onOpenModal={() => setMusicModalOpen(true)}
               />
             )}
@@ -259,6 +293,7 @@ export const HobbySection: React.FC = () => {
             {activeTab === "cinema" && cinemaData && (
               <CinemaHobbyCard
                 cinemaData={cinemaData}
+                isLoading={isCinemaLoading}
                 onOpenModal={() => setMovieModalOpen(true)}
               />
             )}

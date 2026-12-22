@@ -14,11 +14,13 @@ import {
 
 interface CinemaHobbyCardProps {
   cinemaData: TraktData;
+  isLoading?: boolean;
   onOpenModal: () => void;
 }
 
 export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
   cinemaData,
+  isLoading = false,
   onOpenModal,
 }) => {
   const isWatching = Boolean(cinemaData.nowWatching);
@@ -44,6 +46,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
       subtitle="Psychological Thrillers, Mythological Crime & Web Series tracked live via Trakt.tv."
     >
       <HobbyBoxedStats
+        isLoading={isLoading}
         stats={[
           { label: "Episodes", value: cinemaData.stats.episodesWatched },
           { label: "Shows", value: cinemaData.stats.showsWatched },

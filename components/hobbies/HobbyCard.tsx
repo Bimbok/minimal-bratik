@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { Card, Badge } from "../ui";
+import { Card, Badge, Skeleton } from "../ui";
 import { audioEngine } from "../../lib/audio";
 import { cn } from "../../lib/utils";
 
@@ -104,11 +104,11 @@ export const HobbyCardFooter: React.FC<HobbyCardFooterProps> = ({
         className
       )}
     >
-      <div className="flex items-center gap-2 text-neutral-400 text-[11px] font-sans truncate">
+      <div className="w-full sm:w-auto min-w-0 flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 text-center sm:text-left text-neutral-400 text-[11px] font-sans">
         {summary}
       </div>
 
-      <div className="flex items-center gap-3 shrink-0">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 shrink-0">
         <button
           onClick={() => {
             audioEngine.playKeyClick("down");
@@ -141,15 +141,21 @@ interface HobbyBoxedStat {
   value: React.ReactNode;
 }
 
-export const HobbyBoxedStats: React.FC<{ stats: HobbyBoxedStat[] }> = ({ stats }) => (
+export const HobbyBoxedStats: React.FC<{
+  stats: HobbyBoxedStat[];
+  isLoading?: boolean;
+}> = ({ stats, isLoading = false }) => (
   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 font-mono text-center">
     {stats.map((stat) => (
       <div
         key={stat.label}
         className="p-2.5 rounded-xl bg-[#0c0d11] border border-neutral-700/50"
       >
-        <div suppressHydrationWarning className="text-base font-extrabold text-white">
-          {stat.value}
+        <div
+          suppressHydrationWarning
+          className="text-base font-extrabold text-white h-6 flex items-center justify-center"
+        >
+          {isLoading ? <Skeleton className="h-4 w-12" /> : stat.value}
         </div>
         <div className="text-[10px] text-neutral-400 uppercase tracking-wider">
           {stat.label}

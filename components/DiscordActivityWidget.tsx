@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import { Code2, Disc, ExternalLink, Radio } from "lucide-react";
+import { DiscordDockSkeleton } from "./ui";
 
 interface SpotifyData {
   track_id: string;
@@ -64,6 +65,8 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   const [lanyardData, setLanyardData] = useState<
     LanyardResponse["data"] | null
   >(null);
+  const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
+  const [expectActiveFromCache, setExpectActiveFromCache] = useState<boolean>(false);
   const [isNotMonitored, setIsNotMonitored] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
   const [elapsedStr, setElapsedStr] = useState<string>("0:00");
@@ -89,6 +92,16 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
 
   useEffect(() => {
     let isMounted = true;
+
+    try {
+      if (sessionStorage.getItem("bimbok_discord_active") === "1") {
+        requestAnimationFrame(() => {
+          if (isMounted) setExpectActiveFromCache(true);
+        });
+      }
+    } catch {
+      // Ignore storage errors
+    }
 
     const fetchLanyardStatus = async (isInitial = false) => {
       if (!isInitial && typeof document !== "undefined" && document.visibilityState !== "visible") {
@@ -118,6 +131,8 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
         }
       } catch {
         // Ignore network errors silently
+      } finally {
+        if (isMounted) setIsInitialLoading(false);
       }
     };
 
@@ -265,7 +280,7 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   };
 
   // Notify parent HeroSection whether Discord presence should occupy the split column
-  const hasVisiblePresence = (() => {
+  const hasRealPresence = (() => {
     if (isNotMonitored) return true;
     if (!lanyardData) return false;
     if (lanyardData.listening_to_spotify && lanyardData.spotify) return true;
@@ -283,9 +298,26 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     );
   })();
 
+  const showSkeletonDock = isInitialLoading && expectActiveFromCache && !hasRealPresence;
+  const hasVisiblePresence = hasRealPresence || showSkeletonDock;
+
+  useEffect(() => {
+    if (!isInitialLoading) {
+      try {
+        sessionStorage.setItem("bimbok_discord_active", hasRealPresence ? "1" : "0");
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }, [isInitialLoading, hasRealPresence]);
+
   useEffect(() => {
     onVisibilityChange?.(hasVisiblePresence);
   }, [hasVisiblePresence, onVisibilityChange]);
+
+  if (showSkeletonDock) {
+    return <DiscordDockSkeleton />;
+  }
 
   // If Lanyard is not monitored yet, render notice
   if (isNotMonitored) {

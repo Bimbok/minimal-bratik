@@ -14,6 +14,7 @@ import {
 
 interface MusicHobbyCardProps {
   musicData: MusicData;
+  isLoading?: boolean;
   onOpenModal: () => void;
 }
 
@@ -48,6 +49,7 @@ const TrackThumb: React.FC<{ src?: string; alt: string; className?: string }> = 
 
 export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
   musicData,
+  isLoading = false,
   onOpenModal,
 }) => {
   const [failedSpotlightSrc, setFailedSpotlightSrc] = useState<string | null>(null);
@@ -73,6 +75,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
       subtitle="Bollywood, Sufi & Indie flow-state soundtrack scrobbled live via ListenBrainz."
     >
       <HobbyBoxedStats
+        isLoading={isLoading}
         stats={[
           { label: "Listens", value: musicData.stats.scrobbles.toLocaleString() },
           { label: "Artists", value: musicData.stats.artists },
@@ -218,7 +221,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
             <span>•</span>
             <span>{musicData.stats.lovedTracks} Loved Tracks</span>
             <span>•</span>
-            <span className="text-neutral-400 truncate">
+            <span className="text-neutral-400 max-w-full sm:truncate">
               Top:{" "}
               {musicData.topArtists?.slice(0, 3).map((a) => a.name).join(", ") ||
                 "Kishore Kumar, Mohammed Rafi, Arijit Singh"}

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { Activity, ExternalLink, Code2, Users, FolderGit2, Flame } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
-import { TabNavigation } from "./ui";
+import { TabNavigation, Skeleton, GithubCalendarSkeleton } from "./ui";
 
 const emptySubscribe = () => () => {};
 
@@ -18,6 +18,7 @@ interface GithubUserData {
 export const GithubHeatmap: React.FC = () => {
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [activeView, setActiveView] = useState<"calendar" | "stats">("calendar");
+  const [isStatsLoading, setIsStatsLoading] = useState(true);
   const [githubData, setGithubData] = useState<GithubUserData | null>({
     public_repos: 40,
     followers: 20,
@@ -26,11 +27,12 @@ export const GithubHeatmap: React.FC = () => {
   });
 
   useEffect(() => {
+    let isMounted = true;
     // Fetch live GitHub stats from official GitHub REST API
     fetch("https://api.github.com/users/Bimbok")
       .then((res) => res.json())
       .then((data) => {
-        if (data && typeof data.public_repos === "number") {
+        if (isMounted && data && typeof data.public_repos === "number") {
           setGithubData({
             public_repos: data.public_repos,
             followers: data.followers,
@@ -41,7 +43,14 @@ export const GithubHeatmap: React.FC = () => {
       })
       .catch(() => {
         // Fallback to initial values if rate-limited
+      })
+      .finally(() => {
+        if (isMounted) setIsStatsLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const languageBreakdown = [
@@ -107,8 +116,14 @@ export const GithubHeatmap: React.FC = () => {
             <FolderGit2 className="w-3.5 h-3.5 text-white" />
             <span>Public Repos</span>
           </div>
-          <p className="font-bold text-white text-base">
-            {githubData ? `${githubData.public_repos} Repos` : "40 Repos"}
+          <p className="font-bold text-white text-base h-6 flex items-center">
+            {isStatsLoading ? (
+              <Skeleton className="h-4 w-20" />
+            ) : githubData ? (
+              `${githubData.public_repos} Repos`
+            ) : (
+              "40 Repos"
+            )}
           </p>
         </div>
 
@@ -117,8 +132,14 @@ export const GithubHeatmap: React.FC = () => {
             <Users className="w-3.5 h-3.5 text-white" />
             <span>Followers</span>
           </div>
-          <p className="font-bold text-white text-base">
-            {githubData ? `${githubData.followers} Followers` : "20 Followers"}
+          <p className="font-bold text-white text-base h-6 flex items-center">
+            {isStatsLoading ? (
+              <Skeleton className="h-4 w-24" />
+            ) : githubData ? (
+              `${githubData.followers} Followers`
+            ) : (
+              "20 Followers"
+            )}
           </p>
         </div>
 
@@ -156,9 +177,7 @@ export const GithubHeatmap: React.FC = () => {
               />
             </div>
           ) : (
-            <div className="w-full h-32 rounded bg-neutral-950/80 animate-pulse flex items-center justify-center text-neutral-400 font-mono text-xs">
-              Loading GitHub contribution calendar...
-            </div>
+            <GithubCalendarSkeleton />
           )}
         </div>
       )}
