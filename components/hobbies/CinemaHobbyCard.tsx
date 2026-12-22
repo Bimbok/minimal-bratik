@@ -136,7 +136,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
             {cinemaData.recentHistory.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="p-2 rounded-lg bg-neutral-950/60 border border-neutral-850 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
+                className="p-2 rounded-lg bg-neutral-950/60 border border-neutral-800/80 hover:border-neutral-700 transition-colors flex items-center justify-between gap-3 text-xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   {item.posterUrl || item.screenshotUrl ? (
