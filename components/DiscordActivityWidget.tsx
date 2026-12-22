@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import { Code2, Disc, ExternalLink, Radio } from "lucide-react";
-import CrystalizedBall, { BallPreset } from "./ui/CrystalizedBall";
 
 interface SpotifyData {
   track_id: string;
@@ -342,302 +341,272 @@ export const DiscordActivityWidget: React.FC = () => {
     return null;
   }
 
-  const ballPresetMap: Record<string, BallPreset> = {
-    online: "aurora",
-    idle: "solar",
-    dnd: "ember",
-    offline: "frost",
+  const statusDotMap: Record<string, string> = {
+    online: "bg-emerald-400",
+    idle: "bg-amber-400",
+    dnd: "bg-rose-500",
+    offline: "bg-neutral-500",
   };
-  const ballPreset: BallPreset =
-    ballPresetMap[lanyardData?.discord_status || "online"] || "aurora";
+  const statusDotClass =
+    statusDotMap[lanyardData?.discord_status || "online"] || "bg-emerald-400";
 
   return (
-    <div className="rounded-2xl bg-[#0b0c0f]/95 border border-neutral-800/90 p-4 sm:p-5 shadow-2xl space-y-4 font-mono relative overflow-hidden group backdrop-blur-xl">
-      {/* Dynamic Ambient Background Glows */}
-      <div className="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent rounded-full blur-3xl pointer-events-none group-hover:from-emerald-500/15 transition-all duration-700" />
-      <div className="absolute -bottom-16 -left-16 w-44 h-44 bg-gradient-to-tr from-neutral-800/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-      {/* Header Bar */}
-      <div className="flex items-center justify-between text-xs border-b border-neutral-800/70 pb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="relative flex items-center justify-center w-6 h-6 shrink-0">
-            <CrystalizedBall
-              preset={ballPreset}
-              size={0.9}
-              particleCount={2500}
-              interactive={true}
-              hoverStrength={0.8}
-            />
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://skillicons.dev/icons?i=discord&theme=dark"
-              alt="Discord Logo"
-              className="w-4.5 h-4.5 object-contain shrink-0"
-            />
-            <span className="font-extrabold text-[11px] uppercase tracking-wider text-white font-sans">
-              Discord Activity Presence
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] text-neutral-400 font-mono px-2 py-0.5 rounded-full bg-neutral-900 border border-neutral-800/80">
-            @{discordUsername} •{" "}
-            <span className="capitalize">
-              {lanyardData?.discord_status || "online"}
-            </span>
+    <div className="rounded-xl bg-neutral-950/75 border border-neutral-800/80 overflow-hidden backdrop-blur-md group relative">
+      {/* Subtle Top Meta Strip */}
+      <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-800/60 bg-neutral-950/60 text-[10px] font-mono">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${statusDotClass}`}
+            aria-hidden="true"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://skillicons.dev/icons?i=discord&theme=dark"
+            alt="Discord Logo"
+            className="w-3.5 h-3.5 object-contain shrink-0"
+          />
+          <span className="text-neutral-300 font-semibold truncate">
+            @{discordUsername}
+          </span>
+          <span className="text-neutral-400 capitalize shrink-0">
+            • {lanyardData?.discord_status || "online"}
           </span>
         </div>
+
+        {customStatus?.state && (
+          <span
+            title={customStatus.state}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-900/90 border border-neutral-800/80 text-[10px] text-neutral-300 italic truncate max-w-[260px]"
+          >
+            <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
+            <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
+          </span>
+        )}
       </div>
 
-      {/* Custom Status Banner */}
-      {customStatus?.state && (
-        <div className="flex items-center gap-2.5 text-xs font-sans text-neutral-200 bg-neutral-950/70 p-3 rounded-xl border border-neutral-800/80 shadow-inner group/status hover:border-neutral-700 transition-all">
-          <div className="p-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-400 shrink-0">
-            <Disc className="w-3.5 h-3.5 text-white group-hover/status:rotate-180 transition-transform duration-700" />
-          </div>
-          <span className="font-mono text-[11px] tracking-tight italic text-neutral-300">
-            &ldquo;{customStatus.state}&rdquo;
-          </span>
-        </div>
-      )}
+      {/* Activities List (flat slim rows separated by hairline dividers) */}
+      <div className="divide-y divide-neutral-800/60">
+        {activeAppActivities.map((act) => {
+          const appIconUrl = getAppIconUrl(act);
+          const thumbnailUrl = getActivityThumbnailUrl(act);
+          const smallBadgeUrl = getSmallBadgeUrl(act);
+          const isListening =
+            act.type === 2 ||
+            act.name.toLowerCase().includes("archivetune") ||
+            act.name.toLowerCase().includes("lastwave") ||
+            act.name.toLowerCase().includes("music");
+          const isWatching =
+            act.type === 3 ||
+            act.name.toLowerCase().includes("crunchyroll") ||
+            act.name.toLowerCase().includes("cranchiroll") ||
+            (act.name.toLowerCase().includes("youtube") &&
+              !act.name.toLowerCase().includes("music"));
 
-      {/* Render Active App, Watching & Listening Activities (Neovim, Android Studio, ArchiveTune, LastWave, YouTube, Crunchyroll, Zed, Obsidian, VS Code) */}
-      {activeAppActivities.map((act) => {
-        const appIconUrl = getAppIconUrl(act);
-        const thumbnailUrl = getActivityThumbnailUrl(act);
-        const smallBadgeUrl = getSmallBadgeUrl(act);
-        const isListening =
-          act.type === 2 ||
-          act.name.toLowerCase().includes("archivetune") ||
-          act.name.toLowerCase().includes("lastwave") ||
-          act.name.toLowerCase().includes("music");
-        const isWatching =
-          act.type === 3 ||
-          act.name.toLowerCase().includes("crunchyroll") ||
-          act.name.toLowerCase().includes("cranchiroll") ||
-          (act.name.toLowerCase().includes("youtube") &&
-            !act.name.toLowerCase().includes("music"));
+          let activityProgress: number | null = null;
+          let activityTimeStr: string | null = null;
+          if (act.timestamps?.start && act.timestamps?.end) {
+            const total = act.timestamps.end - act.timestamps.start;
+            const current = Math.max(0, nowTimestamp - act.timestamps.start);
+            activityProgress = Math.min(
+              100,
+              Math.max(0, (current / total) * 100),
+            );
 
-        // Calculate progress percentage if start & end timestamps exist
-        let activityProgress: number | null = null;
-        let activityTimeStr: string | null = null;
-        if (act.timestamps?.start && act.timestamps?.end) {
-          const now = nowTimestamp;
-          const total = act.timestamps.end - act.timestamps.start;
-          const current = Math.max(0, now - act.timestamps.start);
-          activityProgress = Math.min(
-            100,
-            Math.max(0, (current / total) * 100),
-          );
+            const formatSec = (ms: number) => {
+              const totalSec = Math.floor(ms / 1000);
+              const hrs = Math.floor(totalSec / 3600);
+              const mins = Math.floor((totalSec % 3600) / 60);
+              const secs = totalSec % 60;
+              if (hrs > 0) {
+                return `${hrs}:${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
+              }
+              return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+            };
+            activityTimeStr = `${formatSec(current)} / ${formatSec(total)}`;
+          }
 
-          const formatSec = (ms: number) => {
-            const totalSec = Math.floor(ms / 1000);
-            const hrs = Math.floor(totalSec / 3600);
-            const mins = Math.floor((totalSec % 3600) / 60);
-            const secs = totalSec % 60;
-            if (hrs > 0) {
-              return `${hrs}:${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
-            }
-            return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
-          };
-          activityTimeStr = `${formatSec(current)} / ${formatSec(total)}`;
-        }
-
-        return (
-          <div
-            key={act.id || act.name}
-            className="space-y-2.5 bg-neutral-950/80 p-3.5 rounded-xl border border-neutral-800/80 hover:border-neutral-700 hover:bg-neutral-950 transition-all duration-300 shadow-md group/card"
-          >
-            <div className="flex items-center gap-4">
-              {/* Left Thumbnail Box with Corner Badge */}
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0 p-1 flex items-center justify-center shadow-lg group-hover/card:scale-105 transition-transform duration-300">
-                {thumbnailUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={thumbnailUrl}
-                    alt={act.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover rounded-lg"
-                    onError={(e) => {
-                      if (appIconUrl && e.currentTarget.src !== appIconUrl) {
-                        e.currentTarget.src = appIconUrl;
-                      }
-                    }}
-                  />
-                ) : (
-                  <div className="w-full h-full rounded-lg bg-neutral-900 flex items-center justify-center text-white">
-                    {isListening ? (
-                      <Disc className="w-5 h-5 text-white animate-spin" />
-                    ) : (
-                      <Code2 className="w-5 h-5 text-white" />
-                    )}
-                  </div>
-                )}
-
-                {/* Small Corner Badge overlay (e.g. Neovim logo on Lua icon, Play icon on YouTube) */}
-                {smallBadgeUrl && (
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-neutral-950 border border-neutral-700 p-0.5 flex items-center justify-center shadow-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+          return (
+            <div key={act.id || act.name} className="relative hover:bg-neutral-900/40 transition-colors">
+              <div className="px-3 py-2 flex items-center gap-3">
+                {/* Compact Thumbnail with Corner Badge */}
+                <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0 p-0.5 flex items-center justify-center">
+                  {thumbnailUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={smallBadgeUrl}
-                      alt="badge"
+                      src={thumbnailUrl}
+                      alt={act.name}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain rounded-full"
+                      className="w-full h-full object-cover rounded-md"
                       onError={(e) => {
-                        e.currentTarget.style.display = "none";
+                        if (appIconUrl && e.currentTarget.src !== appIconUrl) {
+                          e.currentTarget.src = appIconUrl;
+                        }
                       }}
                     />
-                  </div>
-                )}
-              </div>
+                  ) : (
+                    <div className="w-full h-full rounded-md bg-neutral-900 flex items-center justify-center text-white">
+                      {isListening ? (
+                        <Disc className="w-4 h-4 text-white animate-spin" />
+                      ) : (
+                        <Code2 className="w-4 h-4 text-white" />
+                      )}
+                    </div>
+                  )}
 
-              <div className="flex-1 min-w-0 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  {/* App Title with App Icon before Title */}
-                  <h4 className="text-xs sm:text-sm font-bold text-white font-sans tracking-tight truncate flex items-center gap-1.5">
+                  {smallBadgeUrl && (
+                    <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-neutral-950 border border-neutral-700 p-0.5 flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={smallBadgeUrl}
+                        alt="badge"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain rounded-full"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Primary Title / Artist */}
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-semibold text-white font-sans truncate leading-snug">
+                    {act.details || act.name}
+                  </div>
+                  <div className="text-[11px] text-neutral-400 font-mono truncate leading-snug">
+                    {act.state || (act.details ? act.name : "")}
+                  </div>
+                </div>
+
+                {/* Right: App Icon, Live Pill & Inline Timestamp */}
+                <div className="flex flex-col items-end gap-1 shrink-0 text-right">
+                  <div className="flex items-center gap-1.5">
                     {appIconUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={appIconUrl}
-                        alt=""
-                        className="w-4 h-4 object-contain shrink-0"
+                        alt={act.name}
+                        title={act.name}
+                        className="w-3.5 h-3.5 object-contain shrink-0"
                       />
                     )}
-                    <span>{act.name}</span>
-                  </h4>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono flex items-center gap-1 shrink-0">
-                    {isListening ? (
-                      <>
-                        <span className="flex items-center gap-0.5 h-2">
-                          <span className="w-0.5 h-full bg-white rounded-full animate-pulse" />
-                          <span className="w-0.5 h-2/3 bg-white rounded-full animate-pulse [animation-delay:200ms]" />
-                          <span className="w-0.5 h-4/5 bg-white rounded-full animate-pulse [animation-delay:400ms]" />
-                        </span>
-                        <span>LISTENING</span>
-                      </>
-                    ) : isWatching ? (
-                      <>
-                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                        <span>WATCHING</span>
-                      </>
-                    ) : (
-                      <span>ACTIVE APP</span>
-                    )}
-                  </span>
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono inline-flex items-center gap-1 shrink-0">
+                      {isListening ? (
+                        <>
+                          <span className="flex items-center gap-0.5 h-2">
+                            <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
+                            <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:200ms]" />
+                            <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:400ms]" />
+                          </span>
+                          <span>LISTENING</span>
+                        </>
+                      ) : isWatching ? (
+                        <>
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span>WATCHING</span>
+                        </>
+                      ) : (
+                        <span>ACTIVE</span>
+                      )}
+                    </span>
+                  </div>
+                  {activityTimeStr && (
+                    <span className="text-[10px] font-mono text-neutral-400 leading-none">
+                      {activityTimeStr}
+                    </span>
+                  )}
                 </div>
-
-                {act.details && (
-                  <p className="text-[11px] text-neutral-200 font-mono truncate font-medium">
-                    {act.details}
-                  </p>
-                )}
-                {act.state && (
-                  <p className="text-[10px] text-neutral-400 font-mono truncate">
-                    {act.state}
-                  </p>
-                )}
               </div>
-            </div>
 
-            {/* Live Progress Bar for Video / Timed Media (like YouTube & PreMiD) */}
-            {activityProgress !== null && (
-              <div className="space-y-1 pt-1 border-t border-neutral-900">
-                <div className="flex items-center justify-between text-[10px] text-neutral-400 font-mono">
-                  <span className="text-neutral-300">Progress</span>
-                  <span>{activityTimeStr}</span>
-                </div>
-                <div className="w-full bg-neutral-900 rounded-full h-1.5 overflow-hidden border border-neutral-800">
+              {/* Hairline Edge-to-Edge Progress Bar */}
+              {activityProgress !== null && (
+                <div className="w-full bg-neutral-900/90 h-[2px] overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-neutral-300 to-white h-full rounded-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+                    className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                     style={{ width: `${activityProgress}%` }}
                   />
                 </div>
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      {/* Render Spotify Activity (if listening) */}
-      {isListeningSpotify && lanyardData.spotify && (
-        <div className="space-y-3 bg-neutral-950/80 p-3.5 rounded-xl border border-neutral-800/80 hover:border-neutral-700 transition-all duration-300 shadow-md">
-          {/* Spotify Sub-Header */}
-          <div className="flex items-center justify-between text-[11px] font-mono border-b border-neutral-900 pb-2">
-            <div className="flex items-center gap-2">
-              {/* 60FPS Equalizer Animation */}
-              <div className="flex items-center gap-0.5 h-3">
-                <span className="w-0.5 h-full bg-white rounded-full animate-pulse" />
-                <span className="w-0.5 h-2/3 bg-white rounded-full animate-pulse [animation-delay:200ms]" />
-                <span className="w-0.5 h-4/5 bg-white rounded-full animate-pulse [animation-delay:400ms]" />
-              </div>
-
-              {/* Official Spotify Logo Badge */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://skillicons.dev/icons?i=spotify&theme=dark"
-                alt="Spotify Logo"
-                className="w-4 h-4 object-contain shrink-0"
-              />
-
-              <span className="font-extrabold text-white uppercase tracking-wider text-[10px] font-sans">
-                Listening to Spotify
-              </span>
+              )}
             </div>
+          );
+        })}
 
-            <span className="text-[10px] text-neutral-400">
-              {elapsedStr} / {durationStr}
-            </span>
-          </div>
+        {/* Spotify Compact Row */}
+        {isListeningSpotify && lanyardData.spotify && (
+          <div className="relative hover:bg-neutral-900/40 transition-colors">
+            <div className="px-3 py-2 flex items-center gap-3">
+              <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={lanyardData.spotify.album_art_url}
+                  alt={lanyardData.spotify.album}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-          <div className="flex items-center gap-3.5 pt-0.5">
-            {/* Album Cover Thumbnail (FULL COLOR) */}
-            <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0 shadow-lg group-hover:scale-105 transition-transform duration-300">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={lanyardData.spotify.album_art_url}
-                alt={lanyardData.spotify.album}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            {/* Song Meta */}
-            <div className="flex-1 min-w-0 space-y-0.5">
-              <h4 className="text-xs sm:text-sm font-bold text-white font-sans truncate hover:text-neutral-300 transition-colors">
+              <div className="flex-1 min-w-0">
                 <a
                   href={`https://open.spotify.com/track/${lanyardData.spotify.track_id}`}
                   target="_blank"
                   rel="noreferrer"
+                  className="block text-xs font-semibold text-white font-sans truncate hover:underline leading-snug"
                 >
                   {lanyardData.spotify.song}
                 </a>
-              </h4>
-              <p className="text-[11px] text-neutral-400 truncate font-sans">
-                {lanyardData.spotify.artist}
-              </p>
+                <div className="text-[11px] text-neutral-400 font-mono truncate leading-snug">
+                  {lanyardData.spotify.artist}
+                </div>
+              </div>
+
+              <div className="flex flex-col items-end gap-1 shrink-0 text-right">
+                <div className="flex items-center gap-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://skillicons.dev/icons?i=spotify&theme=dark"
+                    alt="Spotify"
+                    title="Spotify"
+                    className="w-3.5 h-3.5 object-contain shrink-0"
+                  />
+                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono inline-flex items-center gap-1">
+                    <span className="flex items-center gap-0.5 h-2">
+                      <span className="w-0.5 h-full bg-emerald-400 rounded-full animate-pulse" />
+                      <span className="w-0.5 h-2/3 bg-emerald-400 rounded-full animate-pulse [animation-delay:200ms]" />
+                      <span className="w-0.5 h-4/5 bg-emerald-400 rounded-full animate-pulse [animation-delay:400ms]" />
+                    </span>
+                    <span>LISTENING</span>
+                  </span>
+                  <a
+                    href={`https://open.spotify.com/track/${lanyardData.spotify.track_id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                    title="Open in Spotify"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <span className="text-[10px] font-mono text-neutral-400 leading-none">
+                  {elapsedStr} / {durationStr}
+                </span>
+              </div>
             </div>
 
-            <a
-              href={`https://open.spotify.com/track/${lanyardData.spotify.track_id}`}
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 hover:bg-neutral-800 transition-all shrink-0 shadow-md"
-              title="Open in Spotify"
-            >
-              <ExternalLink className="w-3.5 h-3.5 text-neutral-300" />
-            </a>
+            <div className="w-full bg-neutral-900/90 h-[2px] overflow-hidden">
+              <div
+                className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
           </div>
+        )}
+      </div>
 
-          {/* Smooth Monochrome Silver/White Progress Bar */}
-          <div className="w-full bg-neutral-900 rounded-full h-1.5 overflow-hidden border border-neutral-800/80 relative">
-            <div
-              className="bg-gradient-to-r from-neutral-300 to-white h-full transition-all duration-1000 ease-linear rounded-full shadow-[0_0_8px_rgba(255,255,255,0.4)]"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+      {/* Mobile Custom Status Fallback (shown inline only on small screens) */}
+      {customStatus?.state && (
+        <div className="sm:hidden px-3 py-1.5 border-t border-neutral-800/60 flex items-center gap-1.5 text-[10px] font-mono text-neutral-400 italic truncate">
+          <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
+          <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
         </div>
       )}
     </div>

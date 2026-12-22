@@ -5,6 +5,7 @@ import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { GithubHoverCard } from "./GithubHoverCard";
+import { DiscordActivityWidget } from "./DiscordActivityWidget";
 import { XIcon, BlueskyIcon, InstagramIcon, YoutubeIcon, RedditIcon, GmailIcon, ResumeIcon } from "./BrandIcons";
 import { Command, Award } from "lucide-react";
 import { Button, LinkButton } from "./ui";
@@ -117,102 +118,110 @@ export const HeroSection: React.FC = () => {
           </LinkButton>
         </div>
 
-        {/* Socials Row with Original Brand Icons */}
-        <div className="space-y-2 pt-3 border-t border-neutral-800/60 text-xs">
-          <div className="text-[11px] text-neutral-400 font-medium">Here are my <span className="text-neutral-200 font-bold">socials</span></div>
-          <div className="flex flex-wrap items-center gap-2">
-            
-            {/* GitHub Hover Card with Original Icon */}
-            <div className="w-auto">
-              <GithubHoverCard />
+        {/* Socials + Live Discord Presence Side-by-Side */}
+        <div className="pt-3 border-t border-neutral-800/60 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
+          {/* Left: Socials (balanced 4 + 4 wrap) */}
+          <div className="lg:col-span-6 space-y-2">
+            <div className="text-[11px] text-neutral-400 font-medium">
+              Here are my <span className="text-neutral-200 font-bold">socials</span>
             </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* GitHub Hover Card with Original Icon */}
+              <div className="w-auto">
+                <GithubHoverCard />
+              </div>
 
-            {/* X Link with Original X Logo */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.twitter}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <XIcon className="w-3.5 h-3.5 text-white shrink-0" />
-              <span>X</span>
-            </LinkButton>
+              {/* X Link with Original X Logo */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.twitter}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <XIcon className="w-3.5 h-3.5 text-white shrink-0" />
+                <span>X</span>
+              </LinkButton>
 
-            {/* LinkedIn Link with Original SkillIcon */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://skillicons.dev/icons?i=linkedin&theme=dark"
-                alt="LinkedIn"
-                className="w-4 h-4 object-contain shrink-0"
-              />
-              <span>LinkedIn</span>
-            </LinkButton>
+              {/* LinkedIn Link with Original SkillIcon */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://skillicons.dev/icons?i=linkedin&theme=dark"
+                  alt="LinkedIn"
+                  className="w-4 h-4 object-contain shrink-0"
+                />
+                <span>LinkedIn</span>
+              </LinkButton>
 
-            {/* Bluesky Link */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.bluesky}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BlueskyIcon className="w-3.5 h-3.5 text-[#0285FF] shrink-0" />
-              <span>Bluesky</span>
-            </LinkButton>
+              {/* Bluesky Link */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.bluesky}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <BlueskyIcon className="w-3.5 h-3.5 text-[#0285FF] shrink-0" />
+                <span>Bluesky</span>
+              </LinkButton>
 
-            {/* Instagram Link */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://skillicons.dev/icons?i=instagram"
-                alt="Instagram"
-                className="w-4 h-4 object-contain shrink-0"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                  const fallback = e.currentTarget.parentElement?.querySelector(".ig-fallback");
-                  if (fallback) (fallback as HTMLElement).classList.remove("hidden");
-                }}
-              />
-              <InstagramIcon className="w-3.5 h-3.5 text-[#E4405F] shrink-0 ig-fallback hidden" />
-              <span>Instagram</span>
-            </LinkButton>
+              {/* Instagram Link */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://skillicons.dev/icons?i=instagram"
+                  alt="Instagram"
+                  className="w-4 h-4 object-contain shrink-0"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                    const fallback = e.currentTarget.parentElement?.querySelector(".ig-fallback");
+                    if (fallback) (fallback as HTMLElement).classList.remove("hidden");
+                  }}
+                />
+                <InstagramIcon className="w-3.5 h-3.5 text-[#E4405F] shrink-0 ig-fallback hidden" />
+                <span>Instagram</span>
+              </LinkButton>
 
-            {/* YouTube Link */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.youtube}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <YoutubeIcon className="w-3.5 h-3.5 text-[#FF0000] shrink-0" />
-              <span>YouTube</span>
-            </LinkButton>
+              {/* YouTube Link */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.youtube}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <YoutubeIcon className="w-3.5 h-3.5 text-[#FF0000] shrink-0" />
+                <span>YouTube</span>
+              </LinkButton>
 
-            {/* Reddit Link */}
-            <LinkButton
-              href={PORTFOLIO_DATA.profile.socials.reddit}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <RedditIcon className="w-3.5 h-3.5 text-[#FC471E] shrink-0" />
-              <span>Reddit</span>
-            </LinkButton>
+              {/* Reddit Link */}
+              <LinkButton
+                href={PORTFOLIO_DATA.profile.socials.reddit}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <RedditIcon className="w-3.5 h-3.5 text-[#FC471E] shrink-0" />
+                <span>Reddit</span>
+              </LinkButton>
 
-            {/* Resume Action */}
-            <Button
-              variant="accent"
-              size="md"
-              onClick={() => setResumeOpen(true)}
-            >
-              <ResumeIcon className="w-4 h-4 shrink-0" />
-              <span>Resume</span>
-            </Button>
+              {/* Resume Action */}
+              <Button
+                variant="accent"
+                size="md"
+                onClick={() => setResumeOpen(true)}
+              >
+                <ResumeIcon className="w-4 h-4 shrink-0" />
+                <span>Resume</span>
+              </Button>
+            </div>
+          </div>
 
+          {/* Right: Integrated Live Discord Presence Dock */}
+          <div className="lg:col-span-6 min-w-0">
+            <DiscordActivityWidget />
           </div>
         </div>
 
