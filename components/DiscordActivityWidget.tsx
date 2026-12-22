@@ -54,7 +54,13 @@ interface LanyardResponse {
   success?: boolean;
 }
 
-export const DiscordActivityWidget: React.FC = () => {
+export interface DiscordActivityWidgetProps {
+  onVisibilityChange?: (visible: boolean) => void;
+}
+
+export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
+  onVisibilityChange,
+}) => {
   const [lanyardData, setLanyardData] = useState<
     LanyardResponse["data"] | null
   >(null);
@@ -254,6 +260,29 @@ export const DiscordActivityWidget: React.FC = () => {
     return null;
   };
 
+  // Notify parent HeroSection whether Discord presence should occupy the split column
+  const hasVisiblePresence = (() => {
+    if (isNotMonitored) return true;
+    if (!lanyardData) return false;
+    if (lanyardData.listening_to_spotify && lanyardData.spotify) return true;
+    const hasCustomStatus = Boolean(
+      lanyardData.activities?.some((act) => act.type === 4 && act.state),
+    );
+    if (hasCustomStatus) return true;
+    return Boolean(
+      lanyardData.activities?.some(
+        (act) =>
+          (act.type === 0 || act.type === 1 || act.type === 2 || act.type === 3) &&
+          act.name.toLowerCase() !== "spotify" &&
+          (act.details || act.state || act.assets?.large_image),
+      ),
+    );
+  })();
+
+  useEffect(() => {
+    onVisibilityChange?.(hasVisiblePresence);
+  }, [hasVisiblePresence, onVisibilityChange]);
+
   // If Lanyard is not monitored yet, render notice
   if (isNotMonitored) {
     return (
@@ -341,24 +370,11 @@ export const DiscordActivityWidget: React.FC = () => {
     return null;
   }
 
-  const statusDotMap: Record<string, string> = {
-    online: "bg-emerald-400",
-    idle: "bg-amber-400",
-    dnd: "bg-rose-500",
-    offline: "bg-neutral-500",
-  };
-  const statusDotClass =
-    statusDotMap[lanyardData?.discord_status || "online"] || "bg-emerald-400";
-
   return (
-    <div className="rounded-xl bg-neutral-950/75 border border-neutral-800/80 overflow-hidden backdrop-blur-md group relative">
-      {/* Subtle Top Meta Strip */}
-      <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-800/60 bg-neutral-950/60 text-[10px] font-mono">
+    <div className="rounded-xl bg-neutral-950/75 border border-neutral-800/80 overflow-hidden backdrop-blur-md group relative flex flex-col h-full max-h-[168px] lg:max-h-none">
+      {/* Subtle Top Meta Strip (pinned) */}
+      <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-800/60 bg-neutral-950/60 text-[10px] font-mono shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <span
-            className={`w-2 h-2 rounded-full shrink-0 ${statusDotClass}`}
-            aria-hidden="true"
-          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="https://skillicons.dev/icons?i=discord&theme=dark"
@@ -384,8 +400,11 @@ export const DiscordActivityWidget: React.FC = () => {
         )}
       </div>
 
-      {/* Activities List (flat slim rows separated by hairline dividers) */}
-      <div className="divide-y divide-neutral-800/60">
+      {/* Activities List (scrollable when multiple activities are active) */}
+      <div
+        data-lenis-prevent
+        className="divide-y divide-neutral-800/60 flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col"
+      >
         {activeAppActivities.map((act) => {
           const appIconUrl = getAppIconUrl(act);
           const thumbnailUrl = getActivityThumbnailUrl(act);
@@ -425,9 +444,17 @@ export const DiscordActivityWidget: React.FC = () => {
             activityTimeStr = `${formatSec(current)} / ${formatSec(total)}`;
           }
 
+          const totalActiveRows =
+            activeAppActivities.length + (isListeningSpotify && lanyardData.spotify ? 1 : 0);
+
           return (
-            <div key={act.id || act.name} className="relative hover:bg-neutral-900/40 transition-colors">
-              <div className="px-3 py-2 flex items-center gap-3">
+            <div
+              key={act.id || act.name}
+              className={`relative hover:bg-neutral-900/40 transition-colors shrink-0 ${
+                totalActiveRows === 1 ? "flex-1 flex flex-col justify-between" : ""
+              }`}
+            >
+              <div className="px-3 py-2 flex items-center gap-3 my-auto">
                 {/* Compact Thumbnail with Corner Badge */}
                 <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0 p-0.5 flex items-center justify-center">
                   {thumbnailUrl ? (
@@ -534,8 +561,12 @@ export const DiscordActivityWidget: React.FC = () => {
 
         {/* Spotify Compact Row */}
         {isListeningSpotify && lanyardData.spotify && (
-          <div className="relative hover:bg-neutral-900/40 transition-colors">
-            <div className="px-3 py-2 flex items-center gap-3">
+          <div
+            className={`relative hover:bg-neutral-900/40 transition-colors shrink-0 ${
+              activeAppActivities.length === 0 ? "flex-1 flex flex-col justify-between" : ""
+            }`}
+          >
+            <div className="px-3 py-2 flex items-center gap-3 my-auto">
               <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -604,7 +635,7 @@ export const DiscordActivityWidget: React.FC = () => {
 
       {/* Mobile Custom Status Fallback (shown inline only on small screens) */}
       {customStatus?.state && (
-        <div className="sm:hidden px-3 py-1.5 border-t border-neutral-800/60 flex items-center gap-1.5 text-[10px] font-mono text-neutral-400 italic truncate">
+        <div className="sm:hidden px-3 py-1.5 border-t border-neutral-800/60 flex items-center gap-1.5 text-[10px] font-mono text-neutral-400 italic truncate shrink-0">
           <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
           <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
         </div>

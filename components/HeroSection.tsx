@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
@@ -12,6 +13,7 @@ import { Button, LinkButton } from "./ui";
 
 export const HeroSection: React.FC = () => {
   const { setResumeOpen, setCommandPaletteOpen, setCertificationsOpen } = useThemeContext();
+  const [discordVisible, setDiscordVisible] = useState(false);
 
   return (
     <section id="home" className="space-y-6">
@@ -118,10 +120,20 @@ export const HeroSection: React.FC = () => {
           </LinkButton>
         </div>
 
-        {/* Socials + Live Discord Presence Side-by-Side */}
-        <div className="pt-3 border-t border-neutral-800/60 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
-          {/* Left: Socials (balanced 4 + 4 wrap) */}
-          <div className="lg:col-span-6 space-y-2">
+        {/* Socials + Live Discord Presence (Full-width socials when Discord is idle, matched-height split when active) */}
+        <div
+          className={`pt-3 border-t border-neutral-800/60 flex flex-col lg:flex-row lg:items-stretch text-xs transition-all duration-500 ease-out ${
+            discordVisible ? "gap-4" : "gap-0"
+          }`}
+        >
+          {/* Left: Socials — smoothly transitions from full row to balanced 4 + 4 */}
+          <motion.div
+            layout="position"
+            transition={{ type: "spring", stiffness: 260, damping: 28 }}
+            className={`space-y-2 transition-[width] duration-500 ease-out ${
+              discordVisible ? "w-full lg:w-1/2 min-w-0" : "w-full"
+            }`}
+          >
             <div className="text-[11px] text-neutral-400 font-medium">
               Here are my <span className="text-neutral-200 font-bold">socials</span>
             </div>
@@ -217,12 +229,27 @@ export const HeroSection: React.FC = () => {
                 <span>Resume</span>
               </Button>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right: Integrated Live Discord Presence Dock */}
-          <div className="lg:col-span-6 min-w-0">
-            <DiscordActivityWidget />
-          </div>
+          {/* Right: Integrated Live Discord Presence Dock (matches socials height, scrolls on multiple activities) */}
+          <motion.div
+            initial={false}
+            animate={
+              discordVisible
+                ? { opacity: 1, x: 0, scale: 1 }
+                : { opacity: 0, x: 24, scale: 0.96 }
+            }
+            transition={{ type: "spring", stiffness: 240, damping: 26, delay: discordVisible ? 0.08 : 0 }}
+            className={
+              discordVisible
+                ? "relative w-full lg:w-1/2 min-w-0 shrink-0"
+                : "w-0 h-0 overflow-hidden pointer-events-none shrink-0"
+            }
+          >
+            <div className={discordVisible ? "lg:absolute lg:inset-0 flex flex-col" : ""}>
+              <DiscordActivityWidget onVisibilityChange={setDiscordVisible} />
+            </div>
+          </motion.div>
         </div>
 
       </div>
