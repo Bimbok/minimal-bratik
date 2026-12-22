@@ -24,17 +24,17 @@ interface BaseButtonProps {
 
 const variantStyles: Record<ButtonVariant, string> = {
   default:
-    "bg-neutral-900 border border-neutral-800 text-neutral-200 hover:border-neutral-700 hover:bg-neutral-800",
+    "bg-[#1f232b] border border-neutral-600/80 text-neutral-100 hover:bg-[#292e39] hover:border-neutral-400/80 hover:text-white shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset,0_2px_6px_rgba(0,0,0,0.45)]",
   primary:
-    "bg-white text-black font-extrabold hover:bg-neutral-100 shadow-md",
+    "bg-white text-black font-extrabold hover:bg-neutral-100 shadow-[0_2px_12px_rgba(255,255,255,0.16)]",
   secondary:
-    "bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 font-mono",
+    "bg-[#1e222a] border border-neutral-600/75 text-neutral-200 hover:bg-[#282d38] hover:text-white hover:border-neutral-400/80 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset,0_2px_6px_rgba(0,0,0,0.4)] font-mono",
   accent:
-    "bg-neutral-800/90 border border-neutral-700 text-white hover:bg-neutral-700 hover:border-neutral-500 shadow-sm font-mono font-semibold",
+    "bg-[#272c36] border border-neutral-500/80 text-white hover:bg-[#323845] hover:border-neutral-300 shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset,0_2px_8px_rgba(0,0,0,0.5)] font-mono font-semibold",
   outline:
-    "bg-transparent border border-neutral-800 text-neutral-300 hover:border-neutral-700 hover:text-white",
+    "bg-[#181b22] border border-neutral-600/75 text-neutral-200 hover:bg-[#232732] hover:border-neutral-400/80 hover:text-white shadow-sm",
   ghost:
-    "bg-transparent text-neutral-400 hover:bg-neutral-800/60 hover:text-white",
+    "bg-transparent text-neutral-300 hover:bg-white/[0.08] hover:text-white",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

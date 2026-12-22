@@ -73,7 +73,7 @@ export const GithubHoverCard: React.FC = () => {
         href={profile.html_url}
         target="_blank"
         rel="noreferrer"
-        className="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all flex items-center gap-2 text-xs font-mono group"
+        className="px-3 py-1.5 rounded-lg bg-[#1e222a] border border-neutral-600/75 text-neutral-200 hover:bg-[#282d38] hover:text-white hover:border-neutral-400/80 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset,0_2px_6px_rgba(0,0,0,0.4)] transition-all flex items-center gap-2 text-xs font-mono group"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

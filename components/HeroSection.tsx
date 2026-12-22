@@ -53,7 +53,7 @@ export const HeroSection: React.FC = () => {
                 audioEngine.playKeyClick("down");
                 setCommandPaletteOpen(true);
               }}
-              className="px-2.5 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-[#1f232b] border border-neutral-600/80 text-neutral-200 hover:bg-[#292e39] hover:border-neutral-400/80 hover:text-white shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset,0_2px_6px_rgba(0,0,0,0.45)] transition-all flex items-center gap-1.5 cursor-pointer"
               title="Command Menu (Cmd / Ctrl + K)"
             >
               <Command className="w-3.5 h-3.5 text-neutral-300" />
