@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { audioEngine } from "../../lib/audio";
 import { cn } from "../../lib/utils";
@@ -24,6 +24,8 @@ export interface TabNavigationProps<T extends string = string> {
   className?: string;
   tabClassName?: string;
   playSound?: boolean;
+  showGlowHint?: boolean;
+  onGlowChange?: (active: boolean) => void;
 }
 
 export function TabNavigation<T extends string = string>({
@@ -35,9 +37,47 @@ export function TabNavigation<T extends string = string>({
   className,
   tabClassName,
   playSound = true,
+  showGlowHint = true,
+  onGlowChange,
 }: TabNavigationProps<T>) {
   const generatedId = useId();
   const activeLayoutId = layoutId || `tab-indicator-${generatedId}`;
+
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const hasTriggeredGlow = useRef(false);
+  const [isGlowing, setIsGlowing] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
+
+  const visibleGlow = showGlowHint && tabs.length > 1 && isGlowing && !hasInteracted;
+
+  useEffect(() => {
+    onGlowChange?.(visibleGlow);
+  }, [visibleGlow, onGlowChange]);
+
+  // One-time subtle monochrome glow when the tab bar first enters the viewport
+  useEffect(() => {
+    const el = tablistRef.current;
+    if (!el || !showGlowHint || tabs.length <= 1 || hasTriggeredGlow.current) return;
+
+    let hideTimer: ReturnType<typeof setTimeout> | null = null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !hasTriggeredGlow.current) {
+          hasTriggeredGlow.current = true;
+          setIsGlowing(true);
+          hideTimer = setTimeout(() => setIsGlowing(false), 3400);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, [showGlowHint, tabs.length]);
 
   const sizeClasses = {
     sm: "px-2.5 py-1 text-xs gap-1.5 rounded-lg",
@@ -45,7 +85,9 @@ export function TabNavigation<T extends string = string>({
   };
 
   const handleClick = (tab: TabItem<T>) => {
-    if (tab.disabled || tab.id === activeTab) return;
+    if (tab.disabled) return;
+    setHasInteracted(true);
+    if (tab.id === activeTab) return;
     if (playSound) {
       audioEngine.playKeyClick("down");
     }
@@ -53,8 +95,27 @@ export function TabNavigation<T extends string = string>({
   };
 
   return (
-    <div
+    <motion.div
+      ref={tablistRef}
       role="tablist"
+      animate={
+        visibleGlow
+          ? {
+              scale: [1, 1.03, 1],
+              boxShadow: [
+                "0 0 0 0 rgba(255,255,255,0)",
+                "0 0 0 1px rgba(255,255,255,0.55), 0 0 26px 4px rgba(255,255,255,0.26), 0 0 48px 8px rgba(255,255,255,0.1)",
+                "0 0 0 1px rgba(255,255,255,0.42), 0 0 20px 2px rgba(255,255,255,0.18), 0 0 36px 4px rgba(255,255,255,0.07)",
+                "0 0 0 0 rgba(255,255,255,0)",
+              ],
+            }
+          : { scale: 1, boxShadow: "0 0 0 0 rgba(255,255,255,0)" }
+      }
+      transition={{
+        duration: visibleGlow ? 3.2 : 0.3,
+        times: visibleGlow ? [0, 0.18, 0.72, 1] : undefined,
+        ease: "easeInOut",
+      }}
       className={cn(
         "inline-flex items-center gap-1 p-1 rounded-xl bg-neutral-950/80 border border-neutral-800/80 backdrop-blur-sm max-w-full overflow-x-auto scrollbar-none font-mono select-none shrink-0",
         className
@@ -125,7 +186,7 @@ export function TabNavigation<T extends string = string>({
           </button>
         );
       })}
-    </div>
+    </motion.div>
   );
 }
 
