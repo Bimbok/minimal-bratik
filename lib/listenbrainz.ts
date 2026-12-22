@@ -498,7 +498,7 @@ async function fetchLiveTier(
         return {
           originUrl,
           track: {
-            id: item.recording_msid || mapping?.recording_mbid || `${item.listened_at || idx}`,
+            id: `${item.recording_msid || mapping?.recording_mbid || "listen"}-${item.listened_at || idx}`,
             name: meta.track_name || "Unknown Track",
             artist: meta.artist_name || "Unknown Artist",
             album: meta.release_name || "",

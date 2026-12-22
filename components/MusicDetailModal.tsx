@@ -236,7 +236,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
               <div className="space-y-2">
                 {recentTracks.map((track, idx) => (
                   <div
-                    key={track.id || `${track.name}-${idx}`}
+                    key={`${track.id || track.name}-${idx}`}
                     className="p-3 rounded-xl bg-neutral-950/70 border border-neutral-800/80 hover:border-neutral-700 transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -366,7 +366,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                     </div>
                     {topTracks.slice(1).map((track, i) => (
                       <a
-                        key={track.id || `${track.name}-${i}`}
+                        key={`${track.id || track.name}-${i}`}
                         href={track.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -403,7 +403,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
                   {lovedTracks.length > 0 ? (
                     lovedTracks.map((track, i) => (
                       <a
-                        key={track.id || `${track.name}-${i}`}
+                        key={`${track.id || track.name}-${i}`}
                         href={track.url}
                         target="_blank"
                         rel="noopener noreferrer"

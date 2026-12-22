@@ -173,7 +173,7 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
           <div className="space-y-1.5">
             {feedTracks.map((track, idx) => (
               <a
-                key={track.id || `${track.name}-${idx}`}
+                key={`${track.id || track.name}-${idx}`}
                 href={track.url || musicData.listenbrainzProfileUrl || "https://listenbrainz.org/user/bimbok/"}
                 target="_blank"
                 rel="noopener noreferrer"
