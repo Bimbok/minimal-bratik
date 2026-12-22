@@ -92,11 +92,11 @@ export const ProjectsSection: React.FC = () => {
                 key={project.id}
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className="p-3.5 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 hover:border-neutral-700 hover:shadow-xl hover:shadow-black/50 transition-all duration-300 flex flex-col justify-between space-y-3 group overflow-hidden"
+                className="p-3.5 rounded-2xl bg-[#171a20] border border-neutral-700/55 hover:bg-[#1c2028] hover:border-neutral-600/80 hover:shadow-xl hover:shadow-black/50 transition-all duration-300 flex flex-col justify-between space-y-3 group overflow-hidden"
               >
                 {/* Top Preview Image Container */}
                 <div
-                  className="h-44 sm:h-52 w-full rounded-xl overflow-hidden border border-neutral-800/80 bg-neutral-950 relative group/img cursor-pointer"
+                  className="h-44 sm:h-52 w-full rounded-xl overflow-hidden border border-neutral-700/50 bg-[#0b0c10] relative group/img cursor-pointer"
                   onClick={() => {
                     audioEngine.playKeyClick("down");
                     setSelectedProject(project);
@@ -253,6 +253,7 @@ export const ProjectsSection: React.FC = () => {
               playSound={false}
               onGlowChange={setShowPagerHint}
               onChange={(id) => goToPage(Number(id))}
+              className="w-auto"
             />
 
             <Button

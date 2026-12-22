@@ -55,15 +55,27 @@ export const GithubHeatmap: React.FC = () => {
   return (
     <section id="opensource" className="space-y-4 pt-6 border-t border-neutral-800/80">
       {/* Section Header */}
-      <div className="flex items-center justify-between font-sans flex-wrap gap-2">
-        <div className="flex items-center gap-2">
-          <Activity className="w-5 h-5 text-neutral-300" />
-          <h2 className="text-xl font-bold tracking-tight text-white">
-            GitHub & Open Source Activity
-          </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between font-sans gap-2.5 sm:gap-2">
+        <div className="flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <Activity className="w-5 h-5 text-neutral-300 shrink-0" />
+            <h2 className="text-xl font-bold tracking-tight text-white truncate">
+              GitHub & Open Source Activity
+            </h2>
+          </div>
+
+          <a
+            href="https://github.com/Bimbok"
+            target="_blank"
+            rel="noreferrer"
+            className="sm:hidden text-[11px] font-mono text-neutral-400 hover:text-white flex items-center gap-1 hover:underline transition-all shrink-0"
+          >
+            <span>@Bimbok</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
           {/* View Toggle */}
           <TabNavigation
             layoutId="github-heatmap-view-tabs"
@@ -80,7 +92,7 @@ export const GithubHeatmap: React.FC = () => {
             href="https://github.com/Bimbok"
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] font-mono text-neutral-400 hover:text-white flex items-center gap-1 hover:underline transition-all"
+            className="hidden sm:flex text-[11px] font-mono text-neutral-400 hover:text-white items-center gap-1 hover:underline transition-all shrink-0"
           >
             <span>@Bimbok</span>
             <ExternalLink className="w-3 h-3" />
@@ -90,7 +102,7 @@ export const GithubHeatmap: React.FC = () => {
 
       {/* GitHub Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
-        <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-1">
+        <div className="p-3 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-1">
           <div className="flex items-center gap-1.5 text-neutral-400 text-[10px]">
             <FolderGit2 className="w-3.5 h-3.5 text-white" />
             <span>Public Repos</span>
@@ -100,7 +112,7 @@ export const GithubHeatmap: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-1">
+        <div className="p-3 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-1">
           <div className="flex items-center gap-1.5 text-neutral-400 text-[10px]">
             <Users className="w-3.5 h-3.5 text-white" />
             <span>Followers</span>
@@ -110,7 +122,7 @@ export const GithubHeatmap: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-1">
+        <div className="p-3 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-1">
           <div className="flex items-center gap-1.5 text-neutral-400 text-[10px]">
             <Code2 className="w-3.5 h-3.5 text-white" />
             <span>Core Languages</span>
@@ -118,7 +130,7 @@ export const GithubHeatmap: React.FC = () => {
           <p className="font-bold text-white text-sm">C++ / Go / TS</p>
         </div>
 
-        <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-1">
+        <div className="p-3 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-1">
           <div className="flex items-center gap-1.5 text-neutral-400 text-[10px]">
             <Flame className="w-3.5 h-3.5 text-white" />
             <span>Open Source</span>
@@ -129,7 +141,7 @@ export const GithubHeatmap: React.FC = () => {
 
       {/* VIEW 1: GitHub Contribution Heatmap */}
       {activeView === "calendar" && (
-        <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800/70 overflow-hidden flex justify-center font-mono text-xs text-neutral-300 min-h-[160px] items-center w-full shadow-inner">
+        <div className="p-4 rounded-xl bg-[#171a20] border border-neutral-700/55 overflow-hidden flex justify-center font-mono text-xs text-neutral-300 min-h-[160px] items-center w-full shadow-inner">
           {mounted ? (
             <div className="w-full flex justify-center items-center overflow-x-auto sm:overflow-hidden">
               <GitHubCalendar
@@ -156,7 +168,7 @@ export const GithubHeatmap: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
           
           {/* GitHub Profile Summary Card */}
-          <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800/90 space-y-3 font-mono">
+          <div className="p-4 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-3 font-mono">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
               <div className="flex items-center gap-2">
                 <GithubIcon className="w-4 h-4 text-white" />
@@ -194,7 +206,7 @@ export const GithubHeatmap: React.FC = () => {
           </div>
 
           {/* Top Languages Distribution Card */}
-          <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800/90 space-y-3 font-mono">
+          <div className="p-4 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-3 font-mono">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
               <div className="flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-white" />

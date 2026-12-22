@@ -80,8 +80,8 @@ export function TabNavigation<T extends string = string>({
   }, [showGlowHint, tabs.length]);
 
   const sizeClasses = {
-    sm: "px-2.5 py-1 text-xs gap-1.5 rounded-lg",
-    md: "px-3.5 py-1.5 text-xs sm:text-sm gap-2 rounded-lg",
+    sm: "px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs gap-1 sm:gap-1.5 rounded-lg",
+    md: "px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm gap-1.5 sm:gap-2 rounded-lg",
   };
 
   const handleClick = (tab: TabItem<T>) => {
@@ -117,7 +117,7 @@ export function TabNavigation<T extends string = string>({
         ease: "easeInOut",
       }}
       className={cn(
-        "inline-flex items-center gap-1 p-1 rounded-xl bg-neutral-950/80 border border-neutral-800/80 backdrop-blur-sm max-w-full overflow-x-auto scrollbar-none font-mono select-none shrink-0",
+        "flex w-full justify-between sm:inline-flex sm:w-auto sm:justify-start items-center gap-1 p-1 rounded-xl bg-[#0c0d11]/90 border border-neutral-700/55 backdrop-blur-sm max-w-full overflow-x-auto scrollbar-none font-mono select-none shrink-0",
         className
       )}
     >
@@ -134,7 +134,7 @@ export function TabNavigation<T extends string = string>({
             disabled={tab.disabled}
             onClick={() => handleClick(tab)}
             className={cn(
-              "group relative inline-flex items-center justify-center font-mono font-medium transition-colors whitespace-nowrap focus:outline-none shrink-0 cursor-pointer",
+              "group relative flex-auto sm:flex-none inline-flex items-center justify-center font-mono font-medium transition-colors whitespace-nowrap focus:outline-none shrink-0 cursor-pointer",
               sizeClasses[size],
               isActive
                 ? "text-black font-bold"

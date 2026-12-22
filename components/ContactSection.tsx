@@ -136,7 +136,6 @@ END:VCARD`;
       <SectionHeader
         title="Get in Touch"
         icon={<Mail className="w-5 h-5 text-neutral-300" />}
-        subtitle={PORTFOLIO_DATA.profile.socials.email}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
@@ -144,12 +143,11 @@ END:VCARD`;
         {/* Left Info & Contact Cards */}
         <div className="space-y-3">
           {/* Email Copy Box */}
-          <Card className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-2">
+          <Card className="p-3.5 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-2">
             <div className="text-[11px] text-neutral-400 font-medium flex items-center justify-between">
               <span>Direct Email Contact</span>
-              <span className="text-[10px] text-neutral-400">bimbokmkj@gmail.com</span>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-neutral-950 border border-neutral-800 text-xs">
+            <div className="flex items-center justify-between p-2 rounded bg-[#0c0d11] border border-neutral-700/50 text-xs">
               <code className="text-white font-bold">{PORTFOLIO_DATA.profile.socials.email}</code>
               <button
                 onClick={handleCopyEmail}
@@ -162,7 +160,7 @@ END:VCARD`;
           </Card>
 
           {/* Phone & Recruiter Contact Box */}
-          <Card className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-2.5">
+          <Card className="p-3.5 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-2.5">
             <div className="flex items-center justify-between text-[11px] text-neutral-400">
               <span className="flex items-center gap-1.5 text-neutral-300 font-semibold">
                 <Phone className="w-3.5 h-3.5 text-white" />
@@ -172,7 +170,7 @@ END:VCARD`;
             </div>
 
             {/* Direct Phone Number Box - Tapping opens dialer on mobile */}
-            <div className="flex items-center justify-between p-2 rounded bg-neutral-950 border border-neutral-800 text-xs">
+            <div className="flex items-center justify-between p-2 rounded bg-[#0c0d11] border border-neutral-700/50 text-xs">
               <a
                 href={telLink}
                 className="text-white font-bold hover:underline flex items-center gap-1.5"
@@ -214,22 +212,22 @@ END:VCARD`;
           </Card>
 
           {/* GPG Fingerprint Card */}
-          <Card className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-2">
+          <Card className="p-3.5 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-2">
             <div className="flex items-center justify-between text-[11px] text-neutral-400">
               <span className="flex items-center gap-1.5 text-neutral-300 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-neutral-300" />
                 Verified GPG Key
               </span>
             </div>
-            <code className="block p-2 rounded bg-neutral-950 border border-neutral-800 text-neutral-400 font-mono text-[10px] break-all">
+            <code className="block p-2 rounded bg-[#0c0d11] border border-neutral-700/50 text-neutral-400 font-mono text-[10px] break-all">
               {PORTFOLIO_DATA.profile.gpgFingerprint}
             </code>
           </Card>
         </div>
 
         {/* Right Dispatch Form */}
-        <Card className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800/70 space-y-3">
-          <div className="text-xs font-bold text-neutral-200 border-b border-neutral-800 pb-2">
+        <Card className="p-4 rounded-xl bg-[#171a20] border border-neutral-700/55 space-y-3">
+          <div className="text-xs font-bold text-neutral-200 border-b border-neutral-700/50 pb-2">
             Send a Quick Message
           </div>
 
@@ -247,7 +245,7 @@ END:VCARD`;
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Your Name"
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 font-mono"
+                className="w-full p-2.5 rounded-lg bg-[#0c0d11] border border-neutral-700/50 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 placeholder:text-neutral-500 font-mono"
               />
               <input
                 type="email"
@@ -256,7 +254,7 @@ END:VCARD`;
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="your@email.com"
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 font-mono"
+                className="w-full p-2.5 rounded-lg bg-[#0c0d11] border border-neutral-700/50 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 placeholder:text-neutral-500 font-mono"
               />
               <textarea
                 required
@@ -265,7 +263,7 @@ END:VCARD`;
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Write your message..."
-                className="w-full p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 text-xs focus:outline-none focus:border-neutral-600 placeholder:text-neutral-500 resize-none font-mono"
+                className="w-full p-2.5 rounded-lg bg-[#0c0d11] border border-neutral-700/50 text-neutral-200 text-xs focus:outline-none focus:border-neutral-500 placeholder:text-neutral-500 resize-none font-mono"
               />
               <Button
                 variant="primary"
@@ -293,12 +291,9 @@ END:VCARD`;
       </div>
 
       {/* Footer copyright */}
-      <div className="mt-12 pt-4 border-t border-neutral-800/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-400 gap-2">
+      <div className="mt-12 pt-4 border-t border-neutral-800/60 flex items-center justify-center text-[11px] text-neutral-400">
         <div>
           © {new Date().getFullYear()} Bratik Mukherjee. Built with Next.js 16 & Tailwind CSS.
-        </div>
-        <div className="flex items-center gap-3">
-          <span>Press <kbd className="px-1 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300">?</kbd> for Vim Shortcuts</span>
         </div>
       </div>
     </Section>
