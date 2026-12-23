@@ -59,6 +59,90 @@ export interface DiscordActivityWidgetProps {
   onVisibilityChange?: (visible: boolean) => void;
 }
 
+const formatDurationMs = (ms: number): string => {
+  const totalSec = Math.floor(Math.max(0, ms) / 1000);
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (hrs > 0) {
+    return `${hrs}:${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
+  }
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+};
+
+const getActivityKind = (act: ActivityItem) => {
+  const name = act.name.toLowerCase();
+  const isListening =
+    act.type === 2 ||
+    name.includes("archivetune") ||
+    name.includes("lastwave") ||
+    name.includes("music");
+  const isWatching =
+    act.type === 3 ||
+    name.includes("crunchyroll") ||
+    name.includes("cranchiroll") ||
+    (name.includes("youtube") && !name.includes("music"));
+  return { isListening, isWatching };
+};
+
+interface ActivityStatusBadgeProps {
+  isListening: boolean;
+  isWatching: boolean;
+  appIconUrl?: string | null;
+  appName?: string;
+}
+
+const ActivityStatusBadge: React.FC<ActivityStatusBadgeProps> = ({
+  isListening,
+  isWatching,
+  appIconUrl,
+  appName,
+}) => (
+  <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded bg-neutral-900/90 border border-neutral-800/80 text-[9px] leading-none font-mono tracking-wider text-neutral-300 shrink-0">
+    {appIconUrl && (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={appIconUrl}
+        alt={appName || "Activity"}
+        title={appName}
+        className="w-3 h-3 object-contain shrink-0"
+      />
+    )}
+    {isListening ? (
+      <>
+        <span className="flex items-center gap-0.5 h-2" aria-hidden="true">
+          <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
+          <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:200ms]" />
+          <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:400ms]" />
+        </span>
+        <span>LISTENING</span>
+      </>
+    ) : isWatching ? (
+      <>
+        <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" aria-hidden="true" />
+        <span>WATCHING</span>
+      </>
+    ) : (
+      <span>ACTIVE</span>
+    )}
+  </span>
+);
+
+const DurationDisplay: React.FC<{
+  elapsed: string;
+  total: string;
+  size?: "sm" | "xs";
+}> = ({ elapsed, total, size = "sm" }) => (
+  <span
+    className={`font-mono tabular-nums whitespace-nowrap leading-none shrink-0 ${
+      size === "sm" ? "text-[11px]" : "text-[10px]"
+    }`}
+  >
+    <span className="text-neutral-200">{elapsed}</span>
+    <span className="text-neutral-400"> / {total}</span>
+  </span>
+);
+
 export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   onVisibilityChange,
 }) => {
@@ -406,6 +490,38 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     return null;
   }
 
+  const totalActiveRows =
+    activeAppActivities.length + (isListeningSpotify && lanyardData.spotify ? 1 : 0);
+  const isSingleRow = totalActiveRows === 1;
+
+  // Promote the status badge into the top meta strip when only one activity is active
+  const singleRowBadge = (() => {
+    if (!isSingleRow) return null;
+    if (activeAppActivities.length === 1) {
+      const act = activeAppActivities[0];
+      const { isListening, isWatching } = getActivityKind(act);
+      return (
+        <ActivityStatusBadge
+          isListening={isListening}
+          isWatching={isWatching}
+          appIconUrl={getAppIconUrl(act)}
+          appName={act.name}
+        />
+      );
+    }
+    if (isListeningSpotify && lanyardData.spotify) {
+      return (
+        <ActivityStatusBadge
+          isListening
+          isWatching={false}
+          appIconUrl="https://skillicons.dev/icons?i=spotify&theme=dark"
+          appName="Spotify"
+        />
+      );
+    }
+    return null;
+  })();
+
   return (
     <div className="rounded-xl bg-[#0b0c10]/90 border border-neutral-700/55 overflow-hidden backdrop-blur-md group relative flex flex-col h-full max-h-[168px] lg:max-h-none shadow-inner">
       {/* Subtle Top Meta Strip (pinned) */}
@@ -425,15 +541,20 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
           </span>
         </div>
 
-        {customStatus?.state && (
-          <span
-            title={customStatus.state}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-900/90 border border-neutral-800/80 text-[10px] text-neutral-300 italic truncate max-w-[260px]"
-          >
-            <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
-            <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
-          </span>
-        )}
+        <div className="flex items-center gap-1.5 min-w-0 shrink-0">
+          {customStatus?.state && (
+            <span
+              title={customStatus.state}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-900/90 border border-neutral-800/80 text-[10px] text-neutral-300 italic truncate ${
+                singleRowBadge ? "max-w-[140px]" : "max-w-[260px]"
+              }`}
+            >
+              <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
+              <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
+            </span>
+          )}
+          {singleRowBadge}
+        </div>
       </div>
 
       {/* Activities List (scrollable when multiple activities are active) */}
@@ -445,20 +566,11 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
           const appIconUrl = getAppIconUrl(act);
           const thumbnailUrl = getActivityThumbnailUrl(act);
           const smallBadgeUrl = getSmallBadgeUrl(act);
-          const isListening =
-            act.type === 2 ||
-            act.name.toLowerCase().includes("archivetune") ||
-            act.name.toLowerCase().includes("lastwave") ||
-            act.name.toLowerCase().includes("music");
-          const isWatching =
-            act.type === 3 ||
-            act.name.toLowerCase().includes("crunchyroll") ||
-            act.name.toLowerCase().includes("cranchiroll") ||
-            (act.name.toLowerCase().includes("youtube") &&
-              !act.name.toLowerCase().includes("music"));
+          const { isListening, isWatching } = getActivityKind(act);
 
           let activityProgress: number | null = null;
-          let activityTimeStr: string | null = null;
+          let activityElapsed: string | null = null;
+          let activityTotal: string | null = null;
           if (act.timestamps?.start && act.timestamps?.end) {
             const total = act.timestamps.end - act.timestamps.start;
             const current = Math.max(0, nowTimestamp - act.timestamps.start);
@@ -466,33 +578,24 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
               100,
               Math.max(0, (current / total) * 100),
             );
-
-            const formatSec = (ms: number) => {
-              const totalSec = Math.floor(ms / 1000);
-              const hrs = Math.floor(totalSec / 3600);
-              const mins = Math.floor((totalSec % 3600) / 60);
-              const secs = totalSec % 60;
-              if (hrs > 0) {
-                return `${hrs}:${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
-              }
-              return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
-            };
-            activityTimeStr = `${formatSec(current)} / ${formatSec(total)}`;
+            activityElapsed = formatDurationMs(current);
+            activityTotal = formatDurationMs(total);
           }
-
-          const totalActiveRows =
-            activeAppActivities.length + (isListeningSpotify && lanyardData.spotify ? 1 : 0);
 
           return (
             <div
               key={act.id || act.name}
               className={`relative hover:bg-neutral-900/40 transition-colors shrink-0 ${
-                totalActiveRows === 1 ? "flex-1 flex flex-col justify-between" : ""
+                isSingleRow ? "flex-1 flex flex-col justify-between" : ""
               }`}
             >
               <div className="px-3 py-2 flex items-center gap-3 my-auto">
                 {/* Compact Thumbnail with Corner Badge */}
-                <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0 p-0.5 flex items-center justify-center">
+                <div
+                  className={`relative rounded-lg overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0 p-0.5 flex items-center justify-center ${
+                    isSingleRow ? "w-11 h-11" : "w-10 h-10"
+                  }`}
+                >
                   {thumbnailUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -542,49 +645,38 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
                   </div>
                 </div>
 
-                {/* Right: App Icon, Live Pill & Inline Timestamp */}
-                <div className="flex flex-col items-end gap-1 shrink-0 text-right">
-                  <div className="flex items-center gap-1.5">
-                    {appIconUrl && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={appIconUrl}
-                        alt={act.name}
-                        title={act.name}
-                        className="w-3.5 h-3.5 object-contain shrink-0"
+                {/* Right: Clean Timestamp (single row) or Aligned Badge + Timestamp (multi-row) */}
+                {isSingleRow ? (
+                  activityElapsed &&
+                  activityTotal && (
+                    <DurationDisplay
+                      elapsed={activityElapsed}
+                      total={activityTotal}
+                      size="sm"
+                    />
+                  )
+                ) : (
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    <ActivityStatusBadge
+                      isListening={isListening}
+                      isWatching={isWatching}
+                      appIconUrl={appIconUrl}
+                      appName={act.name}
+                    />
+                    {activityElapsed && activityTotal && (
+                      <DurationDisplay
+                        elapsed={activityElapsed}
+                        total={activityTotal}
+                        size="xs"
                       />
                     )}
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono inline-flex items-center gap-1 shrink-0">
-                      {isListening ? (
-                        <>
-                          <span className="flex items-center gap-0.5 h-2">
-                            <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
-                            <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:200ms]" />
-                            <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:400ms]" />
-                          </span>
-                          <span>LISTENING</span>
-                        </>
-                      ) : isWatching ? (
-                        <>
-                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-                          <span>WATCHING</span>
-                        </>
-                      ) : (
-                        <span>ACTIVE</span>
-                      )}
-                    </span>
                   </div>
-                  {activityTimeStr && (
-                    <span className="text-[10px] font-mono text-neutral-400 leading-none">
-                      {activityTimeStr}
-                    </span>
-                  )}
-                </div>
+                )}
               </div>
 
               {/* Hairline Edge-to-Edge Progress Bar */}
               {activityProgress !== null && (
-                <div className="w-full bg-neutral-900/90 h-[2px] overflow-hidden">
+                <div className="w-full bg-neutral-800/75 h-[2px] overflow-hidden">
                   <div
                     className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                     style={{ width: `${activityProgress}%` }}
@@ -599,11 +691,15 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
         {isListeningSpotify && lanyardData.spotify && (
           <div
             className={`relative hover:bg-neutral-900/40 transition-colors shrink-0 ${
-              activeAppActivities.length === 0 ? "flex-1 flex flex-col justify-between" : ""
+              isSingleRow ? "flex-1 flex flex-col justify-between" : ""
             }`}
           >
             <div className="px-3 py-2 flex items-center gap-3 my-auto">
-              <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0">
+              <div
+                className={`relative rounded-lg overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0 ${
+                  isSingleRow ? "w-11 h-11" : "w-10 h-10"
+                }`}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={lanyardData.spotify.album_art_url}
@@ -617,49 +713,40 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
                   href={`https://open.spotify.com/track/${lanyardData.spotify.track_id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="block text-xs font-semibold text-white font-sans truncate hover:underline leading-snug"
+                  className="inline-flex items-center gap-1 max-w-full text-xs font-semibold text-white font-sans hover:underline leading-snug group/link"
                 >
-                  {lanyardData.spotify.song}
+                  <span className="truncate">{lanyardData.spotify.song}</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-neutral-400 group-hover/link:text-white shrink-0 transition-colors" />
                 </a>
                 <div className="text-[11px] text-neutral-400 font-mono truncate leading-snug">
                   {lanyardData.spotify.artist}
                 </div>
               </div>
 
-              <div className="flex flex-col items-end gap-1 shrink-0 text-right">
-                <div className="flex items-center gap-1.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://skillicons.dev/icons?i=spotify&theme=dark"
-                    alt="Spotify"
-                    title="Spotify"
-                    className="w-3.5 h-3.5 object-contain shrink-0"
+              {isSingleRow ? (
+                <DurationDisplay
+                  elapsed={elapsedStr}
+                  total={durationStr}
+                  size="sm"
+                />
+              ) : (
+                <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <ActivityStatusBadge
+                    isListening
+                    isWatching={false}
+                    appIconUrl="https://skillicons.dev/icons?i=spotify&theme=dark"
+                    appName="Spotify"
                   />
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-neutral-300 font-mono inline-flex items-center gap-1">
-                    <span className="flex items-center gap-0.5 h-2">
-                      <span className="w-0.5 h-full bg-sky-400 rounded-full animate-pulse" />
-                      <span className="w-0.5 h-2/3 bg-sky-400 rounded-full animate-pulse [animation-delay:200ms]" />
-                      <span className="w-0.5 h-4/5 bg-sky-400 rounded-full animate-pulse [animation-delay:400ms]" />
-                    </span>
-                    <span>LISTENING</span>
-                  </span>
-                  <a
-                    href={`https://open.spotify.com/track/${lanyardData.spotify.track_id}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
-                    title="Open in Spotify"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <DurationDisplay
+                    elapsed={elapsedStr}
+                    total={durationStr}
+                    size="xs"
+                  />
                 </div>
-                <span className="text-[10px] font-mono text-neutral-400 leading-none">
-                  {elapsedStr} / {durationStr}
-                </span>
-              </div>
+              )}
             </div>
 
-            <div className="w-full bg-neutral-900/90 h-[2px] overflow-hidden">
+            <div className="w-full bg-neutral-800/75 h-[2px] overflow-hidden">
               <div
                 className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
                 style={{ width: `${progress}%` }}

@@ -75,7 +75,7 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
         </div>
         <div className="px-2 py-1 border-t sm:border-t-0 border-neutral-800/80 sm:border-l col-span-2 sm:col-span-1">
           <div className="text-[10px] text-neutral-400 uppercase tracking-wider">File Manager</div>
-          <div className="text-xs sm:text-sm font-bold text-sky-400 mt-0.5">Yazi (Rust)</div>
+          <div className="text-xs sm:text-sm font-bold text-sky-400 mt-0.5">Fyzenor (C++)</div>
         </div>
       </div>
 

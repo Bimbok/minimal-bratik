@@ -173,7 +173,7 @@ export const RiceDetailModal: React.FC = () => {
         </div>
         <div className="px-1.5 py-0.5 border-t sm:border-t-0 border-neutral-800/80 sm:border-l col-span-2 sm:col-span-1">
           <div className="text-[9px] text-neutral-400 uppercase tracking-wider">File Manager</div>
-          <div className="text-[11px] font-bold text-sky-400 truncate">Yazi (Rust)</div>
+          <div className="text-[11px] font-bold text-sky-400 truncate">Fyzenor (C++)</div>
         </div>
       </div>
 

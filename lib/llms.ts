@@ -59,7 +59,7 @@ export function buildLlmsTxt(): string {
       ? [
           "## Linux & Hyprland Dotfiles",
           "",
-          `- Arch Linux + Hyprland Wayland setup with Quickshell Tide-Island dynamic island, Neovim (Lua), Kitty/Ghostty, and Yazi (${hobbies.linuxRice.dotfiles.length} modular repos under https://github.com/${hobbies.linuxRice.githubUser}).`,
+          `- Arch Linux + Hyprland Wayland setup with Quickshell Tide-Island dynamic island, Neovim (Lua), Kitty/Ghostty, and Fyzenor (C++) (${hobbies.linuxRice.dotfiles.length} modular repos under https://github.com/${hobbies.linuxRice.githubUser}).`,
           "",
         ]
       : []),

@@ -1631,7 +1631,7 @@ GitHub: github.com/Bimbok | LinkedIn: linkedin.com/in/bimbok
       editor: "Neovim (Lua, Lazy.nvim)",
       bar: "Tide-island (Quickshell Dynamic Island) & Waybar",
       launcher: "Rofi Wayland (Theme & App Launcher)",
-      fileManager: "Yazi (Rust) / Thunar",
+      fileManager: "Fyzenor (C++) / Thunar",
       compositor: "Hyprland 0.56.2 (Wayland)",
       description:
         "A customized Arch Linux Wayland desktop environment featuring Quickshell Tide-island dynamic island, custom Waybar pills, SwayNC control center with media player, Rofi wallpaper theme selector, and Kitty terminal with fish shell.",
