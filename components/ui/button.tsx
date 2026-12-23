@@ -129,3 +129,34 @@ export const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
   }
 );
 LinkButton.displayName = "LinkButton";
+
+export interface GlowButtonProps extends Omit<ButtonProps, "variant"> {
+  wrapperClassName?: string;
+}
+
+export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(
+  ({ className, wrapperClassName, size = "lg", children, ...props }, ref) => {
+    return (
+      <div
+        className={cn(
+          "relative group/glow inline-flex rounded-xl p-[1.5px] bg-gradient-to-r from-neutral-400 via-white to-neutral-500 hover:from-white hover:via-neutral-200 hover:to-neutral-400 transition-all duration-500 shadow-md hover:shadow-lg hover:shadow-white/10",
+          wrapperClassName
+        )}
+      >
+        {/* Ambient Background Glow */}
+        <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-white/30 via-neutral-300/20 to-white/10 blur-sm opacity-40 group-hover/glow:opacity-100 transition duration-500 pointer-events-none" />
+
+        <Button
+          ref={ref}
+          variant="primary"
+          size={size}
+          className={cn("relative rounded-[10px] z-10", className)}
+          {...props}
+        >
+          {children}
+        </Button>
+      </div>
+    );
+  }
+);
+GlowButton.displayName = "GlowButton";

@@ -7,9 +7,9 @@ import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
 import { GithubHoverCard } from "./GithubHoverCard";
 import { DiscordActivityWidget } from "./DiscordActivityWidget";
-import { XIcon, BlueskyIcon, InstagramIcon, YoutubeIcon, RedditIcon, GmailIcon, ResumeIcon } from "./BrandIcons";
-import { Command, Award } from "lucide-react";
-import { Button, LinkButton } from "./ui";
+import { XIcon, BlueskyIcon, InstagramIcon, YoutubeIcon, RedditIcon, GmailIcon } from "./BrandIcons";
+import { Command, Award, FileText } from "lucide-react";
+import { GlowButton, LinkButton } from "./ui";
 
 export const HeroSection: React.FC = () => {
   const { setResumeOpen, setCommandPaletteOpen, setCertificationsOpen } = useThemeContext();
@@ -97,22 +97,17 @@ export const HeroSection: React.FC = () => {
           </ul>
         </div>
 
-        {/* Call to Action Buttons: Certifications Button with sleek gradient border & ambient glow */}
+        {/* Call to Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-          <div className="relative group/cert inline-flex rounded-xl p-[1.5px] bg-gradient-to-r from-neutral-400 via-white to-neutral-500 hover:from-white hover:via-neutral-200 hover:to-neutral-400 transition-all duration-500 shadow-md hover:shadow-lg hover:shadow-white/10">
-            {/* Ambient Background Glow */}
-            <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-white/30 via-neutral-300/20 to-white/10 blur-sm opacity-40 group-hover/cert:opacity-100 transition duration-500 pointer-events-none" />
-            
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => setCertificationsOpen(true)}
-              className="relative rounded-[10px] z-10"
-            >
-              <Award className="w-4 h-4 text-black shrink-0" />
-              <span>Certifications</span>
-            </Button>
-          </div>
+          <GlowButton onClick={() => setCertificationsOpen(true)}>
+            <Award className="w-4 h-4 text-black shrink-0" />
+            <span>Certifications</span>
+          </GlowButton>
+
+          <GlowButton onClick={() => setResumeOpen(true)}>
+            <FileText className="w-4 h-4 text-black shrink-0" />
+            <span>Resume</span>
+          </GlowButton>
 
           <LinkButton
             variant="default"
@@ -222,16 +217,6 @@ export const HeroSection: React.FC = () => {
                 <RedditIcon className="w-3.5 h-3.5 text-[#FC471E] shrink-0" />
                 <span>Reddit</span>
               </LinkButton>
-
-              {/* Resume Action */}
-              <Button
-                variant="accent"
-                size="md"
-                onClick={() => setResumeOpen(true)}
-              >
-                <ResumeIcon className="w-4 h-4 shrink-0" />
-                <span>Resume</span>
-              </Button>
             </div>
           </motion.div>
 
