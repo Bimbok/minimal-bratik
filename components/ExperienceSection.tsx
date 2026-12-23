@@ -54,9 +54,15 @@ export const ExperienceSection: React.FC = () => {
               {/* Header Row */}
               <button
                 onClick={() => toggleAccordion(item.id)}
-                className="w-full p-3.5 flex items-center justify-between gap-3 text-left focus:outline-none"
+                className={`w-full p-3.5 flex justify-between gap-3 text-left focus:outline-none ${
+                  isOpen ? "items-start sm:items-center" : "items-center"
+                }`}
               >
-                <div className="flex items-center gap-3.5 min-w-0">
+                <div
+                  className={`flex gap-3.5 min-w-0 flex-1 ${
+                    isOpen ? "items-start sm:items-center" : "items-center"
+                  }`}
+                >
                   {/* Real Official Brand Logo Image */}
                   <div className="w-10 h-10 rounded-xl bg-[#0c0d11] border border-neutral-700/50 overflow-hidden shrink-0 p-1 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,18 +74,26 @@ export const ExperienceSection: React.FC = () => {
                   </div>
 
                   {/* Role & Company */}
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-sm text-neutral-100 truncate font-sans">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <h3
+                        className={`font-bold text-sm text-neutral-100 font-sans leading-snug ${
+                          isOpen ? "whitespace-normal sm:truncate" : "truncate"
+                        }`}
+                      >
                         {item.title}
                       </h3>
                       {item.type && (
-                        <Badge variant="default" className="hidden sm:inline-block">
+                        <Badge variant="default" className="hidden sm:inline-block shrink-0">
                           {item.type}
                         </Badge>
                       )}
                     </div>
-                    <div className="text-xs text-neutral-400 truncate">
+                    <div
+                      className={`text-xs text-neutral-400 leading-snug ${
+                        isOpen ? "whitespace-normal mt-0.5 sm:mt-0 sm:truncate" : "truncate"
+                      }`}
+                    >
                       {item.role} • <span className="text-neutral-400">{item.company}</span>
                     </div>
                   </div>
@@ -87,7 +101,11 @@ export const ExperienceSection: React.FC = () => {
 
                 {/* Right Date & Chevron */}
                 <div className="flex items-center gap-3 text-right shrink-0">
-                  <div className="text-xs text-neutral-400">
+                  <div
+                    className={`text-xs text-neutral-400 ${
+                      isOpen ? "hidden sm:block" : ""
+                    }`}
+                  >
                     <div className="font-medium text-neutral-200">{item.dates}</div>
                     <div className="text-[10px] text-neutral-400 flex items-center justify-end gap-1">
                       <MapPin className="w-2.5 h-2.5 text-neutral-400" />
@@ -97,7 +115,7 @@ export const ExperienceSection: React.FC = () => {
 
                   <ChevronDown
                     className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-white" : ""
+                      isOpen ? "rotate-180 text-white mt-1 sm:mt-0" : ""
                     }`}
                   />
                 </div>
@@ -113,7 +131,17 @@ export const ExperienceSection: React.FC = () => {
                     transition={{ duration: 0.2, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 pb-4 pt-1 border-t border-neutral-800/50 space-y-3">
+                    <div className="px-4 pb-4 pt-2 border-t border-neutral-800/50 space-y-3">
+                      {/* Mobile-only full metadata row when expanded */}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] font-mono sm:hidden">
+                        {item.type && <Badge variant="default">{item.type}</Badge>}
+                        <span className="text-neutral-200 font-medium">{item.dates}</span>
+                        <span className="text-neutral-400 inline-flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
+                          <span>{item.location}</span>
+                        </span>
+                      </div>
+
                       <ul className="space-y-1.5 text-xs text-neutral-300 list-disc list-inside leading-relaxed font-sans">
                         {item.description.map((point, idx) => (
                           <li key={idx}>{point}</li>
