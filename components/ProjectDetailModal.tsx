@@ -63,8 +63,8 @@ export const ProjectDetailModal: React.FC = () => {
             {selectedProject.status}
           </Badge>
           {selectedProject.badge && (
-            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-cyan-950/60 text-cyan-200 border border-cyan-500/30 shrink-0">
-              <GraduationCap className="w-3 h-3 text-cyan-300" />
+            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white text-neutral-950 border border-white/90 shrink-0">
+              <GraduationCap className="w-3 h-3 text-neutral-950" />
               <span>{selectedProject.badge}</span>
             </span>
           )}

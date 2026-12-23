@@ -137,21 +137,23 @@ export const ProjectsSection: React.FC = () => {
                   {/* Hover Glare Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 group-hover/img:opacity-20 transition-opacity duration-300 pointer-events-none" />
 
-                  {/* Top-left Badges */}
-                  {(project.badge || project.videoUrl) && (
-                    <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 z-10">
-                      {project.badge && (
-                        <div className="px-2 py-0.5 rounded-lg bg-black/75 backdrop-blur-md border border-cyan-400/40 text-cyan-200 text-[10px] flex items-center gap-1 font-mono font-bold shadow-md">
-                          <GraduationCap className="w-3 h-3 text-cyan-300" />
-                          <span>{project.badge}</span>
-                        </div>
-                      )}
-                      {project.videoUrl && (
-                        <div className="px-2 py-0.5 rounded-lg bg-red-600/90 backdrop-blur-md text-white text-[10px] flex items-center gap-1 font-mono font-bold shadow-md shadow-red-950/60">
-                          <Play className="w-2.5 h-2.5 fill-current" />
-                          <span>Demo</span>
-                        </div>
-                      )}
+                  {/* Top-left Demo Badge */}
+                  {project.videoUrl && (
+                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-10">
+                      <div className="px-2 py-0.5 rounded-lg bg-red-600/90 backdrop-blur-md text-white text-[10px] flex items-center gap-1 font-mono font-bold shadow-md shadow-red-950/60">
+                        <Play className="w-2.5 h-2.5 fill-current" />
+                        <span>Demo</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Bottom-left Highlight Badge */}
+                  {project.badge && (
+                    <div className="absolute bottom-2.5 left-2.5 z-10">
+                      <div className="px-2.5 py-1 rounded-lg bg-white border border-white/90 text-neutral-950 text-[10px] tracking-wide flex items-center gap-1.5 font-mono font-extrabold shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+                        <GraduationCap className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
+                        <span>{project.badge}</span>
+                      </div>
                     </div>
                   )}
 
