@@ -67,7 +67,7 @@ export const HobbySection: React.FC = () => {
     };
   }, []);
 
-  // Smart polling for ListenBrainz (every 15s while tab is visible)
+  // Smart polling for ListenBrainz (every 45s while tab is visible)
   useEffect(() => {
     let isMounted = true;
     let hydratedFromCache = false;
@@ -97,8 +97,7 @@ export const HobbySection: React.FC = () => {
 
       try {
         const res = await fetch(
-          `/api/listenbrainz?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok")}`,
-          { cache: "no-store" }
+          `/api/listenbrainz?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok")}`
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -118,14 +117,14 @@ export const HobbySection: React.FC = () => {
     };
 
     fetchMusic(true);
-    const interval = setInterval(() => fetchMusic(false), 15_000);
+    const interval = setInterval(() => fetchMusic(false), 45_000);
     return () => {
       isMounted = false;
       clearInterval(interval);
     };
   }, []);
 
-  // Smart polling for Trakt.tv Cinema & Series (every 30s while tab is visible)
+  // Smart polling for Trakt.tv Cinema & Series (every 60s while tab is visible)
   useEffect(() => {
     let isMounted = true;
     let hydratedFromCache = false;
@@ -155,8 +154,7 @@ export const HobbySection: React.FC = () => {
 
       try {
         const res = await fetch(
-          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`,
-          { cache: "no-store" }
+          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -176,7 +174,7 @@ export const HobbySection: React.FC = () => {
     };
 
     fetchCinema(true);
-    const interval = setInterval(() => fetchCinema(false), 30_000);
+    const interval = setInterval(() => fetchCinema(false), 60_000);
     return () => {
       isMounted = false;
       clearInterval(interval);

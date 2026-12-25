@@ -48,8 +48,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
 
       try {
         const res = await fetch(
-          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`,
-          { cache: "no-store" }
+          `/api/trakt?username=${encodeURIComponent(PORTFOLIO_DATA.hobbies.cinema?.traktUsername || "bimbok")}`
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -67,7 +66,7 @@ export const MovieDetailModal: React.FC<{ cinemaData?: TraktData }> = ({ cinemaD
     };
 
     fetchLive(true);
-    const interval = setInterval(() => fetchLive(false), 30_000);
+    const interval = setInterval(() => fetchLive(false), 60_000);
     return () => {
       isMounted = false;
       clearInterval(interval);

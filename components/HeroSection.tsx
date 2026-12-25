@@ -159,7 +159,7 @@ export const HeroSection: React.FC = () => {
           <motion.div
             layout="position"
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className={`space-y-2 transition-[width] duration-500 ease-out ${
+            className={`space-y-2 ${
               discordVisible ? "w-full lg:w-1/2 min-w-0" : "w-full"
             }`}
           >
@@ -192,6 +192,9 @@ export const HeroSection: React.FC = () => {
                 <img
                   src="https://skillicons.dev/icons?i=linkedin&theme=dark"
                   alt="LinkedIn"
+                  width={16}
+                  height={16}
+                  decoding="async"
                   className="w-4 h-4 object-contain shrink-0"
                 />
                 <span>LinkedIn</span>
@@ -217,6 +220,9 @@ export const HeroSection: React.FC = () => {
                 <img
                   src="https://skillicons.dev/icons?i=instagram"
                   alt="Instagram"
+                  width={16}
+                  height={16}
+                  decoding="async"
                   className="w-4 h-4 object-contain shrink-0"
                   onError={(e) => {
                     e.currentTarget.style.display = "none";

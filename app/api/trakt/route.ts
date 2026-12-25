@@ -567,6 +567,10 @@ export async function GET(request: Request) {
     "bimbok"
   ).trim();
 
+  const cacheHeader = forceRefresh
+    ? "no-store"
+    : "public, s-maxage=60, stale-while-revalidate=180";
+
   const clientId = getTraktClientId();
   if (!clientId) {
     return NextResponse.json(
@@ -576,7 +580,7 @@ export async function GET(request: Request) {
         authMode: "public",
         cinema: PORTFOLIO_DATA.hobbies.cinema,
       },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": cacheHeader } }
     );
   }
 
@@ -591,7 +595,7 @@ export async function GET(request: Request) {
       Date.now() - serverCache.timestamp < SERVER_CACHE_TTL_MS
     ) {
       return NextResponse.json(serverCache.data, {
-        headers: { "Cache-Control": "no-store" },
+        headers: { "Cache-Control": cacheHeader },
       });
     }
 
@@ -611,7 +615,7 @@ export async function GET(request: Request) {
     // If rate-limited, return stale server cache if available
     if (snapshot.gotRateLimited && serverCache) {
       return NextResponse.json(serverCache.data, {
-        headers: { "Cache-Control": "no-store" },
+        headers: { "Cache-Control": cacheHeader },
       });
     }
 
@@ -629,7 +633,7 @@ export async function GET(request: Request) {
     };
 
     return NextResponse.json(payload, {
-      headers: { "Cache-Control": "no-store" },
+      headers: { "Cache-Control": cacheHeader },
     });
   } catch (error) {
     console.error("[api/trakt] Error:", error);

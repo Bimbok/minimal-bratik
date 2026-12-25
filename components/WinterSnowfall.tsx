@@ -83,7 +83,7 @@ export const WinterSnowfall: React.FC = () => {
 
     const draw = () => {
       if (document.visibilityState === "hidden") {
-        rafId = requestAnimationFrame(draw);
+        rafId = null;
         return;
       }
 
@@ -112,12 +112,35 @@ export const WinterSnowfall: React.FC = () => {
       rafId = requestAnimationFrame(draw);
     };
 
-    rafId = requestAnimationFrame(draw);
+    const startLoop = () => {
+      if (rafId === null && document.visibilityState === "visible") {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    startLoop();
     window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       ctx.clearRect(0, 0, width, height);
     };
   }, []);

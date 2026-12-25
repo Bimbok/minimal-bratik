@@ -19,10 +19,12 @@ interface GithubUserData {
 
 export const GithubHoverCard: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasHovered, setHasHovered] = useState(false);
   const [userData, setUserData] = useState<GithubUserData | null>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    if (!hasHovered) return;
     let isMounted = true;
     fetch("https://api.github.com/users/Bimbok")
       .then((res) => (res.ok ? res.json() : null))
@@ -36,10 +38,11 @@ export const GithubHoverCard: React.FC = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [hasHovered]);
 
   const handleMouseEnter = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    setHasHovered(true);
     setIsOpen(true);
   };
 
@@ -79,6 +82,9 @@ export const GithubHoverCard: React.FC = () => {
         <img
           src="https://skillicons.dev/icons?i=github&theme=dark"
           alt="GitHub"
+          width={16}
+          height={16}
+          decoding="async"
           className="w-4 h-4 object-contain shrink-0"
         />
         <span className="font-semibold">GitHub</span>

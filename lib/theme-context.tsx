@@ -97,7 +97,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     let isMounted = true;
 
-    fetch("/api/resumes/active", { cache: "no-store" })
+    fetch("/api/resumes/active")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (isMounted && data?.success && typeof data.activeResumeId === "string") {

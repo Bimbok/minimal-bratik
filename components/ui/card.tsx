@@ -14,7 +14,7 @@ const cardVariants: Record<CardVariant, string> = {
   subtle:
     "bg-[#0c0d11] border border-neutral-700/50 rounded-xl",
   glass:
-    "bg-[#101216]/95 border border-neutral-700/60 rounded-2xl backdrop-blur-xl shadow-2xl",
+    "bg-[#101216]/95 border border-neutral-700/60 rounded-2xl shadow-2xl",
   interactive:
     "bg-[#171a20] border border-neutral-700/55 hover:bg-[#1c2028] hover:border-neutral-600/80 hover:shadow-xl hover:shadow-black/50 rounded-2xl transition-all duration-300 group",
 };

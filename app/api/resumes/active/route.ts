@@ -15,7 +15,7 @@ export async function GET() {
       updatedAt: state.updatedAt,
       source,
     },
-    { headers: { "Cache-Control": "no-store" } }
+    { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
   );
 }
 

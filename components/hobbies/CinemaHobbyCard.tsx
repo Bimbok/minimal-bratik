@@ -88,6 +88,8 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                     src={spotlight.posterUrl}
                     alt={spotlight.title}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
@@ -150,6 +152,7 @@ export const CinemaHobbyCard: React.FC<CinemaHobbyCardProps> = ({
                       referrerPolicy="no-referrer"
                       className="w-10 h-7 rounded object-cover shrink-0"
                       loading="lazy"
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}

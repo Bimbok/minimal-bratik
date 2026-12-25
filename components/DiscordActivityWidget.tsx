@@ -169,11 +169,16 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
       setNowTimestamp(Date.now());
     }, 0);
     const interval = setInterval(() => {
-      setNowTimestamp(Date.now());
+      if (!document.hidden) setNowTimestamp(Date.now());
     }, 1000);
+    const handleVisibility = () => {
+      if (!document.hidden) setNowTimestamp(Date.now());
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
     return () => {
       clearTimeout(timer);
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
@@ -228,11 +233,16 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     };
 
     fetchLanyardStatus(true);
-    const interval = setInterval(() => fetchLanyardStatus(false), 6000);
+    const interval = setInterval(() => fetchLanyardStatus(false), 30_000);
+    const handleVisibility = () => {
+      if (!document.hidden) fetchLanyardStatus(false);
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
       isMounted = false;
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [discordUserId, discordUsername]);
 
@@ -266,8 +276,17 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     };
 
     updateProgress();
-    const timer = setInterval(updateProgress, 1000);
-    return () => clearInterval(timer);
+    const timer = setInterval(() => {
+      if (!document.hidden) updateProgress();
+    }, 1000);
+    const handleVisibility = () => {
+      if (!document.hidden) updateProgress();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [lanyardData]);
 
   // Helper to map application brand icon
@@ -539,7 +558,7 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   })();
 
   return (
-    <div className="rounded-xl bg-[#0b0c10]/90 border border-neutral-700/55 overflow-hidden backdrop-blur-md group relative flex flex-col h-full max-h-[168px] lg:max-h-none shadow-inner">
+    <div className="rounded-xl bg-[#0b0c10]/95 border border-neutral-700/55 overflow-hidden group relative flex flex-col h-full max-h-[168px] lg:max-h-none shadow-inner">
       {/* Subtle Top Meta Strip (pinned) */}
       <div className="px-3 py-1.5 flex items-center justify-between gap-2 border-b border-neutral-700/45 bg-[#171a20]/90 text-[10px] font-mono shrink-0">
         <div className="flex items-center gap-2 min-w-0">
@@ -681,12 +700,12 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
                 )}
               </div>
 
-              {/* Hairline Edge-to-Edge Progress Bar */}
+              {/* Hairline Edge-to-Edge Progress Bar (GPU-composited scaleX) */}
               {activityProgress !== null && (
                 <div className="w-full bg-neutral-800/75 h-[2px] overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
-                    style={{ width: `${activityProgress}%` }}
+                    className="w-full bg-gradient-to-r from-neutral-400 to-white h-full origin-left transition-transform duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                    style={{ transform: `scaleX(${activityProgress / 100})` }}
                   />
                 </div>
               )}
@@ -755,8 +774,8 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
 
             <div className="w-full bg-neutral-800/75 h-[2px] overflow-hidden">
               <div
-                className="bg-gradient-to-r from-neutral-400 to-white h-full transition-all duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
-                style={{ width: `${progress}%` }}
+                className="w-full bg-gradient-to-r from-neutral-400 to-white h-full origin-left transition-transform duration-1000 ease-linear shadow-[0_0_8px_rgba(255,255,255,0.45)]"
+                style={{ transform: `scaleX(${progress / 100})` }}
               />
             </div>
           </div>

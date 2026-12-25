@@ -92,20 +92,27 @@ export async function GET(request: Request) {
           : 8.47;
         const daysWatched = parseFloat(((totalEps * 24) / (60 * 24)).toFixed(1));
 
-        return NextResponse.json({
-          source: "myanimelist_live",
-          username,
-          profileUrl: `https://myanimelist.net/profile/${username}`,
-          stats: {
-            daysWatched,
-            meanScore,
-            totalEntries: mappedAnime.length,
-            episodesWatched: totalEps,
-            watching: mappedAnime.filter((a) => a.status === "watching").length,
-            completed: mappedAnime.filter((a) => a.status === "completed").length,
+        return NextResponse.json(
+          {
+            source: "myanimelist_live",
+            username,
+            profileUrl: `https://myanimelist.net/profile/${username}`,
+            stats: {
+              daysWatched,
+              meanScore,
+              totalEntries: mappedAnime.length,
+              episodesWatched: totalEps,
+              watching: mappedAnime.filter((a) => a.status === "watching").length,
+              completed: mappedAnime.filter((a) => a.status === "completed").length,
+            },
+            anime: mappedAnime,
           },
-          anime: mappedAnime,
-        });
+          {
+            headers: {
+              "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+            },
+          }
+        );
       }
     }
   } catch {
@@ -113,11 +120,18 @@ export async function GET(request: Request) {
   }
 
   // Fallback to portfolio dataset
-  return NextResponse.json({
-    source: "curated_fallback",
-    username,
-    profileUrl: PORTFOLIO_DATA.hobbies.animeProfileUrl,
-    stats: PORTFOLIO_DATA.hobbies.stats,
-    anime: PORTFOLIO_DATA.hobbies.anime,
-  });
+  return NextResponse.json(
+    {
+      source: "curated_fallback",
+      username,
+      profileUrl: PORTFOLIO_DATA.hobbies.animeProfileUrl,
+      stats: PORTFOLIO_DATA.hobbies.stats,
+      anime: PORTFOLIO_DATA.hobbies.anime,
+    },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }

@@ -186,8 +186,11 @@ const SkillCardItem: React.FC<{
         <img
           src={`https://skillicons.dev/icons?i=${skill.iconKey}&theme=dark`}
           alt={skill.name}
+          width={20}
+          height={20}
           className="w-5 h-5 object-contain shrink-0 rounded-sm"
           loading="lazy"
+          decoding="async"
         />
 
         <span className="font-semibold text-xs whitespace-nowrap">{skill.name}</span>
@@ -213,6 +216,10 @@ const SkillCardItem: React.FC<{
                 <img
                   src={`https://skillicons.dev/icons?i=${skill.iconKey}&theme=dark`}
                   alt={skill.name}
+                  width={16}
+                  height={16}
+                  loading="lazy"
+                  decoding="async"
                   className="w-4 h-4 object-contain"
                 />
                 {skill.name}

@@ -69,6 +69,10 @@ export const ExperienceSection: React.FC = () => {
                     <img
                       src={item.logoUrl}
                       alt={item.company}
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain rounded-lg"
                     />
                   </div>
@@ -161,6 +165,10 @@ export const ExperienceSection: React.FC = () => {
                               <img
                                 src={`https://skillicons.dev/icons?i=${iconKey}&theme=dark`}
                                 alt={t}
+                                width={14}
+                                height={14}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-3.5 h-3.5 object-contain"
                               />
                               <span>{t}</span>

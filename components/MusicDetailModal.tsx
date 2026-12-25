@@ -73,8 +73,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
         const res = await fetch(
           `/api/listenbrainz?username=${encodeURIComponent(
             PORTFOLIO_DATA.hobbies.music?.listenbrainzUsername || "bimbok"
-          )}`,
-          { cache: "no-store" }
+          )}`
         );
         if (!res.ok) return;
         const data = await res.json();
@@ -87,7 +86,7 @@ export const MusicDetailModal: React.FC<{ musicData?: MusicData }> = ({ musicDat
     };
 
     fetchLive(true);
-    const interval = setInterval(() => fetchLive(false), 15_000);
+    const interval = setInterval(() => fetchLive(false), 30_000);
     return () => {
       isMounted = false;
       clearInterval(interval);

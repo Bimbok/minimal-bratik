@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { useGlobalShortcuts } from "../lib/use-global-shortcuts";
+import { useThemeContext } from "../lib/theme-context";
 import { SmoothScrollProvider } from "../components/SmoothScrollProvider";
 import { HeroSection } from "../components/HeroSection";
 import { ExperienceSection } from "../components/ExperienceSection";
@@ -64,9 +65,40 @@ const ProjectDetailModal = dynamic(
   { ssr: false }
 );
 
+/**
+ * Delays fetching/mounting a dynamic modal chunk until the first time it opens,
+ * then keeps it mounted so open/exit animations stay completely intact.
+ */
+function ModalGate({
+  isOpen,
+  children,
+}: {
+  isOpen: boolean;
+  children: React.ReactNode;
+}) {
+  const [hasOpened, setHasOpened] = useState(isOpen);
+  if (isOpen && !hasOpened) {
+    setHasOpened(true);
+  }
+  return hasOpened ? <>{children}</> : null;
+}
+
 export default function Home() {
   // Register global Vim keybindings & shortcuts
   useGlobalShortcuts();
+  const {
+    commandPaletteOpen,
+    vimPromptOpen,
+    neofetchOpen,
+    resumeOpen,
+    certificationsOpen,
+    animeModalOpen,
+    riceModalOpen,
+    musicModalOpen,
+    movieModalOpen,
+    keyboardHelpOpen,
+    selectedProject,
+  } = useThemeContext();
 
   return (
     <SmoothScrollProvider>
@@ -81,8 +113,8 @@ export default function Home() {
         {/* Main Centered Window Container */}
         <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-6 sm:pt-10 pb-8 relative z-10">
           
-          {/* Minimal Window Frame with Clear Elevation */}
-          <div className="rounded-2xl border border-neutral-700/60 bg-[#101216]/95 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_28px_80px_rgba(0,0,0,0.9)] backdrop-blur-xl p-4 sm:p-7 relative overflow-hidden">
+          {/* Minimal Window Frame with Clear Elevation (no full-screen backdrop-blur for 60/120fps scrolling) */}
+          <div className="rounded-2xl border border-neutral-700/60 bg-[#101216]/95 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_28px_80px_rgba(0,0,0,0.9)] p-4 sm:p-7 relative overflow-hidden">
             
             {/* Subtle Dotted Background Grid Lines */}
             <div
@@ -112,18 +144,40 @@ export default function Home() {
         {/* Sticky Bottom Neovim Status Bar */}
         <StatusBar />
 
-        {/* Lazy-loaded Modals & Overlays */}
-        <CommandPalette />
-        <VimCommandPrompt />
-        <NeofetchModal />
-        <ResumeModal />
-        <CertificationsModal />
-        <AnimeDetailModal />
-        <RiceDetailModal />
-        <MusicDetailModal />
-        <MovieDetailModal />
-        <KeyboardHelpModal />
-        <ProjectDetailModal />
+        {/* Lazy-loaded Modals & Overlays (chunks downloaded only on first open) */}
+        <ModalGate isOpen={commandPaletteOpen}>
+          <CommandPalette />
+        </ModalGate>
+        <ModalGate isOpen={vimPromptOpen}>
+          <VimCommandPrompt />
+        </ModalGate>
+        <ModalGate isOpen={neofetchOpen}>
+          <NeofetchModal />
+        </ModalGate>
+        <ModalGate isOpen={resumeOpen}>
+          <ResumeModal />
+        </ModalGate>
+        <ModalGate isOpen={certificationsOpen}>
+          <CertificationsModal />
+        </ModalGate>
+        <ModalGate isOpen={animeModalOpen}>
+          <AnimeDetailModal />
+        </ModalGate>
+        <ModalGate isOpen={riceModalOpen}>
+          <RiceDetailModal />
+        </ModalGate>
+        <ModalGate isOpen={musicModalOpen}>
+          <MusicDetailModal />
+        </ModalGate>
+        <ModalGate isOpen={movieModalOpen}>
+          <MovieDetailModal />
+        </ModalGate>
+        <ModalGate isOpen={keyboardHelpOpen}>
+          <KeyboardHelpModal />
+        </ModalGate>
+        <ModalGate isOpen={selectedProject !== null}>
+          <ProjectDetailModal />
+        </ModalGate>
         <ToastNotification />
         <FloatingScrollButtons />
 

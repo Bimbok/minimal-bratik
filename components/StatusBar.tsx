@@ -21,15 +21,23 @@ export const StatusBar: React.FC = () => {
 
   useEffect(() => {
     const updateTime = () => {
+      if (document.hidden) return;
       const now = new Date();
       const hours = String(now.getHours()).padStart(2, "0");
       const mins = String(now.getMinutes()).padStart(2, "0");
       const secs = String(now.getSeconds()).padStart(2, "0");
       setTimeStr(`${hours}:${mins}:${secs}`);
     };
+    const handleVisibilityChange = () => {
+      if (!document.hidden) updateTime();
+    };
     updateTime();
     const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   // Auto-hide on desktop: Show when hovering near bottom of viewport, hide when leaving

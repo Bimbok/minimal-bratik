@@ -365,7 +365,7 @@ export const RiceDetailModal: React.FC = () => {
                     src={riceData.localVideoUrl}
                     controls
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     poster="/rice/2026-09-26-200554_hyprshot.png"
                     className="w-full h-full object-contain bg-black"
                   >

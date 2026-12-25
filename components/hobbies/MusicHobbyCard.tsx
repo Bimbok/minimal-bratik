@@ -38,6 +38,7 @@ const TrackThumb: React.FC<{ src?: string; alt: string; className?: string }> = 
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
           onError={() => setFailedSrc(src || null)}
         />
       ) : (
@@ -122,6 +123,8 @@ export const MusicHobbyCard: React.FC<MusicHobbyCardProps> = ({
                     src={spotlight.imageUrl}
                     alt={spotlight.name}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover rounded-full"
                     onError={() => setFailedSpotlightSrc(spotlight.imageUrl || null)}
                   />

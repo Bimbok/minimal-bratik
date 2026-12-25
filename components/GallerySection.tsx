@@ -134,13 +134,13 @@ export const GallerySection: React.FC = () => {
               {/* Category Pill */}
               <Badge
                 variant="subtle"
-                className="absolute top-3 left-3 bg-black/70 backdrop-blur-md border-neutral-700/70 text-neutral-200 uppercase tracking-wider"
+                className="absolute top-3 left-3 bg-black/80 border-neutral-700/70 text-neutral-200 uppercase tracking-wider"
               >
                 {photo.category}
               </Badge>
 
               {/* Expand Hint Icon */}
-              <span className="absolute top-3 right-3 p-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-neutral-700/70 text-neutral-300 opacity-80 group-hover:opacity-100 group-hover:text-white group-hover:scale-110 transition-all">
+              <span className="absolute top-3 right-3 p-1.5 rounded-lg bg-black/80 border border-neutral-700/70 text-neutral-300 opacity-80 group-hover:opacity-100 group-hover:text-white group-hover:scale-110 transition-all">
                 <Maximize2 className="w-3.5 h-3.5" />
               </span>
 

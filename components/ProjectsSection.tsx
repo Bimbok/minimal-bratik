@@ -140,7 +140,7 @@ export const ProjectsSection: React.FC = () => {
                   {/* Top-left Demo Badge */}
                   {project.videoUrl && (
                     <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-10">
-                      <div className="px-2 py-0.5 rounded-lg bg-red-600/90 backdrop-blur-md text-white text-[10px] flex items-center gap-1 font-mono font-bold shadow-md shadow-red-950/60">
+                      <div className="px-2 py-0.5 rounded-lg bg-red-600/95 text-white text-[10px] flex items-center gap-1 font-mono font-bold shadow-md shadow-red-950/60">
                         <Play className="w-2.5 h-2.5 fill-current" />
                         <span>Demo</span>
                       </div>
@@ -158,7 +158,7 @@ export const ProjectsSection: React.FC = () => {
                   )}
 
                   {/* Pin Icon overlay */}
-                  <div className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-neutral-700/60 text-neutral-400 group-hover/img:text-white group-hover/img:scale-110 transition-all">
+                  <div className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-black/80 border border-neutral-700/60 text-neutral-400 group-hover/img:text-white group-hover/img:scale-110 transition-all">
                     <Pin className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -178,6 +178,10 @@ export const ProjectsSection: React.FC = () => {
                         <img
                           src={project.logoUrl}
                           alt={`${project.title} logo`}
+                          width={20}
+                          height={20}
+                          loading="lazy"
+                          decoding="async"
                           className="w-5 h-5 rounded-full object-cover border border-neutral-800 shrink-0 group-hover:scale-110 transition-transform"
                         />
                       )}
@@ -202,6 +206,10 @@ export const ProjectsSection: React.FC = () => {
                           key={icon}
                           src={`https://skillicons.dev/icons?i=${icon}&theme=dark`}
                           alt={icon}
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          decoding="async"
                           className="w-4 h-4 object-contain rounded-xs opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all"
                         />
                       ))}

@@ -117,9 +117,10 @@ export const AnimeHobbyCard: React.FC<AnimeHobbyCardProps> = ({
                   }}
                   className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
                   loading="lazy"
+                  decoding="async"
                 />
                 {item.status === "watching" && (
-                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-sky-500/50 text-[9px] font-bold text-sky-400 flex items-center gap-1 font-mono">
+                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/85 border border-sky-500/50 text-[9px] font-bold text-sky-400 flex items-center gap-1 font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                     Watching
                   </div>

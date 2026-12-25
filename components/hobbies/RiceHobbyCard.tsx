@@ -45,6 +45,10 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
             <img
               src="/youtube.svg"
               alt="YouTube"
+              width={16}
+              height={12}
+              loading="lazy"
+              decoding="async"
               className="w-4 h-3 object-contain shrink-0"
             />
             <span>YouTube</span>
@@ -91,6 +95,8 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
         <img
           src={riceData.screenshots[0]?.imagePath || "/rice/2026-09-26-200554_hyprshot.png"}
           alt="Hyprland Rice Preview"
+          loading="lazy"
+          decoding="async"
           className="w-full h-48 sm:h-64 object-cover object-top group-hover/shot:scale-[1.02] transition-transform duration-500"
         />
 
@@ -98,7 +104,7 @@ export const RiceHobbyCard: React.FC<RiceHobbyCardProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-neutral-700 text-[10px] font-mono text-white shrink-0">
+                <span className="px-2 py-0.5 rounded bg-black/85 border border-neutral-700 text-[10px] font-mono text-white shrink-0">
                   {riceData.screenshots.length} Screenshots
                 </span>
                 <span className="text-xs sm:text-sm font-bold text-white font-sans">

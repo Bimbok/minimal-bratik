@@ -117,7 +117,7 @@ export function TabNavigation<T extends string = string>({
         ease: "easeInOut",
       }}
       className={cn(
-        "flex w-full justify-between sm:inline-flex sm:w-auto sm:justify-start items-center gap-1 p-1 rounded-xl bg-[#0c0d11]/90 border border-neutral-700/55 backdrop-blur-sm max-w-full overflow-x-auto scrollbar-none font-mono select-none shrink-0",
+        "flex w-full justify-between sm:inline-flex sm:w-auto sm:justify-start items-center gap-1 p-1 rounded-xl bg-[#0c0d11]/95 border border-neutral-700/55 max-w-full overflow-x-auto scrollbar-none font-mono select-none shrink-0",
         className
       )}
     >
