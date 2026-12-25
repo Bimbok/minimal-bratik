@@ -24,6 +24,11 @@ interface ActivityItem {
   state?: string;
   details?: string;
   application_id?: string;
+  emoji?: {
+    name?: string;
+    id?: string;
+    animated?: boolean;
+  };
   timestamps?: {
     start?: number;
     end?: number;
@@ -57,6 +62,7 @@ interface LanyardResponse {
 
 export interface DiscordActivityWidgetProps {
   onVisibilityChange?: (visible: boolean) => void;
+  onCustomStatusChange?: (status: string | null) => void;
 }
 
 const formatDurationMs = (ms: number): string => {
@@ -145,6 +151,7 @@ const DurationDisplay: React.FC<{
 
 export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
   onVisibilityChange,
+  onCustomStatusChange,
 }) => {
   const [lanyardData, setLanyardData] = useState<
     LanyardResponse["data"] | null
@@ -363,15 +370,29 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     return null;
   };
 
-  // Notify parent HeroSection whether Discord presence should occupy the split column
+  // Extract custom status text (type 4) for the avatar thought bubble
+  const customStatus = lanyardData?.activities?.find((act) => act.type === 4);
+  const customStatusState = customStatus?.state?.trim() || null;
+  const customStatusEmoji =
+    customStatus?.emoji && !customStatus.emoji.id
+      ? customStatus.emoji.name || null
+      : null;
+  const customStatusText = customStatusState
+    ? customStatusEmoji
+      ? `${customStatusEmoji} ${customStatusState}`
+      : customStatusState
+    : customStatusEmoji;
+
+  useEffect(() => {
+    onCustomStatusChange?.(customStatusText);
+  }, [customStatusText, onCustomStatusChange]);
+
+  // Notify parent HeroSection whether an actual app/media activity should show the dock
+  // (Custom status alone renders as the avatar bubble and does NOT open this box)
   const hasRealPresence = (() => {
     if (isNotMonitored) return true;
     if (!lanyardData) return false;
     if (lanyardData.listening_to_spotify && lanyardData.spotify) return true;
-    const hasCustomStatus = Boolean(
-      lanyardData.activities?.some((act) => act.type === 4 && act.state),
-    );
-    if (hasCustomStatus) return true;
     return Boolean(
       lanyardData.activities?.some(
         (act) =>
@@ -477,16 +498,11 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
     (act) => act.details || act.state || act.assets?.large_image,
   );
 
-  const customStatus = lanyardData?.activities?.find((act) => act.type === 4);
   const isListeningSpotify =
     lanyardData?.listening_to_spotify && lanyardData?.spotify;
 
-  // RULE: If nothing active is happening on Discord, HIDE COMPLETELY!
-  if (
-    !isListeningSpotify &&
-    activeAppActivities.length === 0 &&
-    !customStatus?.state
-  ) {
+  // RULE: Only show the presence dock when an app/media activity is running!
+  if (!isListeningSpotify && activeAppActivities.length === 0) {
     return null;
   }
 
@@ -541,20 +557,11 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 min-w-0 shrink-0">
-          {customStatus?.state && (
-            <span
-              title={customStatus.state}
-              className={`hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-900/90 border border-neutral-800/80 text-[10px] text-neutral-300 italic truncate ${
-                singleRowBadge ? "max-w-[140px]" : "max-w-[260px]"
-              }`}
-            >
-              <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
-              <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
-            </span>
-          )}
-          {singleRowBadge}
-        </div>
+        {singleRowBadge && (
+          <div className="flex items-center gap-1.5 min-w-0 shrink-0">
+            {singleRowBadge}
+          </div>
+        )}
       </div>
 
       {/* Activities List (scrollable when multiple activities are active) */}
@@ -755,14 +762,6 @@ export const DiscordActivityWidget: React.FC<DiscordActivityWidgetProps> = ({
           </div>
         )}
       </div>
-
-      {/* Mobile Custom Status Fallback (shown inline only on small screens) */}
-      {customStatus?.state && (
-        <div className="sm:hidden px-3 py-1.5 border-t border-neutral-800/60 flex items-center gap-1.5 text-[10px] font-mono text-neutral-400 italic truncate shrink-0">
-          <Disc className="w-2.5 h-2.5 text-neutral-400 shrink-0" />
-          <span className="truncate">&ldquo;{customStatus.state}&rdquo;</span>
-        </div>
-      )}
     </div>
   );
 };

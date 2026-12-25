@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { PORTFOLIO_DATA } from "../lib/portfolio-data";
 import { useThemeContext } from "../lib/theme-context";
 import { audioEngine } from "../lib/audio";
@@ -14,6 +14,7 @@ import { GlowButton, LinkButton } from "./ui";
 export const HeroSection: React.FC = () => {
   const { setResumeOpen, setCommandPaletteOpen, setCertificationsOpen } = useThemeContext();
   const [discordVisible, setDiscordVisible] = useState(false);
+  const [discordStatus, setDiscordStatus] = useState<string | null>(null);
 
   return (
     <section id="home" className="space-y-6">
@@ -48,6 +49,35 @@ export const HeroSection: React.FC = () => {
               className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#101216] shadow-2xl object-cover bg-[#171a20]"
             />
             <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#101216]" />
+
+            {/* Discord Custom Status Thought Bubble */}
+            <AnimatePresence>
+              {discordStatus && (
+                <motion.div
+                  key="discord-status-bubble"
+                  initial={{ opacity: 0, scale: 0.85, y: 6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.85, y: 4 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  title={discordStatus}
+                  className="absolute left-[calc(100%-8px)] bottom-[calc(100%-26px)] sm:bottom-[calc(100%-30px)] z-20 select-none"
+                >
+                  <div className="relative flex items-center max-w-[165px] sm:max-w-[260px] px-3 py-1.5 rounded-2xl bg-[#171a20]/95 backdrop-blur-md border border-neutral-600/65 shadow-[0_6px_20px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)]">
+                    <span className="text-[11px] font-mono text-neutral-100 leading-snug truncate">
+                      {discordStatus}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#171a20] border border-neutral-600/65"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-3 -left-0.5 w-1.5 h-1.5 rounded-full bg-[#171a20] border border-neutral-600/65"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Quick command buttons inside hero */}
@@ -236,7 +266,10 @@ export const HeroSection: React.FC = () => {
             }
           >
             <div className={discordVisible ? "lg:absolute lg:inset-0 flex flex-col" : ""}>
-              <DiscordActivityWidget onVisibilityChange={setDiscordVisible} />
+              <DiscordActivityWidget
+                onVisibilityChange={setDiscordVisible}
+                onCustomStatusChange={setDiscordStatus}
+              />
             </div>
           </motion.div>
         </div>
