@@ -752,6 +752,7 @@ export const PORTFOLIO_DATA = {
       techIcons: ["cpp", "qt", "linux", "arch", "cmake", "nix"],
       status: "Active",
       githubUrl: "https://github.com/Bimbok/Tide-island-extended",
+      videoUrl: "https://youtu.be/6C1CMt7nFLE?si=IimDRzHi0nY0C_CU",
       docsUrl: "https://github.com/Bimbok/Tide-island-extended/wiki",
       featured: true,
     },
